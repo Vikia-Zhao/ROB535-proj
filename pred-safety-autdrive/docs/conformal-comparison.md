@@ -22,26 +22,27 @@ uses 10000–10039. The fitted quantities use training or calibration episodes
 only. Gatekeeper uses the same motion model, sample grid, and explicit map
 support across runs.
 
-- **Normalized L2 split CP.** Kaleb’s baseline takes the maximum normalized Euclidean error
-  and adds both the conformal margin and the forecast spread to the actor box.
-- **Box-aligned.** The maximum normalized coordinate error calibrates the
-  axis-aligned box directly. It uses the baseline scales and additive spread.
-- **Spread-adaptive.** A per-actor, per-coordinate linear fit uses normalized
-  hypothesis spread to estimate normalized absolute error. A nonnegative
-  slope and positive intercept keep scales positive. The score is an episode
-  maximum of the normalized Euclidean error. The additive spread is retained.
-- **Multimodal.** Each issue is scored against the best complete joint
-  hypothesis, using its worst normalized coordinate error across all actors and
-  horizons. The episode score is the worst issue score. Gatekeeper verifies
-  every member of the union and tests whether a retained observation is
-  consistent with at least one member. The legacy renderer's enclosing box is
-  only a display.
-- **Quantile regression.** A piecewise-constant model estimates 10th and 90th
-  signed-error quantiles by actor, horizon, coordinate, and forecast feature
-  group. The features indicate whether the forecast starts within 8 m
-  longitudinally of the crosswalk and whether initial predicted speed is at
-  least 1 m/s. Calibration expands this asymmetric interval using the maximum
-  normalized exceedance in each episode.
+## Methods
+
+The trajectory predictor supplies the same forecasts to every method. Calibration
+selects a threshold from the complete-episode scores. Each method turns that
+threshold into position bounds at every forecast step, adds the actor's physical
+footprint, and applies the scenario's motion constraints.
+
+| Method | What the episode score measures | What Gatekeeper checks |
+| --- | --- | --- |
+| **Normalized L2 split CP** | Kaleb’s baseline takes the largest normalized Euclidean distance from the mean forecast across all actors, horizons, and forecast issues. | One axis-aligned rectangle per actor at each step. It encloses the calibrated ellipse and includes forecast spread. |
+| **Box-aligned CP** | Takes the largest normalized absolute error in either coordinate across the episode. It uses the same training scales as the L2 baseline. | One directly calibrated rectangle per actor at each step, with forecast spread added. |
+| **Spread-adaptive CP** | Uses a training-only linear fit per actor and coordinate to scale errors by how much the forecast hypotheses disagree. It then takes the largest normalized L2 error across the episode. | One rectangle per actor at each step. The calibrated margin depends on forecast disagreement, and the original additive spread is retained. |
+| **Multimodal CP** | At each issue, scores each complete hypothesis by its worst normalized coordinate error across all actors and horizons, then keeps the best hypothesis score. The episode score is the worst of those issue scores. | A union of rectangles, one per hypothesis for each actor at each step. Gatekeeper checks the swept occupancy of every tube. |
+| **Conformalized quantile regression (CQR)** | Learns the 10th and 90th percentiles of signed forecast error from training data. The score is the largest normalized amount by which the truth falls outside those bounds anywhere in the episode. | One rectangle per actor at each step. Its bounds can extend farther on one side of the forecast, such as behind a lead car that tends to brake sooner than predicted. |
+
+Multimodal CP uses one complete hypothesis per forecast issue when scoring
+coverage. The hypothesis can change at the next issue. CQR fits piecewise-constant
+bounds by actor, horizon, coordinate, and forecast feature group. In the
+crosswalk, those features are whether the predicted position starts within 8 m
+longitudinally of the crosswalk and whether the initial predicted speed is at
+least 1 m/s.
 
 The JSON reports coverage of the statistical score and coverage of the
 delivered occupancy after applying vehicle support and adding actor geometry.
