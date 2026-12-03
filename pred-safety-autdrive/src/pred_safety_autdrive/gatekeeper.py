@@ -3,6 +3,7 @@
 import numpy as np
 
 from .config import AGENT_SPEED_BOUNDS, HALF_SIZES, Config
+from .conformal_variants import tube_members
 from .types import Decision, EgoState, Plan, Tube
 
 
@@ -28,6 +29,14 @@ def rollout(ego: EgoState, time: float, prefix: float, config: Config):
 
 
 def verify(plan: Plan, tube: Tube, now: float, ego: EgoState, config: Config):
+    for member in tube_members(tube):
+        valid, reason = _verify_tube(plan, member, now, ego, config)
+        if not valid:
+            return False, reason
+    return True, "prefix and complete backup verified"
+
+
+def _verify_tube(plan: Plan, tube: Tube, now: float, ego: EgoState, config: Config):
     if not np.isfinite(tube.centers).all() or not np.isfinite(tube.half_sizes).all():
         return False, "invalid or unbounded occupancy"
     if tube.times[0] > now + 1e-6 or tube.times[-1] < plan.times[-1] - 1e-6:
@@ -207,29 +216,9 @@ class Gatekeeper:
                 else (False, "no certificate")
             )
             if valid:
-                centers_now = np.array(
-                    [
-                        [
-                            np.interp(now, retained_tube.times, retained_tube.centers[:, j, a])
-                            for a in range(2)
-                        ]
-                        for j in range(3)
-                    ]
-                )
-                half_now = np.array(
-                    [
-                        [
-                            np.interp(now, retained_tube.times, retained_tube.half_sizes[:, j, a])
-                            for a in range(2)
-                        ]
-                        for j in range(3)
-                    ]
-                )
-                valid = bool(
-                    np.all(
-                        np.abs(obs.positions - centers_now)
-                        <= half_now - HALF_SIZES + c.tracking_margin
-                    )
+                valid = any(
+                    _observation_consistent(member, now, obs.positions, c.tracking_margin)
+                    for member in tube_members(retained_tube)
                 )
             if valid:
                 plan = self.committed
@@ -243,3 +232,13 @@ class Gatekeeper:
                     True,
                 )
         return None
+
+
+def _observation_consistent(tube, now, positions, tracking_margin):
+    centers_now = np.array(
+        [[np.interp(now, tube.times, tube.centers[:, j, a]) for a in range(2)] for j in range(3)]
+    )
+    half_now = np.array(
+        [[np.interp(now, tube.times, tube.half_sizes[:, j, a]) for a in range(2)] for j in range(3)]
+    )
+    return bool(np.all(np.abs(positions - centers_now) <= half_now - HALF_SIZES + tracking_margin))

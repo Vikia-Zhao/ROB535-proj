@@ -208,6 +208,7 @@ def run(
         "min_clearance_m": minimum,
         "final_x_m": sim.ego.x,
         "simulation_time_s": float(sim.data.time),
+        "stopped_time_s": config.dt * sum(abs(row["speed"]) < 0.1 for row in trace),
         "statuses": dict(statuses),
         "decision_latency_mean_ms": 1000 * float(np.mean(compute_times)),
         "decision_latency_max_ms": 1000 * max(compute_times),
