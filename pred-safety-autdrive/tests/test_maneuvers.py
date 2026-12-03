@@ -2,14 +2,17 @@ import numpy as np
 import pytest
 
 from pred_safety_autdrive.conformal import conformal_quantile
+from pred_safety_autdrive.maneuvers.bicycle import Simulation
 from pred_safety_autdrive.maneuvers.control import action, integrate, terminal
 from pred_safety_autdrive.maneuvers.prediction import parse_events
-from pred_safety_autdrive.maneuvers.world import KINDS, Config, Simulation, World
+from pred_safety_autdrive.maneuvers.world import KINDS, Config, World
 
 
 @pytest.mark.parametrize("kind", KINDS)
-def test_planar_rollout_matches_mujoco(kind):
-    sim = Simulation(World(kind, 900, Config()))
+def test_bicycle_rollout_matches_mujoco(kind):
+    world = World(kind, 900, Config())
+    world.start[:, 0] += 1000  # Compare unconstrained dynamics before contact.
+    sim = Simulation(world)
     expected = sim.state
     # Exercise lateral acceleration, braking, heading and countersteering.
     for i in range(180):
@@ -29,9 +32,9 @@ def test_families_have_different_routes():
 def test_stopping_ahead_after_passing_is_not_invariant():
     lower = np.array([[15.0, -3.11], [40.0, 1.39]])
     upper = np.array([[19.3, -1.39], [44.3, 3.11]])
-    stopped = np.array([30.0, -2.25, 0.0, 0.0, 0.0, 0.0])
+    stopped = np.array([30.0, -2.25, 0.0, 0.0])
     cruising = stopped.copy()
-    cruising[3] = 4.0
+    cruising[3] = 6.0
     assert not terminal(stopped, lower, upper, "overtaking", "stop_right", 0.45)
     assert terminal(cruising, lower, upper, "overtaking", "cruise_right", 0.45)
     stopped[1] = 2.25
@@ -41,7 +44,7 @@ def test_stopping_ahead_after_passing_is_not_invariant():
 def test_target_lane_stop_requires_passing_car_ahead():
     lower = np.array([[33.0, -3.11], [-20.0, 1.39]])
     upper = lower + [4.3, 1.72]
-    state = np.array([15.0, 2.25, 0.0, 0.0, 0.0, 0.0])
+    state = np.array([15.0, 2.25, 0.0, 0.0])
     assert not terminal(state, lower, upper, "lane_change", "stop_left", 0.45)
     lower[1, 0], upper[1, 0] = 30.0, 34.3
     assert terminal(state, lower, upper, "lane_change", "stop_left", 0.45)
@@ -63,8 +66,8 @@ def test_swept_verifier_rejects_conflicting_traffic():
 
     c = Config()
     world = World("lane_change", 900, c)
-    states = np.tile([10.0, -2.25, 0.0, 0.0, 0.0, 0.0], (401, 1))
-    plan = Plan(0.0, states, np.zeros((400, 3)), c.dt, 0.0, "stop_right")
+    states = np.tile([10.0, -2.25, 0.0, 0.0], (401, 1))
+    plan = Plan(0.0, states, np.zeros((400, 2)), c.dt, 0.0, "stop_right")
     centers = np.tile([[35.0, -2.25], [70.0, 2.25]], (41, 1, 1))
     half = np.tile(world.half_sizes, (41, 1, 1))
     tube = Tube(0.0, c.offsets, centers, half, "test")
@@ -105,10 +108,65 @@ def test_overtaking_goal_requires_a_pass_and_return():
     from pred_safety_autdrive.maneuvers.experiment import completed
 
     world = World("overtaking", 900, Config())
-    state = np.array([100.0, -2.25, 0.0, 8.0, 0.0, 0.0])
+    state = np.array([100.0, -2.25, 0.0, 8.0])
     assert not completed(world, state, 10.0, False)
     assert completed(world, state, 10.0, True)
     state[1] = 2.25
     assert not completed(world, state, 10.0, True)
     state[1] = -2.25
     assert not completed(world, state, 40.0, True)
+
+
+def test_stationary_bicycle_cannot_translate_or_rotate():
+    state = np.array([1.0, -2.0, 0.3, 0.0])
+    for _ in range(100):
+        state = integrate(state, np.array([0.0, 0.4]), 0.02)
+    np.testing.assert_array_equal(state, [1.0, -2.0, 0.3, 0.0])
+
+
+def test_constant_steering_follows_bicycle_circle():
+    from pred_safety_autdrive.maneuvers.bicycle import REAR_LENGTH, WHEELBASE
+
+    speed, steer, dt = 3.0, 0.2, 0.001
+    beta = np.arctan(REAR_LENGTH / WHEELBASE * np.tan(steer))
+    rate = speed * np.cos(beta) * np.tan(steer) / WHEELBASE
+    radius = speed / rate
+    initial = np.array([0.0, 0.0, 0.0, speed])
+    state = initial.copy()
+    for _ in range(2000):
+        state = integrate(state, np.array([0.0, steer]), dt)
+    expected = [
+        radius * (np.sin(2 * rate + beta) - np.sin(beta)),
+        radius * (-np.cos(2 * rate + beta) + np.cos(beta)),
+        2 * rate,
+    ]
+    np.testing.assert_allclose(state[:3], expected, atol=0.002)
+    straight = integrate(initial, np.array([0.0, 0.0]), 0.2)
+    np.testing.assert_allclose(straight, [0.6, 0.0, 0.0, 3.0])
+
+
+def test_occupancy_uses_original_absolute_timestamps_and_padding():
+    from pred_safety_autdrive.maneuvers.control import occupancy_at
+    from pred_safety_autdrive.types import Tube
+
+    config = Config()
+    world = World("overtaking", 110, config)
+    centers = world.positions(5.0 + config.offsets)
+    half = np.broadcast_to(world.half_sizes, centers.shape).copy()
+    tube = Tube(5.0, config.offsets, centers, half, "test")
+    lo, hi = occupancy_at(tube, 7.0, world, config)
+    padding = 0.1 * world.bounds[:, None] * np.abs(world.directions)
+    np.testing.assert_allclose(lo, np.minimum(centers[10], centers[11]) - half[10] - padding)
+    np.testing.assert_allclose(hi, np.maximum(centers[10], centers[11]) + half[10] + padding)
+    with pytest.raises(ValueError):
+        occupancy_at(tube, 4.9, world, config)
+    with pytest.raises(ValueError):
+        occupancy_at(tube, 13.1, world, config)
+
+
+@pytest.mark.parametrize("backup,speed", [("stop_right", 0.0), ("cruise_right", 6.0)])
+def test_terminal_bicycle_continuation_preserves_its_lane(backup, speed):
+    state = np.array([50.0, -2.35, 0.0, speed])
+    for _ in range(1000):
+        state = integrate(state, action(state, -2.25, speed, 0.02), 0.02)
+    np.testing.assert_allclose(state, [50 + speed * 20, -2.35, 0, speed], atol=1e-9)

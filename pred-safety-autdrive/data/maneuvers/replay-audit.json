@@ -1,56 +1,205 @@
 {
-  "mode": "Recorded responses; no GPU generation during replay. Fresh timings remain in original metrics.",
-  "calibration_checks": [
+  "mode": "Replay recorded acceleration/steering in MuJoCo, including contacts; reconstruct saved occupancy from forecast hypotheses and frozen calibration",
+  "runs": [
     {
       "kind": "intersection",
-      "predictor": "constant-velocity",
-      "scales_identical": true,
-      "q_identical": true,
-      "original_digest": "a7b0e93d0e258c6137a21d994d501bc01c48c13f17394b87a2a264281f6a0461",
-      "verified_digest": "854f06359ab062abc996da84ed363221d946dbb97f8af2c3c175677236e7a8b7"
+      "seed": 23000,
+      "controller": "nominal",
+      "max_state_error": 0.0,
+      "collision_matches": true
     },
     {
       "kind": "intersection",
-      "predictor": "code-as-world",
-      "scales_identical": true,
-      "q_identical": true,
-      "original_digest": "2144ec22c6c80042fee30e7b32ef756222d75f2661f56f44e913d674c9ae395e",
-      "verified_digest": "24f39b5adf03ba8e476ea4c23fbf530090904613b6a19bae1d3c118832d58585"
+      "seed": 23000,
+      "controller": "constant-velocity",
+      "max_state_error": 0.0,
+      "collision_matches": true
+    },
+    {
+      "kind": "intersection",
+      "seed": 23000,
+      "controller": "code-as-world",
+      "max_state_error": 0.0,
+      "collision_matches": true
+    },
+    {
+      "kind": "intersection",
+      "seed": 23001,
+      "controller": "nominal",
+      "max_state_error": 0.0,
+      "collision_matches": true
+    },
+    {
+      "kind": "intersection",
+      "seed": 23001,
+      "controller": "constant-velocity",
+      "max_state_error": 0.0,
+      "collision_matches": true
+    },
+    {
+      "kind": "intersection",
+      "seed": 23001,
+      "controller": "code-as-world",
+      "max_state_error": 0.0,
+      "collision_matches": true
+    },
+    {
+      "kind": "intersection",
+      "seed": 23002,
+      "controller": "nominal",
+      "max_state_error": 0.0,
+      "collision_matches": true
+    },
+    {
+      "kind": "intersection",
+      "seed": 23002,
+      "controller": "constant-velocity",
+      "max_state_error": 0.0,
+      "collision_matches": true
+    },
+    {
+      "kind": "intersection",
+      "seed": 23002,
+      "controller": "code-as-world",
+      "max_state_error": 0.0,
+      "collision_matches": true
     },
     {
       "kind": "lane_change",
-      "predictor": "constant-velocity",
-      "scales_identical": true,
-      "q_identical": true,
-      "original_digest": "69e3409b525dfaff1431194a17f91d6f4189ba19b362d8bdd745a7219832d1ba",
-      "verified_digest": "ce3a5a8e29eaad754614a57b323e60dcf04b04951c6440c46c9a82dd80fb5259"
+      "seed": 23000,
+      "controller": "nominal",
+      "max_state_error": 0.0,
+      "collision_matches": true
     },
     {
       "kind": "lane_change",
-      "predictor": "code-as-world",
-      "scales_identical": true,
-      "q_identical": true,
-      "original_digest": "b6028d9652787ca1cb45e002b488ac1538bfda8b3f9f2f3edad3f3a67a945fbf",
-      "verified_digest": "88ca8e6f5e22db2d6de76fbef69fcf12f46efdd8a1ed703c4579024a71d0628b"
+      "seed": 23000,
+      "controller": "constant-velocity",
+      "max_state_error": 0.0,
+      "collision_matches": true
+    },
+    {
+      "kind": "lane_change",
+      "seed": 23000,
+      "controller": "code-as-world",
+      "max_state_error": 0.0,
+      "collision_matches": true
+    },
+    {
+      "kind": "lane_change",
+      "seed": 23001,
+      "controller": "nominal",
+      "max_state_error": 0.0,
+      "collision_matches": true
+    },
+    {
+      "kind": "lane_change",
+      "seed": 23001,
+      "controller": "constant-velocity",
+      "max_state_error": 0.0,
+      "collision_matches": true
+    },
+    {
+      "kind": "lane_change",
+      "seed": 23001,
+      "controller": "code-as-world",
+      "max_state_error": 0.0,
+      "collision_matches": true
+    },
+    {
+      "kind": "lane_change",
+      "seed": 23002,
+      "controller": "nominal",
+      "max_state_error": 0.0,
+      "collision_matches": true
+    },
+    {
+      "kind": "lane_change",
+      "seed": 23002,
+      "controller": "constant-velocity",
+      "max_state_error": 0.0,
+      "collision_matches": true
+    },
+    {
+      "kind": "lane_change",
+      "seed": 23002,
+      "controller": "code-as-world",
+      "max_state_error": 0.0,
+      "collision_matches": true
     },
     {
       "kind": "overtaking",
-      "predictor": "constant-velocity",
-      "scales_identical": true,
-      "q_identical": true,
-      "original_digest": "3fff8a11cbab574b6c644a7118b72e13d1b8e0c1da278f9fddb91894c9701c9f",
-      "verified_digest": "52bbd8831e00cf79e85884c62258c40c47d892bb721d0695cf2ca9fbb0b7329c"
+      "seed": 23000,
+      "controller": "nominal",
+      "max_state_error": 0.0,
+      "collision_matches": true
     },
     {
       "kind": "overtaking",
-      "predictor": "code-as-world",
-      "scales_identical": true,
-      "q_identical": true,
-      "original_digest": "dc6cd6ba414d7d5b4f062ab4e29c5e806162b7ec46d6aec3392dfdef22c66115",
-      "verified_digest": "11f796be1520fc159e5ddbb3b5995aa5f562ca996bd973eecde37a4faf26a396"
+      "seed": 23000,
+      "controller": "constant-velocity",
+      "max_state_error": 0.0,
+      "collision_matches": true
+    },
+    {
+      "kind": "overtaking",
+      "seed": 23000,
+      "controller": "code-as-world",
+      "max_state_error": 0.0,
+      "collision_matches": true
+    },
+    {
+      "kind": "overtaking",
+      "seed": 23001,
+      "controller": "nominal",
+      "max_state_error": 0.0,
+      "collision_matches": true
+    },
+    {
+      "kind": "overtaking",
+      "seed": 23001,
+      "controller": "constant-velocity",
+      "max_state_error": 0.0,
+      "collision_matches": true
+    },
+    {
+      "kind": "overtaking",
+      "seed": 23001,
+      "controller": "code-as-world",
+      "max_state_error": 0.0,
+      "collision_matches": true
+    },
+    {
+      "kind": "overtaking",
+      "seed": 23002,
+      "controller": "nominal",
+      "max_state_error": 0.0,
+      "collision_matches": true
+    },
+    {
+      "kind": "overtaking",
+      "seed": 23002,
+      "controller": "constant-velocity",
+      "max_state_error": 0.0,
+      "collision_matches": true
+    },
+    {
+      "kind": "overtaking",
+      "seed": 23002,
+      "controller": "code-as-world",
+      "max_state_error": 0.0,
+      "collision_matches": true
     }
   ],
-  "identical_control_trajectories": 18,
-  "strict_maneuver_goal_checks": true,
-  "gpu_cache_misses": 0
+  "forecast_records_verified": 1370,
+  "source_sha256": {
+    "bicycle.py": "8fc2ba8bbe6d1a780e0623651ddd4ace3699c067e38af8f3eaa4ab6c88391038",
+    "control.py": "8f1b8ff57278f38527034150a28af3a455b42d15c0afa3da8abac8608baa3935",
+    "world.py": "09de2ae5d4421cda5e4f8d7764db8d4108898cf799683a8eaf6222811cb1e911",
+    "prediction.py": "426f7a6c397edbb67711c41fc3421f1cffb6cdfd3435448456fb1c89273a1383",
+    "__init__.py": "4e79f45d2c9a7503d2801a709c5a2e72796753fed46a2bd47f2b42fb7ea7204d",
+    "experiment.py": "b5082bacfcd50921fd01c17bf35f29792c2216df3962d07ec98740cd1a5a92c0",
+    "recording.py": "66b13243dd52a5345d398e6486168baed75dadcd88a42d4159e01af4665ef82a",
+    "calibration.py": "02397eeb84a2cd43965f05d3e288a9ca00af132e6d0605913982afd976d2f670"
+  }
 }

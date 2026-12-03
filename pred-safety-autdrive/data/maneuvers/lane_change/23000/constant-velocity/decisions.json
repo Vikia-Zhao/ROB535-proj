@@ -2,7 +2,7 @@
   {
     "time": 0.0,
     "status": "COMMIT",
-    "prefix": 2.4,
+    "prefix": 1.0,
     "backup": "stop_right",
     "certified": true,
     "events": "constant measured velocity"
@@ -10,7 +10,7 @@
   {
     "time": 0.2,
     "status": "COMMIT",
-    "prefix": 2.4,
+    "prefix": 0.6,
     "backup": "stop_right",
     "certified": true,
     "events": "constant measured velocity"
@@ -18,7 +18,7 @@
   {
     "time": 0.4,
     "status": "COMMIT",
-    "prefix": 2.4,
+    "prefix": 0.6,
     "backup": "stop_right",
     "certified": true,
     "events": "constant measured velocity"
@@ -26,7 +26,7 @@
   {
     "time": 0.6,
     "status": "COMMIT",
-    "prefix": 1.6,
+    "prefix": 0.2,
     "backup": "stop_right",
     "certified": true,
     "events": "constant measured velocity"
@@ -34,23 +34,23 @@
   {
     "time": 0.8,
     "status": "COMMIT",
-    "prefix": 1.6,
+    "prefix": 0.2,
     "backup": "stop_right",
     "certified": true,
     "events": "constant measured velocity"
   },
   {
     "time": 1.0,
-    "status": "COMMIT",
-    "prefix": 1.6,
+    "status": "RETAIN",
+    "prefix": 0.2,
     "backup": "stop_right",
     "certified": true,
     "events": "constant measured velocity"
   },
   {
     "time": 1.2,
-    "status": "COMMIT",
-    "prefix": 1.6,
+    "status": "RETAIN",
+    "prefix": 0.2,
     "backup": "stop_right",
     "certified": true,
     "events": "constant measured velocity"
@@ -58,31 +58,31 @@
   {
     "time": 1.4000000000000001,
     "status": "COMMIT",
-    "prefix": 1.0,
+    "prefix": 0.2,
     "backup": "stop_right",
     "certified": true,
     "events": "constant measured velocity"
   },
   {
     "time": 1.6,
-    "status": "COMMIT",
-    "prefix": 1.0,
+    "status": "RETAIN",
+    "prefix": 0.2,
     "backup": "stop_right",
     "certified": true,
     "events": "constant measured velocity"
   },
   {
     "time": 1.8,
-    "status": "COMMIT",
-    "prefix": 1.0,
+    "status": "RETAIN",
+    "prefix": 0.2,
     "backup": "stop_right",
     "certified": true,
     "events": "constant measured velocity"
   },
   {
     "time": 2.0,
-    "status": "COMMIT",
-    "prefix": 0.6,
+    "status": "RETAIN",
+    "prefix": 0.2,
     "backup": "stop_right",
     "certified": true,
     "events": "constant measured velocity"
@@ -90,14 +90,14 @@
   {
     "time": 2.2,
     "status": "COMMIT",
-    "prefix": 0.6,
+    "prefix": 0.2,
     "backup": "stop_right",
     "certified": true,
     "events": "constant measured velocity"
   },
   {
     "time": 2.4,
-    "status": "COMMIT",
+    "status": "RETAIN",
     "prefix": 0.2,
     "backup": "stop_right",
     "certified": true,
@@ -121,7 +121,7 @@
   },
   {
     "time": 3.0,
-    "status": "RETAIN",
+    "status": "COMMIT",
     "prefix": 0.2,
     "backup": "stop_right",
     "certified": true,
@@ -129,7 +129,7 @@
   },
   {
     "time": 3.2,
-    "status": "RETAIN",
+    "status": "COMMIT",
     "prefix": 0.2,
     "backup": "stop_right",
     "certified": true,
@@ -145,7 +145,7 @@
   },
   {
     "time": 3.6,
-    "status": "COMMIT",
+    "status": "RETAIN",
     "prefix": 0.2,
     "backup": "stop_right",
     "certified": true,
@@ -177,33 +177,33 @@
   },
   {
     "time": 4.4,
-    "status": "RETAIN",
-    "prefix": 0.2,
-    "backup": "stop_right",
+    "status": "COMMIT",
+    "prefix": 4.4,
+    "backup": "stop_left",
     "certified": true,
     "events": "constant measured velocity"
   },
   {
     "time": 4.6000000000000005,
     "status": "COMMIT",
-    "prefix": 0.2,
-    "backup": "stop_right",
+    "prefix": 4.4,
+    "backup": "stop_left",
     "certified": true,
     "events": "constant measured velocity"
   },
   {
     "time": 4.8,
     "status": "COMMIT",
-    "prefix": 0.2,
-    "backup": "stop_right",
+    "prefix": 4.4,
+    "backup": "stop_left",
     "certified": true,
     "events": "constant measured velocity"
   },
   {
     "time": 5.0,
-    "status": "RETAIN",
-    "prefix": 0.2,
-    "backup": "stop_right",
+    "status": "COMMIT",
+    "prefix": 4.4,
+    "backup": "stop_left",
     "certified": true,
     "events": "constant measured velocity"
   },
@@ -473,118 +473,6 @@
   },
   {
     "time": 11.8,
-    "status": "COMMIT",
-    "prefix": 4.4,
-    "backup": "stop_left",
-    "certified": true,
-    "events": "constant measured velocity"
-  },
-  {
-    "time": 12.0,
-    "status": "COMMIT",
-    "prefix": 4.4,
-    "backup": "stop_left",
-    "certified": true,
-    "events": "constant measured velocity"
-  },
-  {
-    "time": 12.200000000000001,
-    "status": "COMMIT",
-    "prefix": 4.4,
-    "backup": "stop_left",
-    "certified": true,
-    "events": "constant measured velocity"
-  },
-  {
-    "time": 12.4,
-    "status": "COMMIT",
-    "prefix": 4.4,
-    "backup": "stop_left",
-    "certified": true,
-    "events": "constant measured velocity"
-  },
-  {
-    "time": 12.6,
-    "status": "COMMIT",
-    "prefix": 4.4,
-    "backup": "stop_left",
-    "certified": true,
-    "events": "constant measured velocity"
-  },
-  {
-    "time": 12.8,
-    "status": "COMMIT",
-    "prefix": 4.4,
-    "backup": "stop_left",
-    "certified": true,
-    "events": "constant measured velocity"
-  },
-  {
-    "time": 13.0,
-    "status": "COMMIT",
-    "prefix": 4.4,
-    "backup": "stop_left",
-    "certified": true,
-    "events": "constant measured velocity"
-  },
-  {
-    "time": 13.200000000000001,
-    "status": "COMMIT",
-    "prefix": 4.4,
-    "backup": "stop_left",
-    "certified": true,
-    "events": "constant measured velocity"
-  },
-  {
-    "time": 13.4,
-    "status": "COMMIT",
-    "prefix": 4.4,
-    "backup": "stop_left",
-    "certified": true,
-    "events": "constant measured velocity"
-  },
-  {
-    "time": 13.6,
-    "status": "COMMIT",
-    "prefix": 4.4,
-    "backup": "stop_left",
-    "certified": true,
-    "events": "constant measured velocity"
-  },
-  {
-    "time": 13.8,
-    "status": "COMMIT",
-    "prefix": 4.4,
-    "backup": "stop_left",
-    "certified": true,
-    "events": "constant measured velocity"
-  },
-  {
-    "time": 14.0,
-    "status": "COMMIT",
-    "prefix": 4.4,
-    "backup": "stop_left",
-    "certified": true,
-    "events": "constant measured velocity"
-  },
-  {
-    "time": 14.200000000000001,
-    "status": "COMMIT",
-    "prefix": 4.4,
-    "backup": "stop_left",
-    "certified": true,
-    "events": "constant measured velocity"
-  },
-  {
-    "time": 14.4,
-    "status": "COMMIT",
-    "prefix": 4.4,
-    "backup": "stop_left",
-    "certified": true,
-    "events": "constant measured velocity"
-  },
-  {
-    "time": 14.6,
     "status": "COMMIT",
     "prefix": 4.4,
     "backup": "stop_left",

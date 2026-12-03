@@ -1,16 +1,17 @@
 {
+  "ego_model": "CoM kinematic bicycle; ideal steering; MuJoCo force constraint",
   "kind": "lane_change",
   "seed": 23001,
   "controller": "nominal",
   "goal": false,
   "collision": true,
   "certificate_lost": false,
-  "simulated_seconds": 3.680000000000003,
-  "wall_seconds": 0.04560860998753924,
+  "simulated_seconds": 3.860000000000003,
+  "wall_seconds": 0.034164273005444556,
   "minimum_aabb_clearance_m": 0.0,
-  "final_x": 26.876104057709394,
-  "final_y": 0.9181358039729643,
-  "maximum_y": 0.9181358039729643,
+  "final_x": 29.90498437368411,
+  "final_y": 2.307954508521136,
+  "maximum_y": 2.3457067978579857,
   "time_stopped": 0.0,
   "statuses": {},
   "module_times": {
@@ -20,9 +21,9 @@
       "total_s": 0
     },
     "physics": {
-      "calls": 184,
-      "mean_ms": 0.033495152741164456,
-      "total_s": 0.00616310810437426
+      "calls": 193,
+      "mean_ms": 0.03887404145738062,
+      "total_s": 0.007502690001274459
     },
     "render": {
       "calls": 0,

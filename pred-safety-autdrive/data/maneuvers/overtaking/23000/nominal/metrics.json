@@ -1,17 +1,18 @@
 {
+  "ego_model": "CoM kinematic bicycle; ideal steering; MuJoCo force constraint",
   "kind": "overtaking",
   "seed": 23000,
   "controller": "nominal",
   "goal": false,
   "collision": true,
   "certificate_lost": false,
-  "simulated_seconds": 3.4000000000000026,
-  "wall_seconds": 0.025583892012946308,
+  "simulated_seconds": 3.4600000000000026,
+  "wall_seconds": 0.03192270600993652,
   "minimum_aabb_clearance_m": 0.0,
-  "final_x": 26.813494416112462,
-  "final_y": 1.9687459818399435,
-  "maximum_y": 1.9687459818399435,
-  "time_stopped": 0.02,
+  "final_x": 26.412656794490736,
+  "final_y": 2.3050860892264193,
+  "maximum_y": 2.343108889444084,
+  "time_stopped": 0.0,
   "statuses": {},
   "module_times": {
     "decision": {
@@ -20,9 +21,9 @@
       "total_s": 0
     },
     "physics": {
-      "calls": 170,
-      "mean_ms": 0.020507841562742695,
-      "total_s": 0.0034863330656662583
+      "calls": 173,
+      "mean_ms": 0.04136097712329228,
+      "total_s": 0.007155449042329565
     },
     "render": {
       "calls": 0,

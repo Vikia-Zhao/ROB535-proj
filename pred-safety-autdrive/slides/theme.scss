@@ -43,7 +43,8 @@ $selection-bg: #fff1ac;
 .reveal .katex { font-size: 1.02em; }
 .reveal .katex-display { margin: 28px 0; }
 .reveal video { width: 100%; height: 495px; object-fit: contain; background: #f4f7f9; }
-.reveal .scenario-slide video { height: 520px; }
+.reveal .scenario-slide video { height: 540px; display: block; margin: 0 auto; }
+.reveal .scenario-slide > p { font-size: 24px; margin: 12px 0; }
 .reveal .scenario-slide .column p { font-size: .95em; line-height: 1.38; margin-bottom: 24px; }
 .reveal .scenario-comparison-figure { max-height: 345px; }
 #scenario-comparison table { margin: 12px 0; font-size: .82em; }

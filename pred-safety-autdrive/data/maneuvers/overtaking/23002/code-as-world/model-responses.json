@@ -99,7 +99,7 @@
       "implementation_sha256": "e55c707ba8d3d0480422a1bba526625b97331049a2c0e57bb47d6ed33c88e49d",
       "kind": "overtaking"
     },
-    "latency_s": 3.994248693998088,
+    "latency_s": 4.056245141007821,
     "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
     "peak_allocated_gb": 5.245377536
   },
@@ -203,215 +203,7 @@
       "implementation_sha256": "e55c707ba8d3d0480422a1bba526625b97331049a2c0e57bb47d6ed33c88e49d",
       "kind": "overtaking"
     },
-    "latency_s": 4.043624345998978,
-    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
-    "peak_allocated_gb": 5.245377536
-  },
-  {
-    "key": "2cafa1d52c1544c51fcec456eed2543023615177676532e72c11b3d102c5e8ea",
-    "cache_hit": true,
-    "raw": "<think>\n\n</think>\n\n```json\n[\n  {\n    \"action\": \"continue\",\n    \"target_speed\": 2.7,\n    \"delay\": 0.0\n  },\n  {\n    \"action\": \"continue\",\n    \"target_speed\": 8.9,\n    \"delay\": 0.0\n  }\n]\n```",
-    "observation": {
-      "time": 0.0,
-      "actors": [
-        "slow_car",
-        "oncoming_car"
-      ],
-      "route_directions": [
-        [
-          1.0,
-          0.0
-        ],
-        [
-          -1.0,
-          0.0
-        ]
-      ],
-      "speed_bounds": [
-        3.5,
-        10.0
-      ],
-      "positions_xy": [
-        [
-          17.2743,
-          -2.2598
-        ],
-        [
-          58.7542,
-          2.27
-        ]
-      ],
-      "velocities_xy": [
-        [
-          2.7075,
-          -0.0188
-        ],
-        [
-          -8.9032,
-          0.0212
-        ]
-      ],
-      "history_times": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "history_positions_xy": [
-        [
-          [
-            17.2743,
-            -2.2598
-          ],
-          [
-            58.7542,
-            2.27
-          ]
-        ],
-        [
-          [
-            17.2743,
-            -2.2598
-          ],
-          [
-            58.7542,
-            2.27
-          ]
-        ],
-        [
-          [
-            17.2743,
-            -2.2598
-          ],
-          [
-            58.7542,
-            2.27
-          ]
-        ]
-      ]
-    },
-    "descriptor": {
-      "backend": "code-as-world",
-      "model_id": "MirroS-Lab/Code-as-World-VL-4B",
-      "revision": "e40376ec0273abfee74132b7593ed6e39e650f3a",
-      "quantization": "bitsandbytes-nf4-double-bfloat16",
-      "update_seconds": 8.0,
-      "max_new_tokens": 180,
-      "prompt_sha256": "8c047a6f32073b98c7b3bc2b09f4f7c93c2e0e40c9306f58cfb91fe42849be99",
-      "input": "current traffic-camera image and past noisy tracks; ego removed",
-      "versions": {
-        "torch": "2.9.0",
-        "transformers": "5.11.0",
-        "bitsandbytes": "0.50.2",
-        "mujoco": "3.8.1"
-      },
-      "implementation_sha256": "e55c707ba8d3d0480422a1bba526625b97331049a2c0e57bb47d6ed33c88e49d",
-      "kind": "overtaking"
-    },
-    "latency_s": 3.994248693998088,
-    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
-    "peak_allocated_gb": 5.245377536
-  },
-  {
-    "key": "d6ee3f43f602786fc9468173b9e7685fb195b064c520822db9d90af039b55740",
-    "cache_hit": true,
-    "raw": "<think>\n\n</think>\n\n```json\n[\n  {\n    \"action\": \"continue\",\n    \"target_speed\": 2.7,\n    \"delay\": 0.0\n  },\n  {\n    \"action\": \"continue\",\n    \"target_speed\": 8.8,\n    \"delay\": 0.0\n  }\n]\n```",
-    "observation": {
-      "time": 8.0,
-      "actors": [
-        "slow_car",
-        "oncoming_car"
-      ],
-      "route_directions": [
-        [
-          1.0,
-          0.0
-        ],
-        [
-          -1.0,
-          0.0
-        ]
-      ],
-      "speed_bounds": [
-        3.5,
-        10.0
-      ],
-      "positions_xy": [
-        [
-          38.5896,
-          -2.2462
-        ],
-        [
-          -12.4443,
-          2.261
-        ]
-      ],
-      "velocities_xy": [
-        [
-          2.7174,
-          -0.0325
-        ],
-        [
-          -8.8172,
-          -0.009
-        ]
-      ],
-      "history_times": [
-        7.6,
-        7.8,
-        8.0
-      ],
-      "history_positions_xy": [
-        [
-          [
-            37.5026,
-            -2.2332
-          ],
-          [
-            -8.9174,
-            2.2646
-          ]
-        ],
-        [
-          [
-            38.0332,
-            -2.2395
-          ],
-          [
-            -10.6865,
-            2.2626
-          ]
-        ],
-        [
-          [
-            38.5896,
-            -2.2462
-          ],
-          [
-            -12.4443,
-            2.261
-          ]
-        ]
-      ]
-    },
-    "descriptor": {
-      "backend": "code-as-world",
-      "model_id": "MirroS-Lab/Code-as-World-VL-4B",
-      "revision": "e40376ec0273abfee74132b7593ed6e39e650f3a",
-      "quantization": "bitsandbytes-nf4-double-bfloat16",
-      "update_seconds": 8.0,
-      "max_new_tokens": 180,
-      "prompt_sha256": "8c047a6f32073b98c7b3bc2b09f4f7c93c2e0e40c9306f58cfb91fe42849be99",
-      "input": "current traffic-camera image and past noisy tracks; ego removed",
-      "versions": {
-        "torch": "2.9.0",
-        "transformers": "5.11.0",
-        "bitsandbytes": "0.50.2",
-        "mujoco": "3.8.1"
-      },
-      "implementation_sha256": "e55c707ba8d3d0480422a1bba526625b97331049a2c0e57bb47d6ed33c88e49d",
-      "kind": "overtaking"
-    },
-    "latency_s": 4.043624345998978,
+    "latency_s": 4.00498621200677,
     "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
     "peak_allocated_gb": 5.245377536
   },
@@ -515,7 +307,319 @@
       "implementation_sha256": "e55c707ba8d3d0480422a1bba526625b97331049a2c0e57bb47d6ed33c88e49d",
       "kind": "overtaking"
     },
-    "latency_s": 3.9811385850043735,
+    "latency_s": 4.021608276001643,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "peak_allocated_gb": 5.245377536
+  },
+  {
+    "key": "2cafa1d52c1544c51fcec456eed2543023615177676532e72c11b3d102c5e8ea",
+    "cache_hit": true,
+    "raw": "<think>\n\n</think>\n\n```json\n[\n  {\n    \"action\": \"continue\",\n    \"target_speed\": 2.7,\n    \"delay\": 0.0\n  },\n  {\n    \"action\": \"continue\",\n    \"target_speed\": 8.9,\n    \"delay\": 0.0\n  }\n]\n```",
+    "observation": {
+      "time": 0.0,
+      "actors": [
+        "slow_car",
+        "oncoming_car"
+      ],
+      "route_directions": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed_bounds": [
+        3.5,
+        10.0
+      ],
+      "positions_xy": [
+        [
+          17.2743,
+          -2.2598
+        ],
+        [
+          58.7542,
+          2.27
+        ]
+      ],
+      "velocities_xy": [
+        [
+          2.7075,
+          -0.0188
+        ],
+        [
+          -8.9032,
+          0.0212
+        ]
+      ],
+      "history_times": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "history_positions_xy": [
+        [
+          [
+            17.2743,
+            -2.2598
+          ],
+          [
+            58.7542,
+            2.27
+          ]
+        ],
+        [
+          [
+            17.2743,
+            -2.2598
+          ],
+          [
+            58.7542,
+            2.27
+          ]
+        ],
+        [
+          [
+            17.2743,
+            -2.2598
+          ],
+          [
+            58.7542,
+            2.27
+          ]
+        ]
+      ]
+    },
+    "descriptor": {
+      "backend": "code-as-world",
+      "model_id": "MirroS-Lab/Code-as-World-VL-4B",
+      "revision": "e40376ec0273abfee74132b7593ed6e39e650f3a",
+      "quantization": "bitsandbytes-nf4-double-bfloat16",
+      "update_seconds": 8.0,
+      "max_new_tokens": 180,
+      "prompt_sha256": "8c047a6f32073b98c7b3bc2b09f4f7c93c2e0e40c9306f58cfb91fe42849be99",
+      "input": "current traffic-camera image and past noisy tracks; ego removed",
+      "versions": {
+        "torch": "2.9.0",
+        "transformers": "5.11.0",
+        "bitsandbytes": "0.50.2",
+        "mujoco": "3.8.1"
+      },
+      "implementation_sha256": "e55c707ba8d3d0480422a1bba526625b97331049a2c0e57bb47d6ed33c88e49d",
+      "kind": "overtaking"
+    },
+    "latency_s": 4.056245141007821,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "peak_allocated_gb": 5.245377536
+  },
+  {
+    "key": "d6ee3f43f602786fc9468173b9e7685fb195b064c520822db9d90af039b55740",
+    "cache_hit": true,
+    "raw": "<think>\n\n</think>\n\n```json\n[\n  {\n    \"action\": \"continue\",\n    \"target_speed\": 2.7,\n    \"delay\": 0.0\n  },\n  {\n    \"action\": \"continue\",\n    \"target_speed\": 8.8,\n    \"delay\": 0.0\n  }\n]\n```",
+    "observation": {
+      "time": 8.0,
+      "actors": [
+        "slow_car",
+        "oncoming_car"
+      ],
+      "route_directions": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed_bounds": [
+        3.5,
+        10.0
+      ],
+      "positions_xy": [
+        [
+          38.5896,
+          -2.2462
+        ],
+        [
+          -12.4443,
+          2.261
+        ]
+      ],
+      "velocities_xy": [
+        [
+          2.7174,
+          -0.0325
+        ],
+        [
+          -8.8172,
+          -0.009
+        ]
+      ],
+      "history_times": [
+        7.6,
+        7.8,
+        8.0
+      ],
+      "history_positions_xy": [
+        [
+          [
+            37.5026,
+            -2.2332
+          ],
+          [
+            -8.9174,
+            2.2646
+          ]
+        ],
+        [
+          [
+            38.0332,
+            -2.2395
+          ],
+          [
+            -10.6865,
+            2.2626
+          ]
+        ],
+        [
+          [
+            38.5896,
+            -2.2462
+          ],
+          [
+            -12.4443,
+            2.261
+          ]
+        ]
+      ]
+    },
+    "descriptor": {
+      "backend": "code-as-world",
+      "model_id": "MirroS-Lab/Code-as-World-VL-4B",
+      "revision": "e40376ec0273abfee74132b7593ed6e39e650f3a",
+      "quantization": "bitsandbytes-nf4-double-bfloat16",
+      "update_seconds": 8.0,
+      "max_new_tokens": 180,
+      "prompt_sha256": "8c047a6f32073b98c7b3bc2b09f4f7c93c2e0e40c9306f58cfb91fe42849be99",
+      "input": "current traffic-camera image and past noisy tracks; ego removed",
+      "versions": {
+        "torch": "2.9.0",
+        "transformers": "5.11.0",
+        "bitsandbytes": "0.50.2",
+        "mujoco": "3.8.1"
+      },
+      "implementation_sha256": "e55c707ba8d3d0480422a1bba526625b97331049a2c0e57bb47d6ed33c88e49d",
+      "kind": "overtaking"
+    },
+    "latency_s": 4.00498621200677,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "peak_allocated_gb": 5.245377536
+  },
+  {
+    "key": "593aa27188747957fb999d3593b238ac994db55a4e0db75d44518c836e437684",
+    "cache_hit": true,
+    "raw": "<think>\n\n</think>\n\n```json\n[\n  {\n    \"action\": \"continue\",\n    \"target_speed\": 2.6,\n    \"delay\": 0.0\n  },\n  {\n    \"action\": \"continue\",\n    \"target_speed\": 9.0,\n    \"delay\": 0.0\n  }\n]\n```",
+    "observation": {
+      "time": 16.0,
+      "actors": [
+        "slow_car",
+        "oncoming_car"
+      ],
+      "route_directions": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed_bounds": [
+        3.5,
+        10.0
+      ],
+      "positions_xy": [
+        [
+          59.8721,
+          -2.2558
+        ],
+        [
+          -83.6641,
+          2.265
+        ]
+      ],
+      "velocities_xy": [
+        [
+          2.6212,
+          0.0043
+        ],
+        [
+          -8.9749,
+          0.014
+        ]
+      ],
+      "history_times": [
+        15.6,
+        15.8,
+        16.0
+      ],
+      "history_positions_xy": [
+        [
+          [
+            58.8236,
+            -2.2575
+          ],
+          [
+            -80.0742,
+            2.2594
+          ]
+        ],
+        [
+          [
+            59.3488,
+            -2.2421
+          ],
+          [
+            -81.8666,
+            2.2614
+          ]
+        ],
+        [
+          [
+            59.8721,
+            -2.2558
+          ],
+          [
+            -83.6641,
+            2.265
+          ]
+        ]
+      ]
+    },
+    "descriptor": {
+      "backend": "code-as-world",
+      "model_id": "MirroS-Lab/Code-as-World-VL-4B",
+      "revision": "e40376ec0273abfee74132b7593ed6e39e650f3a",
+      "quantization": "bitsandbytes-nf4-double-bfloat16",
+      "update_seconds": 8.0,
+      "max_new_tokens": 180,
+      "prompt_sha256": "8c047a6f32073b98c7b3bc2b09f4f7c93c2e0e40c9306f58cfb91fe42849be99",
+      "input": "current traffic-camera image and past noisy tracks; ego removed",
+      "versions": {
+        "torch": "2.9.0",
+        "transformers": "5.11.0",
+        "bitsandbytes": "0.50.2",
+        "mujoco": "3.8.1"
+      },
+      "implementation_sha256": "e55c707ba8d3d0480422a1bba526625b97331049a2c0e57bb47d6ed33c88e49d",
+      "kind": "overtaking"
+    },
+    "latency_s": 4.021608276001643,
     "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
     "peak_allocated_gb": 5.245377536
   },
@@ -619,7 +723,7 @@
       "implementation_sha256": "e55c707ba8d3d0480422a1bba526625b97331049a2c0e57bb47d6ed33c88e49d",
       "kind": "overtaking"
     },
-    "latency_s": 4.007317452007555,
+    "latency_s": 3.9699015429941937,
     "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
     "peak_allocated_gb": 5.245377536
   }

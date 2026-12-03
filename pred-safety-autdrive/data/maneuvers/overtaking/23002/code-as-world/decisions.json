@@ -2,7 +2,7 @@
   {
     "time": 0.0,
     "status": "COMMIT",
-    "prefix": 1.0,
+    "prefix": 0.2,
     "backup": "stop_right",
     "certified": true,
     "events": "[{\"action\": \"continue\", \"target_speed\": 2.7, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 8.9, \"delay\": 0.0}]"
@@ -10,45 +10,13 @@
   {
     "time": 0.2,
     "status": "COMMIT",
-    "prefix": 0.6,
+    "prefix": 0.2,
     "backup": "stop_right",
     "certified": true,
     "events": "[{\"action\": \"continue\", \"target_speed\": 2.7, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 8.9, \"delay\": 0.0}]"
   },
   {
     "time": 0.4,
-    "status": "COMMIT",
-    "prefix": 0.6,
-    "backup": "stop_right",
-    "certified": true,
-    "events": "[{\"action\": \"continue\", \"target_speed\": 2.7, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 8.9, \"delay\": 0.0}]"
-  },
-  {
-    "time": 0.6,
-    "status": "COMMIT",
-    "prefix": 0.6,
-    "backup": "stop_right",
-    "certified": true,
-    "events": "[{\"action\": \"continue\", \"target_speed\": 2.7, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 8.9, \"delay\": 0.0}]"
-  },
-  {
-    "time": 0.8,
-    "status": "COMMIT",
-    "prefix": 0.2,
-    "backup": "stop_right",
-    "certified": true,
-    "events": "[{\"action\": \"continue\", \"target_speed\": 2.7, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 8.9, \"delay\": 0.0}]"
-  },
-  {
-    "time": 1.0,
-    "status": "COMMIT",
-    "prefix": 0.2,
-    "backup": "stop_right",
-    "certified": true,
-    "events": "[{\"action\": \"continue\", \"target_speed\": 2.7, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 8.9, \"delay\": 0.0}]"
-  },
-  {
-    "time": 1.2,
     "status": "RETAIN",
     "prefix": 0.2,
     "backup": "stop_right",
@@ -56,8 +24,40 @@
     "events": "[{\"action\": \"continue\", \"target_speed\": 2.7, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 8.9, \"delay\": 0.0}]"
   },
   {
-    "time": 1.4000000000000001,
+    "time": 0.6,
     "status": "COMMIT",
+    "prefix": 0.2,
+    "backup": "stop_right",
+    "certified": true,
+    "events": "[{\"action\": \"continue\", \"target_speed\": 2.7, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 8.9, \"delay\": 0.0}]"
+  },
+  {
+    "time": 0.8,
+    "status": "RETAIN",
+    "prefix": 0.2,
+    "backup": "stop_right",
+    "certified": true,
+    "events": "[{\"action\": \"continue\", \"target_speed\": 2.7, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 8.9, \"delay\": 0.0}]"
+  },
+  {
+    "time": 1.0,
+    "status": "RETAIN",
+    "prefix": 0.2,
+    "backup": "stop_right",
+    "certified": true,
+    "events": "[{\"action\": \"continue\", \"target_speed\": 2.7, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 8.9, \"delay\": 0.0}]"
+  },
+  {
+    "time": 1.2,
+    "status": "COMMIT",
+    "prefix": 0.2,
+    "backup": "stop_right",
+    "certified": true,
+    "events": "[{\"action\": \"continue\", \"target_speed\": 2.7, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 8.9, \"delay\": 0.0}]"
+  },
+  {
+    "time": 1.4000000000000001,
+    "status": "RETAIN",
     "prefix": 0.2,
     "backup": "stop_right",
     "certified": true,
@@ -81,7 +81,7 @@
   },
   {
     "time": 2.0,
-    "status": "COMMIT",
+    "status": "RETAIN",
     "prefix": 0.2,
     "backup": "stop_right",
     "certified": true,
@@ -121,7 +121,7 @@
   },
   {
     "time": 3.0,
-    "status": "COMMIT",
+    "status": "RETAIN",
     "prefix": 0.2,
     "backup": "stop_right",
     "certified": true,
@@ -137,7 +137,7 @@
   },
   {
     "time": 3.4,
-    "status": "RETAIN",
+    "status": "COMMIT",
     "prefix": 0.2,
     "backup": "stop_right",
     "certified": true,
@@ -145,7 +145,7 @@
   },
   {
     "time": 3.6,
-    "status": "COMMIT",
+    "status": "RETAIN",
     "prefix": 0.2,
     "backup": "stop_right",
     "certified": true,
@@ -161,8 +161,8 @@
   },
   {
     "time": 4.0,
-    "status": "COMMIT",
-    "prefix": 0.6,
+    "status": "RETAIN",
+    "prefix": 0.2,
     "backup": "stop_right",
     "certified": true,
     "events": "[{\"action\": \"continue\", \"target_speed\": 2.7, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 8.9, \"delay\": 0.0}]"
@@ -170,7 +170,7 @@
   {
     "time": 4.2,
     "status": "COMMIT",
-    "prefix": 0.6,
+    "prefix": 0.2,
     "backup": "stop_right",
     "certified": true,
     "events": "[{\"action\": \"continue\", \"target_speed\": 2.7, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 8.9, \"delay\": 0.0}]"
@@ -185,7 +185,7 @@
   },
   {
     "time": 4.6000000000000005,
-    "status": "COMMIT",
+    "status": "RETAIN",
     "prefix": 0.2,
     "backup": "stop_right",
     "certified": true,
@@ -209,56 +209,56 @@
   },
   {
     "time": 5.2,
-    "status": "COMMIT",
-    "prefix": 2.4,
+    "status": "RETAIN",
+    "prefix": 0.2,
     "backup": "stop_right",
     "certified": true,
     "events": "[{\"action\": \"continue\", \"target_speed\": 2.7, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 8.9, \"delay\": 0.0}]"
   },
   {
     "time": 5.4,
-    "status": "COMMIT",
-    "prefix": 2.4,
+    "status": "RETAIN",
+    "prefix": 0.2,
     "backup": "stop_right",
     "certified": true,
     "events": "[{\"action\": \"continue\", \"target_speed\": 2.7, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 8.9, \"delay\": 0.0}]"
   },
   {
     "time": 5.6000000000000005,
-    "status": "COMMIT",
-    "prefix": 1.6,
+    "status": "RETAIN",
+    "prefix": 0.2,
     "backup": "stop_right",
     "certified": true,
     "events": "[{\"action\": \"continue\", \"target_speed\": 2.7, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 8.9, \"delay\": 0.0}]"
   },
   {
     "time": 5.8,
-    "status": "COMMIT",
-    "prefix": 1.6,
+    "status": "RETAIN",
+    "prefix": 0.2,
     "backup": "stop_right",
     "certified": true,
     "events": "[{\"action\": \"continue\", \"target_speed\": 2.7, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 8.9, \"delay\": 0.0}]"
   },
   {
     "time": 6.0,
-    "status": "COMMIT",
-    "prefix": 1.6,
+    "status": "RETAIN",
+    "prefix": 0.2,
     "backup": "stop_right",
     "certified": true,
     "events": "[{\"action\": \"continue\", \"target_speed\": 2.7, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 8.9, \"delay\": 0.0}]"
   },
   {
     "time": 6.2,
-    "status": "COMMIT",
-    "prefix": 1.6,
+    "status": "RETAIN",
+    "prefix": 0.2,
     "backup": "stop_right",
     "certified": true,
     "events": "[{\"action\": \"continue\", \"target_speed\": 2.7, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 8.9, \"delay\": 0.0}]"
   },
   {
     "time": 6.4,
-    "status": "COMMIT",
-    "prefix": 1.6,
+    "status": "RETAIN",
+    "prefix": 0.2,
     "backup": "stop_right",
     "certified": true,
     "events": "[{\"action\": \"continue\", \"target_speed\": 2.7, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 8.9, \"delay\": 0.0}]"
@@ -266,160 +266,160 @@
   {
     "time": 6.6000000000000005,
     "status": "COMMIT",
-    "prefix": 1.6,
+    "prefix": 0.2,
     "backup": "stop_right",
     "certified": true,
     "events": "[{\"action\": \"continue\", \"target_speed\": 2.7, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 8.9, \"delay\": 0.0}]"
   },
   {
     "time": 6.8,
-    "status": "COMMIT",
-    "prefix": 1.0,
+    "status": "RETAIN",
+    "prefix": 0.2,
     "backup": "stop_right",
     "certified": true,
     "events": "[{\"action\": \"continue\", \"target_speed\": 2.7, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 8.9, \"delay\": 0.0}]"
   },
   {
     "time": 7.0,
-    "status": "COMMIT",
-    "prefix": 1.0,
+    "status": "RETAIN",
+    "prefix": 0.2,
     "backup": "stop_right",
     "certified": true,
     "events": "[{\"action\": \"continue\", \"target_speed\": 2.7, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 8.9, \"delay\": 0.0}]"
   },
   {
     "time": 7.2,
-    "status": "COMMIT",
-    "prefix": 1.0,
+    "status": "RETAIN",
+    "prefix": 0.2,
     "backup": "stop_right",
     "certified": true,
     "events": "[{\"action\": \"continue\", \"target_speed\": 2.7, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 8.9, \"delay\": 0.0}]"
   },
   {
     "time": 7.4,
-    "status": "COMMIT",
-    "prefix": 1.0,
+    "status": "RETAIN",
+    "prefix": 0.2,
     "backup": "stop_right",
     "certified": true,
     "events": "[{\"action\": \"continue\", \"target_speed\": 2.7, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 8.9, \"delay\": 0.0}]"
   },
   {
     "time": 7.6000000000000005,
-    "status": "COMMIT",
-    "prefix": 0.6,
+    "status": "RETAIN",
+    "prefix": 0.2,
     "backup": "stop_right",
     "certified": true,
     "events": "[{\"action\": \"continue\", \"target_speed\": 2.7, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 8.9, \"delay\": 0.0}]"
   },
   {
     "time": 7.8,
-    "status": "COMMIT",
-    "prefix": 0.6,
+    "status": "RETAIN",
+    "prefix": 0.2,
     "backup": "stop_right",
     "certified": true,
     "events": "[{\"action\": \"continue\", \"target_speed\": 2.7, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 8.9, \"delay\": 0.0}]"
   },
   {
     "time": 8.0,
-    "status": "COMMIT",
-    "prefix": 3.6,
-    "backup": "cruise_right",
+    "status": "RETAIN",
+    "prefix": 0.2,
+    "backup": "stop_right",
     "certified": true,
-    "events": "[{\"action\": \"continue\", \"target_speed\": 2.7, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 8.8, \"delay\": 0.0}]"
+    "events": "[{\"action\": \"continue\", \"target_speed\": 2.7, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 8.9, \"delay\": 0.0}]"
   },
   {
     "time": 8.2,
-    "status": "COMMIT",
-    "prefix": 3.6,
-    "backup": "cruise_right",
+    "status": "RETAIN",
+    "prefix": 0.2,
+    "backup": "stop_right",
     "certified": true,
-    "events": "[{\"action\": \"continue\", \"target_speed\": 2.7, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 8.8, \"delay\": 0.0}]"
+    "events": "[{\"action\": \"continue\", \"target_speed\": 2.7, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 8.9, \"delay\": 0.0}]"
   },
   {
     "time": 8.4,
-    "status": "COMMIT",
-    "prefix": 4.4,
-    "backup": "cruise_right",
+    "status": "RETAIN",
+    "prefix": 0.2,
+    "backup": "stop_right",
     "certified": true,
-    "events": "[{\"action\": \"continue\", \"target_speed\": 2.7, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 8.8, \"delay\": 0.0}]"
+    "events": "[{\"action\": \"continue\", \"target_speed\": 2.7, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 8.9, \"delay\": 0.0}]"
   },
   {
     "time": 8.6,
-    "status": "COMMIT",
-    "prefix": 4.4,
-    "backup": "cruise_right",
+    "status": "RETAIN",
+    "prefix": 0.2,
+    "backup": "stop_right",
     "certified": true,
-    "events": "[{\"action\": \"continue\", \"target_speed\": 2.7, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 8.8, \"delay\": 0.0}]"
+    "events": "[{\"action\": \"continue\", \"target_speed\": 2.7, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 8.9, \"delay\": 0.0}]"
   },
   {
     "time": 8.8,
-    "status": "COMMIT",
-    "prefix": 4.4,
-    "backup": "cruise_right",
+    "status": "RETAIN",
+    "prefix": 0.2,
+    "backup": "stop_right",
     "certified": true,
-    "events": "[{\"action\": \"continue\", \"target_speed\": 2.7, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 8.8, \"delay\": 0.0}]"
+    "events": "[{\"action\": \"continue\", \"target_speed\": 2.7, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 8.9, \"delay\": 0.0}]"
   },
   {
     "time": 9.0,
     "status": "COMMIT",
-    "prefix": 4.4,
-    "backup": "cruise_right",
+    "prefix": 0.2,
+    "backup": "stop_right",
     "certified": true,
     "events": "[{\"action\": \"continue\", \"target_speed\": 2.7, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 8.8, \"delay\": 0.0}]"
   },
   {
     "time": 9.200000000000001,
-    "status": "COMMIT",
-    "prefix": 4.4,
-    "backup": "cruise_right",
+    "status": "RETAIN",
+    "prefix": 0.2,
+    "backup": "stop_right",
     "certified": true,
     "events": "[{\"action\": \"continue\", \"target_speed\": 2.7, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 8.8, \"delay\": 0.0}]"
   },
   {
     "time": 9.4,
-    "status": "COMMIT",
-    "prefix": 4.4,
-    "backup": "cruise_right",
+    "status": "RETAIN",
+    "prefix": 0.2,
+    "backup": "stop_right",
     "certified": true,
     "events": "[{\"action\": \"continue\", \"target_speed\": 2.7, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 8.8, \"delay\": 0.0}]"
   },
   {
     "time": 9.6,
-    "status": "COMMIT",
-    "prefix": 4.4,
-    "backup": "cruise_right",
+    "status": "RETAIN",
+    "prefix": 0.2,
+    "backup": "stop_right",
     "certified": true,
     "events": "[{\"action\": \"continue\", \"target_speed\": 2.7, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 8.8, \"delay\": 0.0}]"
   },
   {
     "time": 9.8,
-    "status": "COMMIT",
-    "prefix": 4.4,
-    "backup": "cruise_right",
+    "status": "RETAIN",
+    "prefix": 0.2,
+    "backup": "stop_right",
     "certified": true,
     "events": "[{\"action\": \"continue\", \"target_speed\": 2.7, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 8.8, \"delay\": 0.0}]"
   },
   {
     "time": 10.0,
-    "status": "COMMIT",
-    "prefix": 4.4,
-    "backup": "cruise_right",
+    "status": "RETAIN",
+    "prefix": 0.2,
+    "backup": "stop_right",
     "certified": true,
     "events": "[{\"action\": \"continue\", \"target_speed\": 2.7, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 8.8, \"delay\": 0.0}]"
   },
   {
     "time": 10.200000000000001,
-    "status": "COMMIT",
-    "prefix": 4.4,
-    "backup": "cruise_right",
+    "status": "RETAIN",
+    "prefix": 0.2,
+    "backup": "stop_right",
     "certified": true,
     "events": "[{\"action\": \"continue\", \"target_speed\": 2.7, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 8.8, \"delay\": 0.0}]"
   },
   {
     "time": 10.4,
-    "status": "COMMIT",
-    "prefix": 4.4,
-    "backup": "cruise_right",
+    "status": "RETAIN",
+    "prefix": 0.2,
+    "backup": "stop_right",
     "certified": true,
     "events": "[{\"action\": \"continue\", \"target_speed\": 2.7, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 8.8, \"delay\": 0.0}]"
   },
@@ -630,5 +630,77 @@
     "backup": "cruise_right",
     "certified": true,
     "events": "[{\"action\": \"continue\", \"target_speed\": 2.7, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 8.8, \"delay\": 0.0}]"
+  },
+  {
+    "time": 15.8,
+    "status": "COMMIT",
+    "prefix": 4.4,
+    "backup": "cruise_right",
+    "certified": true,
+    "events": "[{\"action\": \"continue\", \"target_speed\": 2.7, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 8.8, \"delay\": 0.0}]"
+  },
+  {
+    "time": 16.0,
+    "status": "COMMIT",
+    "prefix": 4.4,
+    "backup": "cruise_right",
+    "certified": true,
+    "events": "[{\"action\": \"continue\", \"target_speed\": 2.6, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 9.0, \"delay\": 0.0}]"
+  },
+  {
+    "time": 16.2,
+    "status": "COMMIT",
+    "prefix": 4.4,
+    "backup": "cruise_right",
+    "certified": true,
+    "events": "[{\"action\": \"continue\", \"target_speed\": 2.6, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 9.0, \"delay\": 0.0}]"
+  },
+  {
+    "time": 16.4,
+    "status": "COMMIT",
+    "prefix": 4.4,
+    "backup": "cruise_right",
+    "certified": true,
+    "events": "[{\"action\": \"continue\", \"target_speed\": 2.6, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 9.0, \"delay\": 0.0}]"
+  },
+  {
+    "time": 16.6,
+    "status": "COMMIT",
+    "prefix": 4.4,
+    "backup": "cruise_right",
+    "certified": true,
+    "events": "[{\"action\": \"continue\", \"target_speed\": 2.6, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 9.0, \"delay\": 0.0}]"
+  },
+  {
+    "time": 16.8,
+    "status": "COMMIT",
+    "prefix": 4.4,
+    "backup": "cruise_right",
+    "certified": true,
+    "events": "[{\"action\": \"continue\", \"target_speed\": 2.6, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 9.0, \"delay\": 0.0}]"
+  },
+  {
+    "time": 17.0,
+    "status": "COMMIT",
+    "prefix": 4.4,
+    "backup": "cruise_right",
+    "certified": true,
+    "events": "[{\"action\": \"continue\", \"target_speed\": 2.6, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 9.0, \"delay\": 0.0}]"
+  },
+  {
+    "time": 17.2,
+    "status": "COMMIT",
+    "prefix": 4.4,
+    "backup": "cruise_right",
+    "certified": true,
+    "events": "[{\"action\": \"continue\", \"target_speed\": 2.6, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 9.0, \"delay\": 0.0}]"
+  },
+  {
+    "time": 17.400000000000002,
+    "status": "COMMIT",
+    "prefix": 4.4,
+    "backup": "cruise_right",
+    "certified": true,
+    "events": "[{\"action\": \"continue\", \"target_speed\": 2.6, \"delay\": 0.0}, {\"action\": \"continue\", \"target_speed\": 9.0, \"delay\": 0.0}]"
   }
 ]

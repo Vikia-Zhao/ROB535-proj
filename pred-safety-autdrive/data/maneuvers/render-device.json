@@ -1,5 +1,6 @@
 {
-  "renderer": "NVIDIA GeForce RTX 4060 Laptop GPU/PCIe/SSE2",
   "vendor": "NVIDIA Corporation",
-  "opengl": "4.6.0 NVIDIA 560.28.03"
+  "renderer": "NVIDIA GeForce RTX 4060 Laptop GPU/PCIe/SSE2",
+  "version": "4.6.0 NVIDIA 560.28.03",
+  "physics": "MuJoCo CPU; constrained kinematic bicycle"
 }

@@ -99,7 +99,7 @@
       "implementation_sha256": "e55c707ba8d3d0480422a1bba526625b97331049a2c0e57bb47d6ed33c88e49d",
       "kind": "intersection"
     },
-    "latency_s": 4.99195297199185,
+    "latency_s": 4.3084278969909064,
     "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
     "peak_allocated_gb": 5.245377536
   },
@@ -203,7 +203,7 @@
       "implementation_sha256": "e55c707ba8d3d0480422a1bba526625b97331049a2c0e57bb47d6ed33c88e49d",
       "kind": "intersection"
     },
-    "latency_s": 5.0123058010067325,
+    "latency_s": 3.969838528006221,
     "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
     "peak_allocated_gb": 5.245377536
   },
@@ -307,7 +307,7 @@
       "implementation_sha256": "e55c707ba8d3d0480422a1bba526625b97331049a2c0e57bb47d6ed33c88e49d",
       "kind": "intersection"
     },
-    "latency_s": 4.99195297199185,
+    "latency_s": 4.3084278969909064,
     "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
     "peak_allocated_gb": 5.245377536
   },
@@ -411,7 +411,7 @@
       "implementation_sha256": "e55c707ba8d3d0480422a1bba526625b97331049a2c0e57bb47d6ed33c88e49d",
       "kind": "intersection"
     },
-    "latency_s": 5.0123058010067325,
+    "latency_s": 3.969838528006221,
     "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
     "peak_allocated_gb": 5.245377536
   },
@@ -515,7 +515,7 @@
       "implementation_sha256": "e55c707ba8d3d0480422a1bba526625b97331049a2c0e57bb47d6ed33c88e49d",
       "kind": "intersection"
     },
-    "latency_s": 4.928653814000427,
+    "latency_s": 4.053752520994749,
     "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
     "peak_allocated_gb": 5.245377536
   },
@@ -619,7 +619,7 @@
       "implementation_sha256": "e55c707ba8d3d0480422a1bba526625b97331049a2c0e57bb47d6ed33c88e49d",
       "kind": "intersection"
     },
-    "latency_s": 4.949255182000343,
+    "latency_s": 4.048501492012292,
     "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
     "peak_allocated_gb": 5.245377536
   }

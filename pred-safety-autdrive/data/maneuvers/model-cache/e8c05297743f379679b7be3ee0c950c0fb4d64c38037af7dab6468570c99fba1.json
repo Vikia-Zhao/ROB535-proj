@@ -96,7 +96,7 @@
     "implementation_sha256": "e55c707ba8d3d0480422a1bba526625b97331049a2c0e57bb47d6ed33c88e49d",
     "kind": "lane_change"
   },
-  "latency_s": 6.268240687990328,
+  "latency_s": 4.067621271999087,
   "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
   "peak_allocated_gb": 5.245377536
 }

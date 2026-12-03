@@ -8,6 +8,9 @@ import shutil
 from pathlib import Path
 
 import numpy as np
+from PIL import Image
+
+from pred_safety_autdrive.maneuvers.prediction import DESCRIPTIONS, PROMPT
 
 KINDS = ("intersection", "lane_change", "overtaking")
 LABELS = ("Intersection", "Lane change", "Overtaking")
@@ -149,6 +152,7 @@ def main():
                     "decisions.json",
                     "scene.xml",
                     "model-responses.json",
+                    "forecasts.json.gz",
                 ):
                     if (run / file).exists():
                         shutil.copy2(run / file, target / file)
@@ -168,8 +172,21 @@ def main():
         (source / "intersection/23000/code-as-world/model-responses.json").read_text()
     )
     first = next(r for r in responses if r["observation"]["time"] == 8.0)
+    example = evidence / "vlm-example"
+    example.mkdir(exist_ok=True)
+    (example / "input.txt").write_text(
+        PROMPT
+        + DESCRIPTIONS["intersection"]
+        + "\nMeasurements:\n"
+        + json.dumps(first["observation"])
+    )
+    (example / "output.txt").write_text(first["raw"])
+    (example / "measurements.json").write_text(json.dumps(first["observation"], indent=2) + "\n")
     shutil.copy2(source / "model-cache" / (first["key"] + ".png"), assets / "model-input.png")
     paths_figure(source, assets / "paths.svg")
+    Image.open(source / "intersection/23000/code-as-world/prediction-occupancy.png").crop(
+        (960, 80, 1600, 720)
+    ).save(assets / "occupancy-map.png")
     slide = """## Three different driving maneuvers {#driving-scenarios data-section="Results"}
 
 ![Intersection, lane change around a stopped car, and overtaking on a two-way road.](assets/maneuvers/overview.svg){.diagram}
@@ -207,27 +224,32 @@ These are separate scenario generators with separate calibration. Results use th
 
 {description}
 
-:::: {{.columns}}
-::: {{.column width="66%"}}
 <video controls preload="metadata" poster="assets/maneuvers/{kind}-code-as-world.jpg" src="assets/maneuvers/{kind}-code-as-world.mp4" aria-label="Recorded VLM Gatekeeper {label.lower()} maneuver in MuJoCo"></video>
-:::
-::: {{.column width="31%"}}
-### VLM + Gatekeeper
 
-**{outcome}**
-
-Time stopped: **{result["time_stopped"]:.2f} s**
-
-{state}
-:::
-::::
-
-::: {{.source}}
-Actual MuJoCo recording. Cyan: our car. Green: nominal path. Coral: backup path. Playback omits inference pauses.
-:::
+**{outcome}.** {state}
 
 ::: {{.notes}}
 Source: data/maneuvers/{kind}/23000/code-as-world. These are measured outcomes for the first test seed. Wall time including recording and excluding initialization: {result["wall_seconds"]:.2f} s. Coverage of the complete sampled episode: {result["covered"]}. The remaining two tests are included in the following results table. The corresponding constant-velocity video is archived beside this video in slides/assets/maneuvers.
+:::
+
+"""
+    passing = next(
+        r
+        for r in rows
+        if r["kind"] == "overtaking"
+        and r["seed"] == 23000
+        and r["controller"] == "constant-velocity"
+    )
+    slide += f"""## Overtaking with the constant-velocity baseline {{#overtaking-baseline .scenario-slide data-section="Results"}}
+
+Same traffic, bicycle model, and Gatekeeper. This controller uses constant-velocity traffic forecasts.
+
+<video controls preload="metadata" poster="assets/maneuvers/overtaking-constant-velocity.jpg" src="assets/maneuvers/overtaking-constant-velocity.mp4" aria-label="Constant velocity Gatekeeper overtaking comparison in MuJoCo"></video>
+
+**{"Completed the pass and returned" if passing["goal"] else "Did not complete the maneuver"} in {passing["simulated_seconds"]:.2f} s.**
+
+::: {{.notes}}
+This is the same preselected first test seed, 23000, as the preceding VLM video. Both controllers use separately calibrated occupancy and the same bicycle dynamics, nominal controller, candidate prefixes, and backup contracts. The VLM run times out at 24 s before returning to its lane. Source: data/maneuvers/overtaking/23000/constant-velocity and code-as-world.
 :::
 
 """
@@ -249,11 +271,27 @@ Source: data/maneuvers/{kind}/23000/code-as-world. These are measured outcomes f
 Three tests per maneuver. Each calibrated predictor uses its own frozen error bounds.
 
 ::: {.takeaway}
-Constant-speed traffic makes constant velocity a strong baseline. These tests do not establish a VLM advantage.
+The bicycle constraint exposes two VLM-controller timeouts. Constant velocity completes all nine tests in this constant-speed traffic setting.
 :::
 
 ::: {.notes}
 Counts are computed from data/maneuvers/summary.json. A covered episode has every indexed two-dimensional actor-position error inside the calibrated region. Coverage and collision avoidance are separate measurements. Nominal driving has no certificate or conformal region. Nine tests per controller are too few to estimate a safety rate reliably. The comparison uses equal training/calibration/test counts for the two predictors.
+:::
+
+## Two runs keep a backup but miss the goal {#bicycle-failures data-section="Results"}
+
+### Lane change, test 23002
+
+The car stops close to the blockage. The available forward-only candidates cannot finish a safe merge from that stopped position.
+
+### Overtaking, test 23000
+
+The car enters the opposing lane and advances past the slow car, but has not returned when the **24 s** episode ends.
+
+**Neither run collides or loses its checked continuation. A valid backup does not guarantee progress toward the goal.**
+
+::: {.notes}
+Measured final states: lane change x=28.52 m, y=-2.19 m, stopped behind the blockage, with TERMINAL decisions at the end. Overtaking x=86.54 m, y=2.35 m, with a retained/committed return-and-cruise backup. These failures refer to the available finite candidate search and episode deadline. They do not prove that no feasible trajectory exists. The same matched traffic is completed by the constant-velocity baseline. Test cases were not used to retune the final bicycle controller. Source: data/maneuvers/summary.json and corresponding trajectories/decisions.
 :::
 
 ## Recorded paths differ across the maneuvers {#scenario-comparison data-section="Results"}
@@ -267,11 +305,18 @@ Measured x–y paths for seed 23000. Lateral spacing is enlarged to make lane ch
 :::
 
 ::: {.notes}
-Source: the three controllers’ trajectory.csv files under data/maneuvers/*/23000. Intersection motion remains in the original lane. The lane-change route ends in the adjacent lane. Overtaking uses the opposing lane temporarily and returns to the original lane. Each trace ends on arrival, collision, or timeout. Overlapping traces may obscure one another; the outcome table includes every run.
+Source: the three controllers’ trajectory.csv files under data/maneuvers/*/23000. Intersection motion remains in the original lane. The lane-change route ends in the adjacent lane. The constant-velocity overtaking run returns to the original lane; the VLM run remains in the opposing lane when its time limit expires. Each trace ends on arrival, collision, or timeout. Overlapping traces may obscure one another; the outcome table includes every run.
 :::
 
 """
-    records = [json.loads(f.read_text()) for f in cache.glob("*.json")]
+    fresh = {}
+    for file in source.glob("*/23*/code-as-world/model-responses.json"):
+        for record in json.loads(file.read_text()):
+            if not record["cache_hit"]:
+                fresh[record["key"]] = record
+    if not fresh:
+        raise ValueError("Fresh GPU measurements required for the reported inference timings")
+    records = list(fresh.values())
     generation = [record["latency_s"] for record in records]
     vlm_rows = [r for r in rows if r["controller"] == "code-as-world"]
 
@@ -281,7 +326,7 @@ Source: the three controllers’ trajectory.csv files under data/maneuvers/*/230
 
     slide += f"""## VLM inference still blocks real-time control {{#compute-time data-section="Results"}}
 
-**Fresh VLM generation:** {np.mean(generation):.2f} s per call on average, across {len(generation)} GPU calls.
+**Fresh VLM generation:** {np.mean(generation):.2f} s per call on average, across {len(generation)} GPU calls in test episodes.
 
 The control loop requests a decision every **0.2 simulated seconds**. Model events refresh every **8 simulated seconds**.
 
@@ -292,7 +337,7 @@ A deployment would need asynchronous prediction and safety checks that account f
 :::
 
 ::: {{.notes}}
-Source: data/maneuvers/model-cache/*.json. Generation timing includes prompt processing, GPU generation and synchronized completion; camera rendering occurs before this timer. Mean is {np.mean(generation):.6f} s, maximum {max(generation):.6f} s. These are unique fresh generations, not repeated cache reads during fixed-grid coverage scoring. Peak allocated memory: {max(x["peak_allocated_gb"] for x in records):.3f} GB. Device: {records[0]["gpu"]}. Native MuJoCo physics runs on CPU. Initialization is excluded from runtime metrics. No worst-case latency claim is made.
+Source: data/maneuvers/model-cache/*.json. Generation timing includes prompt processing, GPU generation and synchronized completion; camera rendering occurs before this timer. Mean is {np.mean(generation):.6f} s, maximum {max(generation):.6f} s. These are unique fresh generations during control and complete-grid coverage scoring for the nine bicycle test episodes. Historical training/calibration generation times and repeated cache reads are excluded. The traffic-only calibration is unchanged because the actor observations do not depend on the ego dynamics. Peak allocated memory: {max(x["peak_allocated_gb"] for x in records):.3f} GB. Device: {records[0]["gpu"]}. Native MuJoCo physics runs on CPU. Initialization is excluded from runtime metrics. No worst-case latency claim is made.
 :::
 
 ## Module timing measurements {{#module-times data-section="Appendix"}}
@@ -343,7 +388,7 @@ These are CPU measurements for seed 23000 in each family. The replay uses the sa
     main_slides, timings = slide.split("## Module timing measurements", 1)
     Path("slides/_maneuver_results.qmd").write_text(main_slides)
     Path("slides/_maneuver_timings.qmd").write_text("## Module timing measurements" + timings)
-    print(f"Archived {len(rows)} runs, {len(records)} GPU responses, and three scenario videos.")
+    print(f"Archived {len(rows)} runs, {len(records)} fresh test GPU responses, and six videos.")
 
 
 if __name__ == "__main__":

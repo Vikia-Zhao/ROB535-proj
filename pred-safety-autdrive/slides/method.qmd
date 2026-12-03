@@ -72,7 +72,7 @@ Where will nearby vehicles be while we maneuver?
 ::: {.column width="48%"}
 ### Output
 
-Commands that control our car’s **forward motion, lateral motion, and heading**.
+**Acceleration and steering commands** for our car.
 
 ### Objective
 
@@ -85,7 +85,7 @@ Predict traffic, account for prediction error, then check the whole maneuver and
 :::
 
 ::: {.notes}
-The implementation is a planar force-controlled rigid body in MuJoCo, not a tire or Ackermann steering model. Simulated sensors supply noisy actor positions and velocities; the VLM receives a current image reconstructed from those measurements. Other cars follow prescribed routes. A checked continuation is conditional on the prediction regions and stated traffic/dynamics assumptions. CARLA perception and reactive traffic remain future work. Source: maneuvers/world.py and control.py.
+The implementation uses a centre-of-mass kinematic bicycle model. Acceleration sets speed, and front-wheel steering determines turning. MuJoCo executes the ideal bicycle velocity constraint through forces and resolves contacts. Steering response is instantaneous and no tire-force model is included. Simulated sensors supply noisy actor positions and velocities; the VLM receives a current image reconstructed from those measurements. Other cars follow prescribed routes. A checked continuation is conditional on the prediction regions and stated traffic/dynamics assumptions. CARLA perception and reactive traffic remain future work. Source: maneuvers/world.py and control.py.
 :::
 
 ## Gatekeeper {#gatekeeper data-section="Preliminaries"}
@@ -257,7 +257,30 @@ Gatekeeper chooses our car’s commands.
 The image and example answer are from intersection test seed 23000 at time 8 s. The two actor records both predict action=continue, target_speed=7.8 m/s, delay=0 s. The fixed camera can omit distant actors; numeric simulator measurements remain available for both actors outside the image. The camera omits our controlled vehicle. No future positions, sampled ground-truth speeds, random seeds, or hidden intention labels enter the prompt. Route directions and known physical speed bounds are supplied. The parser accepts an array of exactly two actor records, optionally wrapped under the sole key actors; each record must contain exactly action, target_speed and delay. Numeric bounds and finiteness are checked. Invalid output cannot earn a fresh learned certificate. The model is the pinned Code-as-World-VL-4B checkpoint; generated Python is not executed. Source: maneuvers/prediction.py and data/maneuvers/model-cache/*.json.
 :::
 
-## Convert the answer into future positions {#traffic-prediction data-section="Method"}
+## A recorded numerical input {#recorded-vlm-input data-section="Method"}
+
+At **8 s** in the intersection run, the VLM receives these measurements alongside the image:
+
+| Input | Crossing car | Following car |
+|---|---|---|
+| Position $(x,y)$, m | $(37.2659,\ 26.8799)$ | $(37.2650,\ 4.6799)$ |
+| Velocity $(v_x,v_y)$, m/s | $(0.0605,\ 7.7526)$ | $(-0.0043,\ 7.7951)$ |
+| Known direction | North, $(0,1)$ | North, $(0,1)$ |
+| Known speed bound | 9 m/s | 9 m/s |
+
+It also receives measured positions at **7.6, 7.8, and 8.0 s**, and a description of the junction.
+
+**The simulator supplies these quantities. The VLM does not estimate them from the image.**
+
+::: {.source}
+[Exact prompt and history](https://github.com/Vikia-Zhao/ROB535-proj/blob/kaleb/pred-safety-autdrive/data/maneuvers/vlm-example/input.txt) · [Raw response](https://github.com/Vikia-Zhao/ROB535-proj/blob/kaleb/pred-safety-autdrive/data/maneuvers/vlm-example/output.txt)
+:::
+
+::: {.notes}
+These values are copied from the actual model request, rounded to four decimals as in the prompt. Our numerical traffic rollouts start from the unrounded measurements. The VLM predicts a target speed and change delay from already supplied measurements and semantic context. Both output records in this example are continue, target_speed 7.8 m/s, delay 0. No empirical claim of image-only perception follows. Source: data/maneuvers/vlm-example.
+:::
+
+## Motion model for the other cars {#traffic-prediction data-section="Method"}
 
 1. Start each predicted car at its **measured current position and velocity**.
 2. Follow its known road direction; approach the VLM’s target speed after its predicted delay.
@@ -287,6 +310,45 @@ Each road family and predictor has its own frozen calibration.
 The coordinate scales are maximum absolute training errors pooled over training episodes and issue times, with a .1 m floor. They are not standard deviations. A calibration episode contributes one maximum normalized Euclidean error over all issue times, future offsets, and actors. The final rectangle encloses the calibrated error ellipse and adds hypothesis spread and vehicle size. Known fixed routes and speed limits restrict physically possible center positions; bounded-speed padding covers movement between forecast knots. Source: maneuvers/calibration.py. Four training episodes and nineteen calibration episodes are used per family and predictor, with a 95% target; the nineteen-score maximum is selected. No claim of 95% driving safety follows.
 :::
 
+## Read the prediction and occupancy map {#occupancy-map data-section="Method"}
+
+:::: {.columns}
+::: {.column width="49%"}
+![Recorded traffic predictions and occupied regions two seconds ahead.](assets/maneuvers/occupancy-map.png){height=560px}
+:::
+::: {.column width="47%"}
+**Amber and purple lines:** possible future paths of the other cars.
+
+**Filled boxes:** space each car could occupy **two seconds from now**, including prediction uncertainty.
+
+**Cyan outline:** where our accepted plan puts our car at the same future time.
+
+Gatekeeper checks separation throughout the full plan. This view shows one future time.
+:::
+::::
+
+::: {.notes}
+This is a crop of the first intersection recording at 4 s. The map uses equal metric scale on both axes. The paths come from the saved numerical prediction hypotheses. Filled rectangles come from the same occupancy_at function as verification: union of adjacent calibrated forecast rectangles plus bounded movement between knots. They are sets, not occupancy probabilities. Green and coral show our nominal and backup segments. Current traffic measurements are unfilled outlines. The saved forecast retains its original absolute issue time during RETAIN. No future ground truth supplies these predictions. Source: maneuvers/recording.py and control.py.
+:::
+
+## Our car uses a bicycle model {#bicycle-model data-section="Method"}
+
+**Input:** acceleration and front-wheel steering angle.
+
+**State:** position, heading, and speed.
+
+Steering sets the turning radius. The car moves sideways only as part of a turn while moving forward.
+
+**Both the nominal maneuver and its backup use this model.** Gatekeeper therefore checks trajectories the car can follow under these assumptions.
+
+::: {.takeaway}
+The model assumes ideal steering and no tire slip. MuJoCo integrates the constrained rigid body and detects contacts.
+:::
+
+::: {.notes}
+The centre-of-mass kinematic bicycle follows Kong et al. (2015), equations 1a–1e, with symmetric axle distances. The planner outputs acceleration and steering angle, not independent sideways acceleration. Generalized forces impose the model's velocity before MuJoCo's Euler step. Steering has an angle and lateral-acceleration bound, but no actuator delay or steering-rate state. The camera and traffic model are unchanged, so actor-only conformal calibration is reused with its fingerprint checked. All ego control results and videos are rerun. Source: maneuvers/bicycle.py and tests/test_maneuvers.py. Equations and limits appear in the appendix.
+:::
+
 ## Check the maneuver and its backup {#gatekeeper-search data-section="Method"}
 
 1. Propose nominal driving toward the goal.
@@ -299,7 +361,7 @@ A collision-free nominal segment is insufficient. The car must also have a safe 
 :::
 
 ::: {.notes}
-The search tests nominal prefixes 4.4, 3.6, 3, 2.4, 1.6, 1, .6, .2 s, longest first, over an eight-second horizon. It tries the allowed backup controllers for the scene. The implementation computes rectangular bounds for the rotated vehicle and sweeps them over each physics interval; traffic rectangles use adjacent forecast-knot unions and speed padding. The terminal state must settle to the backup lane and heading, with zero lateral/yaw rates and either zero speed or the specified cruise speed. This is a simplified matched planar model with an empirical margin, not a proof of the paper’s robust tracking assumptions. Source: maneuvers/control.py.
+The search tests nominal prefixes 4.4, 3.6, 3, 2.4, 1.6, 1, .6, .2 s, longest first, over an eight-second horizon. It tries the allowed backup controllers for the scene. The implementation computes rectangular bounds for the rotated vehicle and sweeps them over each physics interval; traffic rectangles use adjacent forecast-knot unions and speed padding. A stop must leave the complete footprint inside its backup lane and clear of future traffic. A cruise must reach exactly straight motion at 6 m/s in the original lane, ahead of the slow car. Candidate rollouts and MuJoCo share the discrete bicycle model. The empirical margin does not establish the paper’s robust tracking assumptions. Source: maneuvers/control.py.
 :::
 
 ## The backup depends on the maneuver {#maneuver-backups data-section="Method"}
@@ -315,7 +377,7 @@ After overtaking, stopping in front of the moving car is **not** a valid backup.
 :::
 
 ::: {.notes}
-For intersection traffic, stopped states lie completely outside the vertical road corridor. In the lane-change case, a stop in the target lane must be behind the covered approaching vehicle. For overtaking, stopping is allowed only behind the covered lead vehicle in the original lane. The alternative terminal set is in the original lane ahead of the covered lead, at 4 m/s, which exceeds the lead’s known 3.5 m/s maximum. Continuing at that speed preserves the gap. Stopping in the opposing lane is never accepted. These statements rely on exogenous vehicles maintaining their routes, the stated speed bounds, and no additional rear or crossing traffic. Source: maneuvers/control.py, terminal.
+For intersection traffic, stopped states lie completely outside the vertical road corridor. In the lane-change case, a stop in the target lane must be behind the covered approaching vehicle. For overtaking, stopping is allowed only behind the covered lead vehicle in the original lane. The alternative terminal set is in the original lane ahead of the covered lead, at 6 m/s, which exceeds the lead’s known 3.5 m/s maximum. Continuing at that speed preserves the gap. Stopping in the opposing lane is never accepted. These statements rely on exogenous vehicles maintaining their routes, the stated speed bounds, and no additional rear or crossing traffic. Source: maneuvers/control.py, terminal.
 :::
 
 ## Execute a short segment and check again {#command-output data-section="Method"}
@@ -331,7 +393,7 @@ If no replacement passes, **continue the valid saved plan**, including its backu
 If no checked continuation remains, the system brakes and records **loss of certification**.
 
 ::: {.notes}
-The plan contains forward/lateral accelerations and angular accelerations, executed at .02 s physics steps. The retained plan keeps its original forecast and absolute timestamps. Retention checks agreement with the planned ego state and the original traffic regions. After reaching an invariant terminal set, the corresponding stop or cruise may continue under the physical traffic contract. Uncertified emergency braking is explicitly logged and is not counted as a valid backup. Model inference currently pauses the simulation. Source: maneuvers/control.py and experiment.py.
+The plan contains acceleration and front steering angle commands, executed at .02 s physics steps. The kinematic bicycle couples longitudinal, lateral and heading motion. A car at rest cannot change its position or heading by steering. The retained plan keeps its original forecast and absolute timestamps. Retention checks agreement with the planned ego state and the original traffic regions. After reaching an invariant terminal set, the corresponding stop or cruise may continue under the physical traffic contract. Uncertified emergency braking is explicitly logged and is not counted as a valid backup. Model inference currently pauses the simulation. Source: maneuvers/control.py and experiment.py.
 :::
 
 ## Evaluation {#evaluation data-section="Results"}
@@ -364,11 +426,11 @@ The pipeline now handles crossing traffic, lateral merging, and passing with a r
 
 ### Limits
 
-Traffic follows prescribed routes. Perception comes from the simulator. The ego uses simplified planar dynamics, and VLM inference blocks the control loop.
+Traffic follows prescribed routes. Perception comes from the simulator. The ego uses a kinematic bicycle with ideal steering. VLM inference blocks the control loop.
 
 ### Next steps
 
-Add reactive traffic and realistic steering dynamics. Test larger, more varied populations, then transfer the pipeline to CARLA.
+Add reactive traffic, steering actuator delay, and tire dynamics. Test larger, more varied populations, then transfer the pipeline to CARLA.
 
 ::: {.source}
 [Code and reproducible runs — branch kaleb](https://github.com/Vikia-Zhao/ROB535-proj/tree/kaleb/pred-safety-autdrive)
@@ -382,7 +444,7 @@ The experiment tests integration and feasibility, not a new safety theorem or an
 
 - [Exact conformal score](#conformal-equations)
 - [Gatekeeper decision procedure](#algorithm)
-- [Implementation assumptions](#implementation-details)
+- [Bicycle equations](#bicycle-equations) and [implementation assumptions](#implementation-details)
 - [Module timing measurements](#module-times) and [CPU safety checks](#safety-times)
 - [Related work and reproduction](#references)
 
@@ -423,11 +485,31 @@ Scales pool maximum absolute error over training episodes and all issue times, r
 A finite search approximates selection of the latest feasible switch. The saved plan is compared with the observed ego state, and new actor measurements are checked against its original regions. A new invalid model answer cannot receive a fresh certificate. The emergency command is a behavior when no certificate exists, not a safety guarantee. See maneuvers/control.py and the original Gatekeeper Algorithm 1.
 :::
 
+## Bicycle equations {#bicycle-equations data-section="Appendix"}
+
+For the car centre $(x,y)$, heading $\psi$, and speed $v$:
+
+$$\beta=\arctan\!\left(\frac{l_r}{L}\tan\delta\right),\qquad
+\dot{x}=v\cos(\psi+\beta),\quad \dot{y}=v\sin(\psi+\beta),$$
+$$\dot{\psi}=\frac{v\cos\beta}{L}\tan\delta,\qquad \dot v=a.$$
+
+$a$ is acceleration, $\delta$ is front steering angle, $L=l_f+l_r$ is wheelbase, and $\beta$ is the angle between heading and velocity.
+
+Here $L=2.7$ m and $l_r=l_f=1.35$ m. We bound $a\in[-5.5,2]$ m/s², $|\delta|\le0.45$ rad, and $v^2|\tan\delta|/L\le3$ m/s². Reverse motion is disabled.
+
+::: {.source}
+Kong et al. (2015), [Kinematic and Dynamic Vehicle Models for Autonomous Driving Control Design](https://nuhuo08.github.io/control/IV_KinematicMPC_jason.pdf).
+:::
+
+::: {.notes}
+The discrete model updates nonnegative speed first, then evaluates the velocity and yaw rate at the current heading and commanded steering, and advances pose by .02 s. Steering has no rate state. MuJoCo receives M(q)(desired_velocity-current_velocity)/dt plus its bias forces; contacts remain in forward dynamics. The same integrate function predicts each candidate. Tests compare MuJoCo and planning states, check a constant-steering circle, and verify zero motion when stopped. This is ideal kinematic execution, not a validated dynamic vehicle model.
+:::
+
 ## Implementation assumptions {#implementation-details data-section="Appendix"}
 
 | Component | Current experiment |
 |---|---|
-| Ego motion | Force-controlled planar rigid body in MuJoCo; no tire dynamics |
+| Ego motion | Kinematic bicycle in MuJoCo, with ideal steering and no tire dynamics |
 | Other traffic | Two cars per scene; sampled constant speeds and fixed routes |
 | Perception | Noisy simulator measurements and an image reconstructed from them |
 | Learned prediction | Fixed Code-as-World-VL-4B weights; two validated event records |
@@ -436,7 +518,7 @@ A finite search approximates selection of the latest feasible switch. The saved 
 | Terminal safety | Scenario-specific stop or cruise under route and speed assumptions |
 
 ::: {.notes}
-Ego physics runs at .02 s. Forecasts use .2 s spacing. Commands are bounded forward/lateral and heading accelerations; MuJoCo integrates the actual dynamic body rather than teleporting it. Actor bodies are mocap bodies following prescribed traffic. No hidden intentions or future truth enter inference. The numerical rollout is regression-tested against MuJoCo for combined lateral/longitudinal/yaw inputs. Prediction source/config/checkpoint/runtime identities are checked when loading calibration. Source: maneuvers/ and tests/test_maneuvers.py.
+Ego physics runs at .02 s. Forecasts use .2 s spacing. Commands are bounded acceleration and steering angle. Generalized forces impose the bicycle velocity constraint before mj_step integrates the rigid body. Contact forces are not cancelled. Actor bodies are mocap bodies following prescribed traffic. No hidden intentions or future truth enter inference. The numerical rollout is regression-tested against MuJoCo for braking, acceleration, and steering inputs. Prediction source/config/checkpoint/runtime identities are checked when loading calibration. Source: maneuvers/ and tests/test_maneuvers.py.
 :::
 
 {{< include _maneuver_timings.qmd >}}

@@ -2,9 +2,9 @@
 
 | Operation in the nine VLM control runs | Calls | Mean per call |
 |---|---:|---:|
-| Complete decision, including occasional model update | 681 | 167.774 ms |
-| Native MuJoCo step | 6761 | 0.053 ms |
-| Video frame and overlay | 887 | 11.018 ms |
+| Complete decision, including occasional model update | 726 | 174.461 ms |
+| Native MuJoCo step | 7207 | 0.085 ms |
+| Video frame and overlay | 994 | 18.014 ms |
 
 Decision timing includes prediction and Gatekeeper. Rendering is outside it. Initialization and offline calibration are excluded.
 
@@ -16,11 +16,11 @@ These are inclusive timings measured by experiment.py; they must not be added to
 
 | Operation | Calls | Mean per call |
 |---|---:|---:|
-| Three traffic motion forecasts | 223 | 0.817 ms |
-| Calibrated occupied regions | 223 | 0.051 ms |
-| One complete ego candidate | 1278 | 3.090 ms |
-| One candidate safety check | 1278 | 0.176 ms |
-| Saved-plan validity check | 31 | 0.028 ms |
+| Three traffic motion forecasts | 250 | 0.784 ms |
+| Calibrated occupied regions | 250 | 0.051 ms |
+| One complete ego candidate | 2297 | 5.376 ms |
+| One candidate safety check | 2297 | 0.199 ms |
+| Saved-plan validity check | 109 | 0.031 ms |
 
 Measured during three control replays using recorded VLM answers, with rendering disabled.
 

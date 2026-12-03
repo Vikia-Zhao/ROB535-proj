@@ -2,7 +2,7 @@
 
 MuJoCo experiments combining VLM traffic forecasts, episode-level conformal prediction, and Gatekeeper trajectory commitments.
 
-**The current slides use three new maneuvers: intersection crossing, lane change around a stopped car, and overtaking with oncoming traffic.** They have planar ego motion, separate calibration, and scenario-specific stop or cruise backups. See [the maneuver guide](docs/maneuvers.md) for reproduction, inputs/outputs, and assumptions.
+**The current slides use three new maneuvers: intersection crossing, lane change around a stopped car, and overtaking with oncoming traffic.** They use a kinematic bicycle model, separate calibration, and scenario-specific stop or cruise backups. See [the maneuver guide](docs/maneuvers.md) for reproduction, inputs/outputs, and assumptions.
 
 The sections below document the earlier crosswalk benchmark, retained for reproducibility. Its results and calibration are separate from the new maneuvers.
 
@@ -98,7 +98,7 @@ Final training seeds start at 1000, calibration at 4000, and final held-out eval
 
 The final CPU semantic and constant-velocity controllers both reached all 40 goals with zero collisions or lost certificates on seeds 10000-10039. Complete-episode prediction coverage was 39/40 and 36/40 respectively. The learned Code-as-World controller had zero collisions and zero lost certificates on five held-out episodes, with 5/5 prediction coverage, but reached only 1/5 goals within 22 seconds. Its small calibration set produced a large threshold (`q = 16.4027`), so conservative waiting limits progress: all four timeouts were sidewalk episodes that stopped near x = 38.57 m. The successful seed-7 crossing video is a demonstration, not evidence of broad learned-controller reliability. Its goal time is 20.06 simulated seconds.
 
-The crosswalk regression tests remain alongside the new planar-dynamics, terminal-set, and invalid-forecast checks in `tests/test_maneuvers.py`. The earlier audit also replayed both 40-episode numerical baselines with matching outcomes. Device evidence is saved in `outputs/model-probe/gpu-model-verification.json` and `outputs/render-verification.json`; compact evaluation results are in `data/validation-summary.json`. The model and renderer use the RTX 4060 Laptop GPU; native MuJoCo physics runs on CPU.
+The crosswalk regression tests remain alongside the new bicycle-dynamics, terminal-set, and invalid-forecast checks in `tests/test_maneuvers.py`. The earlier audit also replayed both 40-episode numerical baselines with matching outcomes. Device evidence is saved in `outputs/model-probe/gpu-model-verification.json` and `outputs/render-verification.json`; compact evaluation results are in `data/validation-summary.json`. The model and renderer use the RTX 4060 Laptop GPU; native MuJoCo physics runs on CPU.
 
 ## Quarto presentation and timing
 

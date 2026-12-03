@@ -1,4 +1,4 @@
-<mujoco model="overtaking">
+<mujoco model="overtaking_kinematic_bicycle">
   <compiler angle="radian"/>
 
   <option timestep="0.02" gravity="0 0 0"/>
@@ -160,10 +160,4 @@
       <geom size="0.015 0.21 0.09" pos="2.16 0.55 0.68" type="box" contype="0" conaffinity="0" rgba="1 0.94 0.65 1"/>
     </body>
   </worldbody>
-
-  <actuator>
-    <general joint="ego_x" ctrllimited="true" ctrlrange="-5.5 2" gear="1200 0 0 0 0 0"/>
-    <general joint="ego_y" ctrllimited="true" ctrlrange="-1.8 1.8" gear="1200 0 0 0 0 0"/>
-    <general joint="ego_yaw" ctrllimited="true" ctrlrange="-2 2" gear="2500 0 0 0 0 0"/>
-  </actuator>
 </mujoco>
