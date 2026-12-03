@@ -7,15 +7,6 @@
 </nav>
 <script>
 (function () {
-  const aliases = {
-    'the-implemented-experiment': 'motivation',
-    'what-goes-in-and-what-comes-out': 'method',
-    'randomized-episode-family': 'evaluation',
-    'complete-online-pipeline': 'method',
-    'recorded-learned-model-run': 'recorded-run'
-  };
-  const oldId = location.hash.replace(/^#\//, '');
-  if (aliases[oldId]) location.replace('#/' + aliases[oldId]);
   function refresh() {
     const current = Reveal.getCurrentSlide();
     const section = current && current.dataset.section;

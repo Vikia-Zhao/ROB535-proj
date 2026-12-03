@@ -26,6 +26,19 @@ format:
 include-in-header:
   text: |
     <meta name="robots" content="noindex, nofollow, noarchive">
+    <script>
+    (function () {
+      const aliases = {
+        'the-implemented-experiment': 'motivation',
+        'what-goes-in-and-what-comes-out': 'method',
+        'randomized-episode-family': 'evaluation',
+        'complete-online-pipeline': 'method',
+        'recorded-learned-model-run': 'recorded-run'
+      };
+      const target = aliases[location.hash.replace(/^#\//, '')];
+      if (target) history.replaceState(null, '', '#/' + target);
+    })();
+    </script>
 include-after-body: navigation.html
 execute:
   enabled: false
