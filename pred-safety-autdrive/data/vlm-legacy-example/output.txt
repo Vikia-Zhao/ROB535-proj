@@ -1,0 +1,12 @@
+<think>
+
+</think>
+
+{
+  "behavior": "cross",
+  "entry_delay": 0.0,
+  "walking_speed": 1.2,
+  "lead_reaction": 0.8,
+  "lead_deceleration": 3.5,
+  "pause_seconds": 1.2
+}

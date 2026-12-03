@@ -230,85 +230,7 @@ The probability averages over calibration episodes and a new episode from the sa
 Read the traffic branch from left to right: current measurements enter the VLM; its event parameters enter fixed numerical motion models; calibration enlarges the predicted occupied regions. On the ego branch, the current state and driving goal generate nominal-plus-backup candidates. Gatekeeper tests the complete candidate against those regions and the terminal backup set. MuJoCo executes only the next control interval, then the loop repeats. The model supplies traffic predictions, not vehicle commands. Sources: maneuvers/prediction.py, calibration.py, control.py, experiment.py. PSS supplies the event-to-occupancy idea; Gatekeeper supplies the plan acceptance and retention structure.
 :::
 
-## What goes into and comes out of the VLM {#vlm-input-output data-section="Method"}
-
-:::: {.columns}
-::: {.column width="49%"}
-### Input
-
-![An actual current observation image supplied to the VLM for the intersection scene.](assets/maneuvers/model-input.png){width=100%}
-
-This image, measured traffic positions and velocities, recent history, and the road’s traffic directions.
-:::
-::: {.column width="47%"}
-### Output: a forecast for each car
-
-- **Action:** continue or brake.
-- **Target speed:** how fast it is expected to travel.
-- **Delay:** when that speed change begins.
-
-**Recorded answer for both cars:** continue at **7.8 m/s**, starting **now**.
-
-Gatekeeper chooses our car’s commands.
-:::
-::::
-
-::: {.notes}
-The image and example answer are from intersection test seed 23000 at time 8 s. The two actor records both predict action=continue, target_speed=7.8 m/s, delay=0 s. The fixed camera can omit distant actors; numeric simulator measurements remain available for both actors outside the image. The camera omits our controlled vehicle. No future positions, sampled ground-truth speeds, random seeds, or hidden intention labels enter the prompt. Route directions and known physical speed bounds are supplied. The parser accepts an array of exactly two actor records, optionally wrapped under the sole key actors; each record must contain exactly action, target_speed and delay. Numeric bounds and finiteness are checked. Invalid output cannot earn a fresh learned certificate. The model is the pinned Code-as-World-VL-4B checkpoint; generated Python is not executed. Source: maneuvers/prediction.py and data/maneuvers/model-cache/*.json.
-:::
-
-## A recorded numerical input {#recorded-vlm-input data-section="Method"}
-
-At **8 s** in the intersection run, the VLM receives these measurements alongside the image:
-
-| Input | Crossing car | Following car |
-|---|---|---|
-| Position $(x,y)$, m | $(37.2659,\ 26.8799)$ | $(37.2650,\ 4.6799)$ |
-| Velocity $(v_x,v_y)$, m/s | $(0.0605,\ 7.7526)$ | $(-0.0043,\ 7.7951)$ |
-| Known direction | North, $(0,1)$ | North, $(0,1)$ |
-| Known speed bound | 9 m/s | 9 m/s |
-
-It also receives measured positions at **7.6, 7.8, and 8.0 s**, and a description of the junction.
-
-**The simulator supplies these quantities. The VLM does not estimate them from the image.**
-
-::: {.source}
-[Exact prompt and history](https://github.com/Vikia-Zhao/ROB535-proj/blob/kaleb/pred-safety-autdrive/data/maneuvers/vlm-example/input.txt) · [Raw response](https://github.com/Vikia-Zhao/ROB535-proj/blob/kaleb/pred-safety-autdrive/data/maneuvers/vlm-example/output.txt)
-:::
-
-::: {.notes}
-These values are copied from the actual model request, rounded to four decimals as in the prompt. Our numerical traffic rollouts start from the unrounded measurements. The VLM predicts a target speed and change delay from already supplied measurements and semantic context. Both output records in this example are continue, target_speed 7.8 m/s, delay 0. No empirical claim of image-only perception follows. Source: data/maneuvers/vlm-example.
-:::
-
-## Motion model for the other cars {#traffic-prediction data-section="Method"}
-
-1. Start each predicted car at its **measured current position and velocity**.
-2. Follow its known road direction; approach the VLM’s target speed after its predicted delay.
-3. Build **three nearby variants** with slightly different target speeds and delays.
-
-**Output:** three possible position sequences for each car over the next eight seconds.
-
-::: {.takeaway}
-We combine the variants’ spread with a calibrated error bound. Calibration measures the error of their mean forecast on separate episodes.
-:::
-
-::: {.notes}
-The fixed variants use target-speed multipliers .95, 1, 1.05 and additional delays 0, .2, .4 s. The brake action cannot increase the current speed. All rollouts respect known route directions and speed bounds. The mean and maximum coordinate spread of the three variants form the forecast. These are designed numerical variants, not samples from a learned probability distribution. Event predictions refresh every eight simulated seconds; delay counts down between updates. Current measurements regenerate the numerical forecasts every .2 s. Source: maneuvers/prediction.py. The new experiment changes the event interface and horizon from the archived crosswalk implementation and therefore uses new calibration.
-:::
-
-## Enlarge predictions using measured errors {#prediction-regions data-section="Method"}
-
-![An occupied region includes the vehicle body, spread among forecasts, and calibrated prediction error.](assets/diagrams/occupied-region.svg){.diagram}
-
-$$\text{region half-width} = \text{body half-size} + \text{forecast spread} + q\,\sigma.$$
-
-**Training runs set error scales $\sigma$. Calibration runs set the multiplier $q$.**
-
-Each road family and predictor has its own frozen calibration.
-
-::: {.notes}
-The coordinate scales are maximum absolute training errors pooled over training episodes and issue times, with a .1 m floor. They are not standard deviations. A calibration episode contributes one maximum normalized Euclidean error over all issue times, future offsets, and actors. The final rectangle encloses the calibrated error ellipse and adds hypothesis spread and vehicle size. Known fixed routes and speed limits restrict physically possible center positions; bounded-speed padding covers movement between forecast knots. Source: maneuvers/calibration.py. Four training episodes and nineteen calibration episodes are used per family and predictor, with a 95% target; the nineteen-score maximum is selected. No claim of 95% driving safety follows.
-:::
+{{< include _prediction_method.qmd >}}
 
 ## Read the prediction and occupancy map {#occupancy-map data-section="Method"}
 
@@ -442,11 +364,32 @@ The experiment tests integration and feasibility, not a new safety theorem or an
 
 ## Appendix {#appendix data-section="Appendix"}
 
+- [Scenario descriptions](#scenario-prompts) and [traffic motion equations](#traffic-equations)
+- [Earlier crosswalk: choices, full prompt, response, and limitations](#legacy-options)
 - [Exact conformal score](#conformal-equations)
 - [Gatekeeper decision procedure](#algorithm)
 - [Bicycle equations](#bicycle-equations) and [implementation assumptions](#implementation-details)
 - [Module timing measurements](#module-times) and [CPU safety checks](#safety-times)
 - [Related work and reproduction](#references)
+
+{{< include _scenario_prompts.qmd >}}
+
+## Traffic motion equations {#traffic-equations data-section="Appendix"}
+
+For one car and one variant, let $p_0$ be the measured position and $d$ its known unit route direction. Project measured velocity onto $d$ and clip it to the known speed bound to obtain $v_0$.
+
+Set target $v^*$ and delay $D$ using the model answer and the variant’s multiplier and extra delay. For steps of $\Delta=0.2$ s:
+
+$$v_k=\begin{cases}v_{k-1},&k\Delta\le D,\\
+v_{k-1}+\operatorname{clip}(v^*-v_{k-1},-3\Delta,2\Delta),&k\Delta>D,
+\end{cases}$$
+$$p_k=p_{k-1}+d\,\frac{v_{k-1}+v_k}{2}\Delta.$$
+
+Here $\operatorname{clip}$ limits the change to its stated interval. Target speeds also respect the known bound. For `brake`, cap $v^*$ at $v_0$.
+
+The forecast uses unrounded sensor values. The prompt displays those measurements rounded to four decimal places.
+
+{{< include _legacy_explanation.qmd >}}
 
 ## Exact conformal score {#conformal-equations data-section="Appendix"}
 
@@ -458,11 +401,11 @@ $$R_c=\max_r\sqrt{\left(\frac{p^{(c)}_{r,x}-\mu^{(c)}_{r,x}}{\sigma_{r,x}}\right
 
 Choose $q$ at rank $\lceil(N+1)(1-\alpha)\rceil$ in the calibration scores augmented by $+\infty$.
 
-For actor $j$ and coordinate $u$, the occupied rectangle has half-width
+Before applying route restrictions, the center rectangle has half-width
 
-$$w_{r,u}=b_{j,u}+\max_m|\hat p^{(m)}_{r,u}-\mu_{r,u}|+q\sigma_{r,u}.$$
+$$w_{r,u}=\max_m|\hat p^{(m)}_{r,u}-\mu_{r,u}|+q\sigma_{r,u}.$$
 
-Here $b$ is body half-size; $\hat p^{(m)}$ is variant $m$’s predicted position.
+Here $\hat p^{(m)}$ is variant $m$’s predicted position. Intersect this center region with the route and speed constraints, then add the body footprint. Verification also covers motion between forecast times.
 
 ::: {.notes}
 Scales pool maximum absolute error over training episodes and all issue times, retaining actor/offset/coordinate indexing, with a .1 m floor. The score covers 121 issue times × 41 future offsets × two actors jointly. Body half-sizes depend on route orientation. The final verification region intersects predicted centers with route and non-reversing speed support before adding body size; continuous-time speed padding is applied during verification. q is dimensionless. Separate calibration per family supports a marginal statement within that family, under exchangeability. Source: maneuvers/calibration.py.
@@ -536,5 +479,5 @@ Ego physics runs at .02 s. Forecasts use .2 s spacing. Commands are bounded acce
 [Code and run instructions](https://github.com/Vikia-Zhao/ROB535-proj/tree/kaleb/pred-safety-autdrive) · [Report, citations, and recorded measurements](https://github.com/kalebbennaveed/rob-535-report)
 
 ::: {.notes}
-Additional related work is cited in the report: DriveVLM, pedestrian intention prediction with vision-language models, safe planning using conformal prediction, MuJoCo, and CARLA. The implementation does not reproduce Code as Worlds program discovery, does not generate a learned distribution over executable programs, and does not reproduce PSS's backup-CBF optimization. The report explains these distinctions. The source branch is kaleb. Reproduce with uv run --extra gpu python scripts/run_maneuvers.py --checkpoint checkpoints/code-as-world-4b --render, then uv run python scripts/build_maneuver_assets.py and quarto render slides/method.qmd. The report retains the earlier crosswalk experiment; the new scenario evidence is in the code repository under data/maneuvers. The current slides are unlisted using noindex metadata and no site-navigation entry, but anyone with their URL can access them.
+Additional related work is cited in the report: DriveVLM, pedestrian intention prediction with vision-language models, safe planning using conformal prediction, MuJoCo, and CARLA. The implementation does not reproduce Code as Worlds program discovery, does not generate a learned distribution over executable programs, and does not reproduce PSS's backup-CBF optimization. The report explains these distinctions. The source branch is kaleb. Reproduce with uv run --extra gpu python scripts/run_maneuvers.py --checkpoint checkpoints/code-as-world-4b --render, then build the slides from the resulting output directory. For the archived bicycle evidence: uv run python scripts/build_maneuver_assets.py --input outputs/bicycle-final --profile outputs/bicycle-profile/profile.json, uv run python scripts/build_prediction_slides.py, and quarto render slides/method.qmd. The report retains the earlier crosswalk experiment; the new scenario evidence is in the code repository under data/maneuvers. The current slides are unlisted using noindex metadata and no site-navigation entry, but anyone with their URL can access them.
 :::

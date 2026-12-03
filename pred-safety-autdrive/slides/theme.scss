@@ -89,3 +89,17 @@ $selection-bg: #fff1ac;
 #backup-set .column p { margin-bottom: 20px; }
 #backup-set .katex-display { margin: 20px 0; }
 @media print { .reveal .demo-controls { display: none; } }
+
+/* Verbatim model requests remain readable, with downloads for exact text bytes. */
+.reveal pre.verbatim { width: 100%; margin: 18px 0; padding: 20px 24px; box-sizing: border-box; background: #f5f7f9; border-left: 4px solid #1679ad; box-shadow: none; font-size: 22px; line-height: 1.32; white-space: pre-wrap; overflow-wrap: anywhere; }
+.reveal pre.verbatim code { display: block; padding: 0; max-height: none; white-space: pre-wrap; overflow: visible; background: transparent; color: #17364d; }
+.reveal .request-slide > p { font-size: 26px; }
+#recorded-vlm-input pre.verbatim, #legacy-measurements pre.verbatim { font-size: 24px; }
+#legacy-prompt pre.verbatim { font-size: 21px; }
+#exact-vlm-response pre.verbatim { font-size: 24px; }
+#vlm-request .takeaway { font-size: 28px; }
+#occupancy-calibration p, #occupancy-route p, #occupancy-body p { margin: 15px 0; }
+#occupancy-calibration h3, #occupancy-route h3, #occupancy-body h3 { margin-top: 18px; }
+#occupancy-calibration .katex-display, #occupancy-route .katex-display, #occupancy-body .katex-display { margin: 20px 0; }
+#legacy-fields table { font-size: .83em; }
+#legacy-fields table td { padding: 12px 15px; }

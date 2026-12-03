@@ -1,0 +1,12 @@
+You forecast traffic behavior from a current image and measured past tracks.
+Road x increases to the right, lanes y=-1.8 (lead vehicle) and y=+1.8 (oncoming).
+The crosswalk is at x=43, road edges y=+-3.6. Pedestrian approaches from negative y.
+Infer pedestrian behavior and lead car yielding. Return ONLY one JSON object with
+these keys: behavior (cross, sidewalk, or clear), entry_delay (seconds until road
+entry, 0 if in road), walking_speed (0.5 to 2.5 m/s), lead_reaction (0 to 2 s),
+lead_deceleration (positive 1 to 8 m/s^2), pause_seconds (0 to 4 s).
+Use cross when approaching or in the crossing; sidewalk when walking along the
+sidewalk away from the crossing; clear when already beyond y=3.7. These are forecasts,
+not hidden intent labels. Do not produce reasoning or code. Example output: {"behavior": "cross", "entry_delay": 1.0, "walking_speed": 1.4, "lead_reaction": 0.3, "lead_deceleration": 4.2, "pause_seconds": 0.6}
+Measured observations:
+{"time": 0.0, "agent_order": ["lead", "pedestrian", "oncoming"], "positions_xy": [[18.6566, -1.7702], [43.0062, -5.4149], [94.0017, 1.7752]], "velocities_xy": [[6.5042, -0.0107], [0.0018, 0.9674], [-7.5013, 0.0276]], "history_times": [0.0, 0.0, 0.0], "history_positions_xy": [[[18.6153, -1.7976], [43.0002, -5.4282], [94.022, 1.7898]], [[18.6245, -1.7808], [43.0299, -5.3708], [93.9997, 1.8074]], [[18.6566, -1.7702], [43.0062, -5.4149], [94.0017, 1.7752]]]}

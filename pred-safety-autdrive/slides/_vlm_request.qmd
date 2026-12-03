@@ -1,0 +1,89 @@
+
+## The exact instruction text {#exact-vlm-prompt .request-slide data-section="Method"}
+
+Intersection, episode 23000, time **8 s**. The two 7.0 m/s records below are the **example answer we supply in the input**.
+
+<pre class="verbatim"><code>Predict the two traffic actors from this current traffic-camera image and past measurements.
+Coordinates and velocities below are in world meters and meters/second; x points east and y north.
+The camera omits our controlled car. Do not infer hidden future measurements from it.
+Actors stay on their specified routes and do not reverse. Forecast their next speed change.
+Return ONLY a JSON array of exactly two objects: [{&quot;action&quot;:&quot;continue&quot;,&quot;target_speed&quot;:7.0,&quot;delay&quot;:0.0},
+{&quot;action&quot;:&quot;continue&quot;,&quot;target_speed&quot;:7.0,&quot;delay&quot;:0.0}].
+Keep the listed actor order. action is continue or brake; target_speed is a nonnegative speed
+within each listed bound; delay is seconds before the change, from 0 to 4.
+For continue, estimate their continued speed from the measurements. For brake, predict a slower
+speed. A stopped actor stays stopped unless the observations indicate movement. No reasoning or code.
+A four-way junction. Our eastbound car must yield. Both observed cars travel north on the priority road, without a stop signal.
+Measurements:
+</code></pre>
+
+::: {.source}
+<a download="vlm-input.txt" href="data:text/plain;base64,UHJlZGljdCB0aGUgdHdvIHRyYWZmaWMgYWN0b3JzIGZyb20gdGhpcyBjdXJyZW50IHRyYWZmaWMtY2FtZXJhIGltYWdlIGFuZCBwYXN0IG1lYXN1cmVtZW50cy4KQ29vcmRpbmF0ZXMgYW5kIHZlbG9jaXRpZXMgYmVsb3cgYXJlIGluIHdvcmxkIG1ldGVycyBhbmQgbWV0ZXJzL3NlY29uZDsgeCBwb2ludHMgZWFzdCBhbmQgeSBub3J0aC4KVGhlIGNhbWVyYSBvbWl0cyBvdXIgY29udHJvbGxlZCBjYXIuIERvIG5vdCBpbmZlciBoaWRkZW4gZnV0dXJlIG1lYXN1cmVtZW50cyBmcm9tIGl0LgpBY3RvcnMgc3RheSBvbiB0aGVpciBzcGVjaWZpZWQgcm91dGVzIGFuZCBkbyBub3QgcmV2ZXJzZS4gRm9yZWNhc3QgdGhlaXIgbmV4dCBzcGVlZCBjaGFuZ2UuClJldHVybiBPTkxZIGEgSlNPTiBhcnJheSBvZiBleGFjdGx5IHR3byBvYmplY3RzOiBbeyJhY3Rpb24iOiJjb250aW51ZSIsInRhcmdldF9zcGVlZCI6Ny4wLCJkZWxheSI6MC4wfSwKeyJhY3Rpb24iOiJjb250aW51ZSIsInRhcmdldF9zcGVlZCI6Ny4wLCJkZWxheSI6MC4wfV0uCktlZXAgdGhlIGxpc3RlZCBhY3RvciBvcmRlci4gYWN0aW9uIGlzIGNvbnRpbnVlIG9yIGJyYWtlOyB0YXJnZXRfc3BlZWQgaXMgYSBub25uZWdhdGl2ZSBzcGVlZAp3aXRoaW4gZWFjaCBsaXN0ZWQgYm91bmQ7IGRlbGF5IGlzIHNlY29uZHMgYmVmb3JlIHRoZSBjaGFuZ2UsIGZyb20gMCB0byA0LgpGb3IgY29udGludWUsIGVzdGltYXRlIHRoZWlyIGNvbnRpbnVlZCBzcGVlZCBmcm9tIHRoZSBtZWFzdXJlbWVudHMuIEZvciBicmFrZSwgcHJlZGljdCBhIHNsb3dlcgpzcGVlZC4gQSBzdG9wcGVkIGFjdG9yIHN0YXlzIHN0b3BwZWQgdW5sZXNzIHRoZSBvYnNlcnZhdGlvbnMgaW5kaWNhdGUgbW92ZW1lbnQuIE5vIHJlYXNvbmluZyBvciBjb2RlLgpBIGZvdXItd2F5IGp1bmN0aW9uLiBPdXIgZWFzdGJvdW5kIGNhciBtdXN0IHlpZWxkLiBCb3RoIG9ic2VydmVkIGNhcnMgdHJhdmVsIG5vcnRoIG9uIHRoZSBwcmlvcml0eSByb2FkLCB3aXRob3V0IGEgc3RvcCBzaWduYWwuCk1lYXN1cmVtZW50czoKeyJ0aW1lIjogOC4wLCAiYWN0b3JzIjogWyJjcm9zc2luZ19jYXIiLCAiZm9sbG93aW5nX2NhciJdLCAicm91dGVfZGlyZWN0aW9ucyI6IFtbMC4wLCAxLjBdLCBbMC4wLCAxLjBdXSwgInNwZWVkX2JvdW5kcyI6IFs5LjAsIDkuMF0sICJwb3NpdGlvbnNfeHkiOiBbWzM3LjI2NTksIDI2Ljg3OTldLCBbMzcuMjY1LCA0LjY3OTldXSwgInZlbG9jaXRpZXNfeHkiOiBbWzAuMDYwNSwgNy43NTI2XSwgWy0wLjAwNDMsIDcuNzk1MV1dLCAiaGlzdG9yeV90aW1lcyI6IFs3LjYsIDcuOCwgOC4wXSwgImhpc3RvcnlfcG9zaXRpb25zX3h5IjogW1tbMzcuMjQxNywgMjMuNzc4OV0sIFszNy4yNjY3LCAxLjU2MTldXSwgW1szNy4yMzAyLCAyNS4zMTE5XSwgWzM3LjIzMDMsIDMuMTE2N11dLCBbWzM3LjI2NTksIDI2Ljg3OTldLCBbMzcuMjY1LCA0LjY3OTldXV19">Download the complete input text</a>
+:::
+
+
+## The complete measurements in that request {#recorded-vlm-input .request-slide data-section="Method"}
+
+These values follow `Measurements:` in the same message. **Only whitespace changes below.** Actor order stays the same in every array.
+
+<pre class="verbatim"><code>{
+  &quot;time&quot;: 8.0,
+  &quot;actors&quot;: [&quot;crossing_car&quot;, &quot;following_car&quot;],
+  &quot;route_directions&quot;: [[0.0, 1.0], [0.0, 1.0]],
+  &quot;speed_bounds&quot;: [9.0, 9.0],
+  &quot;positions_xy&quot;: [[37.2659, 26.8799], [37.265, 4.6799]],
+  &quot;velocities_xy&quot;: [[0.0605, 7.7526], [-0.0043, 7.7951]],
+  &quot;history_times&quot;: [7.6, 7.8, 8.0],
+  &quot;history_positions_xy&quot;: [
+    [[37.2417, 23.7789], [37.2667, 1.5619]],
+    [[37.2302, 25.3119], [37.2303, 3.1167]],
+    [[37.2659, 26.8799], [37.265, 4.6799]]
+  ]
+}</code></pre>
+
+::: {.source}
+<a download="vlm-input.txt" href="data:text/plain;base64,UHJlZGljdCB0aGUgdHdvIHRyYWZmaWMgYWN0b3JzIGZyb20gdGhpcyBjdXJyZW50IHRyYWZmaWMtY2FtZXJhIGltYWdlIGFuZCBwYXN0IG1lYXN1cmVtZW50cy4KQ29vcmRpbmF0ZXMgYW5kIHZlbG9jaXRpZXMgYmVsb3cgYXJlIGluIHdvcmxkIG1ldGVycyBhbmQgbWV0ZXJzL3NlY29uZDsgeCBwb2ludHMgZWFzdCBhbmQgeSBub3J0aC4KVGhlIGNhbWVyYSBvbWl0cyBvdXIgY29udHJvbGxlZCBjYXIuIERvIG5vdCBpbmZlciBoaWRkZW4gZnV0dXJlIG1lYXN1cmVtZW50cyBmcm9tIGl0LgpBY3RvcnMgc3RheSBvbiB0aGVpciBzcGVjaWZpZWQgcm91dGVzIGFuZCBkbyBub3QgcmV2ZXJzZS4gRm9yZWNhc3QgdGhlaXIgbmV4dCBzcGVlZCBjaGFuZ2UuClJldHVybiBPTkxZIGEgSlNPTiBhcnJheSBvZiBleGFjdGx5IHR3byBvYmplY3RzOiBbeyJhY3Rpb24iOiJjb250aW51ZSIsInRhcmdldF9zcGVlZCI6Ny4wLCJkZWxheSI6MC4wfSwKeyJhY3Rpb24iOiJjb250aW51ZSIsInRhcmdldF9zcGVlZCI6Ny4wLCJkZWxheSI6MC4wfV0uCktlZXAgdGhlIGxpc3RlZCBhY3RvciBvcmRlci4gYWN0aW9uIGlzIGNvbnRpbnVlIG9yIGJyYWtlOyB0YXJnZXRfc3BlZWQgaXMgYSBub25uZWdhdGl2ZSBzcGVlZAp3aXRoaW4gZWFjaCBsaXN0ZWQgYm91bmQ7IGRlbGF5IGlzIHNlY29uZHMgYmVmb3JlIHRoZSBjaGFuZ2UsIGZyb20gMCB0byA0LgpGb3IgY29udGludWUsIGVzdGltYXRlIHRoZWlyIGNvbnRpbnVlZCBzcGVlZCBmcm9tIHRoZSBtZWFzdXJlbWVudHMuIEZvciBicmFrZSwgcHJlZGljdCBhIHNsb3dlcgpzcGVlZC4gQSBzdG9wcGVkIGFjdG9yIHN0YXlzIHN0b3BwZWQgdW5sZXNzIHRoZSBvYnNlcnZhdGlvbnMgaW5kaWNhdGUgbW92ZW1lbnQuIE5vIHJlYXNvbmluZyBvciBjb2RlLgpBIGZvdXItd2F5IGp1bmN0aW9uLiBPdXIgZWFzdGJvdW5kIGNhciBtdXN0IHlpZWxkLiBCb3RoIG9ic2VydmVkIGNhcnMgdHJhdmVsIG5vcnRoIG9uIHRoZSBwcmlvcml0eSByb2FkLCB3aXRob3V0IGEgc3RvcCBzaWduYWwuCk1lYXN1cmVtZW50czoKeyJ0aW1lIjogOC4wLCAiYWN0b3JzIjogWyJjcm9zc2luZ19jYXIiLCAiZm9sbG93aW5nX2NhciJdLCAicm91dGVfZGlyZWN0aW9ucyI6IFtbMC4wLCAxLjBdLCBbMC4wLCAxLjBdXSwgInNwZWVkX2JvdW5kcyI6IFs5LjAsIDkuMF0sICJwb3NpdGlvbnNfeHkiOiBbWzM3LjI2NTksIDI2Ljg3OTldLCBbMzcuMjY1LCA0LjY3OTldXSwgInZlbG9jaXRpZXNfeHkiOiBbWzAuMDYwNSwgNy43NTI2XSwgWy0wLjAwNDMsIDcuNzk1MV1dLCAiaGlzdG9yeV90aW1lcyI6IFs3LjYsIDcuOCwgOC4wXSwgImhpc3RvcnlfcG9zaXRpb25zX3h5IjogW1tbMzcuMjQxNywgMjMuNzc4OV0sIFszNy4yNjY3LCAxLjU2MTldXSwgW1szNy4yMzAyLCAyNS4zMTE5XSwgWzM3LjIzMDMsIDMuMTE2N11dLCBbWzM3LjI2NTksIDI2Ljg3OTldLCBbMzcuMjY1LCA0LjY3OTldXV19">Download the complete input text</a>
+:::
+
+
+## The exact response to that request {#exact-vlm-response .request-slide data-section="Method"}
+
+:::: {.columns}
+::: {.column width="48%"}
+<pre class="verbatim"><code>&lt;think&gt;
+
+&lt;/think&gt;
+
+```json
+[
+  {
+    &quot;action&quot;: &quot;continue&quot;,
+    &quot;target_speed&quot;: 7.8,
+    &quot;delay&quot;: 0.0
+  },
+  {
+    &quot;action&quot;: &quot;continue&quot;,
+    &quot;target_speed&quot;: 7.8,
+    &quot;delay&quot;: 0.0
+  }
+]
+```</code></pre>
+
+:::
+::: {.column width="48%"}
+**First object:** crossing car.
+
+**Second object:** following car.
+
+Both predict `continue`, target speed **7.8 m/s**, delay **0 s**.
+
+The parser removes the empty thinking tag and code fence, then checks the JSON fields and numeric bounds.
+
+A valid format does not establish that the forecast is correct.
+
+::: {.source}
+<a download="vlm-output.txt" href="data:text/plain;base64,PHRoaW5rPgoKPC90aGluaz4KCmBgYGpzb24KWwogIHsKICAgICJhY3Rpb24iOiAiY29udGludWUiLAogICAgInRhcmdldF9zcGVlZCI6IDcuOCwKICAgICJkZWxheSI6IDAuMAogIH0sCiAgewogICAgImFjdGlvbiI6ICJjb250aW51ZSIsCiAgICAidGFyZ2V0X3NwZWVkIjogNy44LAogICAgImRlbGF5IjogMC4wCiAgfQpdCmBgYA==">Download the raw response</a>
+:::
+:::
+::::
+
