@@ -64,3 +64,22 @@ $selection-bg: #fff1ac;
 #section-nav a.active { color: #00274c; font-weight: 700; border-bottom-color: #ffcb05; }
 @media (max-width: 900px) { #section-nav { gap: 15px; font-size: 12px; bottom: 14px; } }
 @media print { #section-nav { display: none; } .reveal .slides section { height: auto; min-height: 800px; } }
+
+/* Presenter-controlled teaching animations, kept inside the slide. */
+.reveal .teaching-demo { margin-top: 12px; }
+.reveal .demo-screen svg { display: block; width: 100%; height: 490px; overflow: visible; font-family: Arial, Helvetica, sans-serif; }
+.reveal .compact-demo .demo-screen svg { height: 390px; }
+.reveal .demo-controls { display: flex; align-items: center; gap: 16px; margin-top: 10px; }
+.reveal .demo-controls button { font: 22px Arial, sans-serif; background: white; color: #00274c; border: 1.5px solid #8c9da8; padding: 10px 20px; cursor: pointer; border-radius: 3px; }
+.reveal .demo-controls button:hover:not(:disabled) { background: #fff5cb; }
+.reveal .demo-controls button:focus-visible { outline: 3px solid #1679ad; outline-offset: 3px; }
+.reveal .demo-controls button:disabled { opacity: .38; cursor: default; }
+.reveal .demo-controls button[hidden] { display: none; }
+.reveal .demo-status { font-size: 22px; color: #667681; margin-left: 12px; }
+.reveal .commit-strip { display: flex; margin: 36px 0; font-size: 25px; color: white; }
+.reveal .commit-strip span { padding: 21px 24px; background: #1679ad; }
+.reveal .commit-strip span:nth-child(2) { background: #237b63; }
+.reveal .commit-strip span:nth-child(3) { background: #667681; flex: 1; }
+#backup-set .column p { margin-bottom: 20px; }
+#backup-set .katex-display { margin: 20px 0; }
+@media print { .reveal .demo-controls { display: none; } }

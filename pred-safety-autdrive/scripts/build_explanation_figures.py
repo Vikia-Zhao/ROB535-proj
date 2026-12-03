@@ -34,11 +34,11 @@ def dot(x, y, color=BLUE, radius=8):
     return f'<circle cx="{x}" cy="{y}" r="{radius}" fill="{color}"/>'
 
 
-def box(x, y, w, h, title, lines=(), fill="#f1f5f8"):
+def box(x, y, w, h, title, lines=(), fill="#f1f5f8", line_size=24):
     s = rect(x, y, w, h, fill)
     s += text(x+w/2, y+38, title, 28, weight=700, anchor="middle")
     for k, label in enumerate(lines):
-        s += text(x+w/2, y+76+31*k, label, 24, anchor="middle")
+        s += text(x+w/2, y+76+31*k, label, line_size, anchor="middle")
     return s
 
 
@@ -67,50 +67,15 @@ s += text(770, 40, "Will the lead car brake?", 31, weight=700)
 s += line(850, 55, 718, 233, GRAY, 2, "7 6")
 save("scenario", s, 530, "Our car follows a lead car toward a pedestrian who may cross")
 
-# Gatekeeper: every proposal contains the full stop, not only a cruise prefix.
-s = text(20, 35, "One proposed plan", 30, weight=700)
-for x, w, color, title, detail in [(20, 430, BLUE, "Nominal driving", "Follow the desired speed"), (450, 450, GREEN, "Backup braking", "Brake until stopped"), (900, 460, GRAY, "Wait", "Remain at a safe stop")]:
-    s += rect(x, 75, w, 95, color, color, 0)
-    s += text(x+w/2, 115, title, 29, "white", 700, "middle")+text(x+w/2, 150, detail, 23, "white", anchor="middle")
-s += line(20, 225, 1360, 225, arrow=True)
-s += text(20, 265, "Now", 24)+text(450, 265, "Switch to backup", 24, anchor="middle")+text(900, 265, "Stopped", 24, anchor="middle")+text(1360, 265, "Future time", 24, anchor="end")
-s += line(20, 315, 1360, 315, GREEN, 4)+line(20, 300, 20, 330, GREEN, 4)+line(1360, 300, 1360, 330, GREEN, 4)
-s += text(690, 375, "Check collision avoidance over the whole plan", 32, GREEN, 700, "middle")
-save("gatekeeper-plan", s, 420, "Gatekeeper verifies nominal driving followed by full braking and waiting")
-
-# Point prediction and a data-calibrated interval: explicitly an illustrative scalar example.
-s = text(30, 40, "Example: one future position", 30, weight=700)
-s += rect(250, 115, 800, 105, "#e3f0eb", GREEN, 3)
-s += line(110, 169, 1290, 169, GRAY, 3, arrow=True)
-for x, label in [(250, "9.2 m"), (650, "10 m"), (950, "10.6 m"), (1050, "10.8 m")]:
-    s += line(x, 159, x, 179, NAVY, 2)+text(x, 252, label, 25, anchor="middle")
-s += dot(650, 169, BLUE, 12)+dot(950, 169, RED, 12)
-s += text(650, 95, "Predicted", 28, BLUE, 700, "middle")+text(950, 95, "Observed later", 28, RED, 700, "middle")
-s += line(650, 305, 950, 305, RED, 4)+line(650, 292, 650, 317, RED)+line(950, 292, 950, 317, RED)
-s += text(800, 355, "Prediction error = 0.6 m", 30, RED, 700, "middle")
-s += text(30, 420, "A calibrated radius of 0.8 m would include this outcome.", 30, GREEN, 700)
-save("prediction-error", s, 465, "Illustrative point prediction, observed error and uncertainty interval")
-
-errors = [0.06, .08, .11, .13, .16, .18, .20, .24, .26, .29, .33, .38, .42, .47, .52, .58, .65, .71, .8]
-s = text(30, 35, "19 held-out errors, sorted from smallest to largest", 29, weight=700)
-for i, value in enumerate(errors):
-    x, height = 50+i*65, value*350
-    color = GREEN if i==18 else BLUE
-    s += rect(x, 350-height, 35, height, color, color, 0)+text(x+17.5, 389, str(i+1), 21, anchor="middle")
-s += text(1218, 48, "q = 0.8 m", 28, GREEN, 700, "middle")
-s += line(35, 350, 1300, 350, GRAY, 2)
-s += text(680, 440, "At 95% coverage: rank = ceil((19 + 1) × 0.95) = 19", 30, weight=700, anchor="middle")
-save("conformal-rank", s, 480, "Illustrative conformal quantile selects the largest of nineteen scalar errors")
-
 # First method slide: inputs and outputs explicitly named on the arrows.
-s = box(20, 85, 220, 135, "Measurements", ["Image + tracks", "History + road"])
+s = box(20, 85, 220, 135, "Measurements", ["Image + road + history", "Positions + velocities"], line_size=20)
 s += box(320, 85, 220, 135, "VLM", ["Predict traffic", "events"])
 s += box(620, 85, 220, 135, "Motion models", ["Predict actor", "positions"])
 s += box(950, 85, 260, 135, "Conformal bounds", ["Add calibrated", "prediction error"], "#e8f3ef")
 s += line(240, 150, 320, 150, arrow=True)+line(540, 150, 620, 150, arrow=True)+line(840, 150, 950, 150, arrow=True)
 s += text(580, 55, "Event parameters", 22, anchor="middle")+text(895, 55, "Future paths", 22, anchor="middle")
 s += f'<path d="M130,220 V245 H730 V220" fill="none" stroke="{GRAY}" stroke-width="2" marker-end="url(#arrow)"/>'
-s += text(420, 280, "Current tracks also initialize motion", 22, GRAY, anchor="middle")
+s += text(420, 280, "Current positions and velocities", 22, GRAY, anchor="middle")
 s += text(1080, 30, "Saved offline calibration", 24, GREEN, 700, "middle")+line(1080, 42, 1080, 85, GREEN, 2, "7 5", True)
 s += box(20, 325, 220, 135, "Ego state", ["Our position", "and speed"])
 s += box(320, 325, 280, 135, "Proposed ego plan", ["Drive, brake", "then wait"])

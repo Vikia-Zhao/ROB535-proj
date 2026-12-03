@@ -62,7 +62,7 @@ The ego is the car we control. Its lane may be clear now even though the lead ve
 ### What we observe
 
 - A scene image.
-- Traffic positions and velocities, called **tracks**.
+- Positions and velocities of nearby vehicles and pedestrians.
 - Our car’s current position and speed.
 - The road and crossing location.
 
@@ -89,99 +89,138 @@ Can traffic-event predictions help the car make progress without losing its stop
 The project first evaluates longitudinal driving in MuJoCo. The predictor receives measurements, not hidden simulator intentions or future states. A checked plan means the implemented verifier accepts its motion and terminal stop under the stated model and traffic assumptions. It is not an unconditional safety guarantee. CARLA is future integration work. Sources: report sections II–III and simulation.py.
 :::
 
-## Gatekeeper checks the stopping continuation {#gatekeeper data-section="Preliminaries"}
+## Gatekeeper {#gatekeeper data-section="Preliminaries"}
 
-A **nominal controller** drives toward the goal. A **backup controller** brakes to rest.
-Gatekeeper checks them together before allowing further driving.
+Choose how long to follow a nominal trajectory before switching to a backup controller.
 
-![A proposed plan includes normal driving, full braking, and waiting.](assets/diagrams/gatekeeper-plan.svg){.diagram fig-alt="A proposed plan includes normal driving, full braking, and waiting."}
+<div class="teaching-demo" data-demo="gatekeeper" aria-label="Gatekeeper animation"></div>
 
 ::: {.source}
-Agrawal, Chen, and Panagou, [Gatekeeper](https://arxiv.org/abs/2211.14361)
+Illustrative braking example. Agrawal et al., [Gatekeeper](https://arxiv.org/abs/2211.14361), Definitions 5–8 and Algorithm 1.
 :::
 
 ::: {.notes}
-The central question is whether the car can continue nominal behavior briefly and still execute a safe backup. A candidate must satisfy constraints throughout the whole trajectory and finish in a state with a safe continuation. In this implementation the backup is full braking and the terminal continuation is waiting outside the crossing, behind the lead car. The original Gatekeeper theory has additional dynamical and tracking assumptions. Our empirical tracking allowance does not establish its full robust theorem. Source: Gatekeeper paper and gatekeeper.py, candidate and verify.
+Advance the six animation steps with the controls below the figure, or press Play. This is an original teaching example, not a recorded experiment. The horizontal coordinate is position, and the lower vertical coordinate is speed. Every branch is a state trajectory of the same double integrator: initial position 0 m, speed 6 m/s, constant nominal speed, backup acceleration -3 m/s² until zero speed, then zero acceleration. Switching durations are .9, .6, and .3 s. Their final positions are 11.4, 9.6, and 7.8 m. The obstacle boundary is at 10 m. The backup set is v=0, 0≤p≤9.8 m. The .9 s candidate collides, while .6 s is the longest passing tested duration. The earlier .3 s option is shown but need not be evaluated once .6 s passes. The moving car and dot show a simulated candidate, not an executed rejected action. The example assumes exact dynamics and a static obstacle. The full robust paper adds tracking and estimation margins.
 :::
 
-## Gatekeeper keeps an accepted plan {#keep-a-plan data-section="Preliminaries"}
+## Backup controller and backup set {#backup-set data-section="Preliminaries"}
 
-::: {.decision-list}
-**1. A new plan passes**
+:::: {.columns}
+::: {.column width="49%"}
+### Backup controller $\pi_B$
 
-Store the plan, including its braking continuation. Execute its next short segment.
+From nearby states, $\pi_B$ reaches $\mathcal C$ within a fixed time $T_B$ and keeps the state in $\mathcal C$ afterward.
 
-**2. A replacement fails**
+**Driving example:** brake to zero speed, then remain stopped.
 
-Continue the stored plan while its remaining motion and stopping conditions remain valid.
+### Backup set $\mathcal C(t)$
 
-**3. No stored plan remains valid**
+States that remain safe under the backup controller.
 
-Check immediate braking. If that check also fails, brake and report the loss of a checked continuation.
+**Our driving example:** stopped outside the crossing and behind the lead car, under the stated traffic assumptions.
 :::
+::: {.column width="47%"}
+### Two conditions for a candidate
+
+**During motion:** stay inside the estimated safe set $\mathcal B(t)$.
+
+$$x^{\mathrm{can}}(t)\in\mathcal B(t),\qquad t_0\le t\le t_B.$$
+
+**At the end:** enter the backup set.
+
+$$x^{\mathrm{can}}(t_B)\in\mathcal C(t_B).$$
+
+Here $x^{\mathrm{can}}$ is the simulated state and $t_B$ is the end of the check.
+:::
+::::
 
 ::: {.takeaway}
-Rejecting a new proposal does not discard the previously accepted stopping plan.
+Inside $\mathcal C$, backup control keeps the state safe beyond the checked horizon.
 :::
 
 ::: {.source}
-Agrawal et al., [Gatekeeper](https://arxiv.org/abs/2211.14361). Driving adaptation: project implementation.
+[Gatekeeper](https://arxiv.org/abs/2211.14361), Definitions 5 and 7. These are the nominal conditions. Definition 9 adds robustness margins.
 :::
 
 ::: {.notes}
-A commitment is an accepted trajectory stored with the prediction used to check it and its original time stamps. Retention uses the remaining original trajectory, not a shifted old forecast. A stopped terminal state can remain valid under the traffic assumptions. Immediate braking is checked only when a valid new forecast is available. Uncertified emergency braking clears the valid commitment and records certificate loss. Source: gatekeeper.py, decide and retain.
+The backup set is a set of full states, including velocity, rather than an arbitrary collision-free patch of road. Its invariance under the backup controller is an assumption that must be established for the chosen dynamics and environment. The paper requires fixed-time reachability of the backup set from a neighborhood and that the set remains inside the true safe set for all future time. Candidate verification checks whether a particular switch can reach it safely. In the teaching example, stopped states before a static obstacle are invariant. In our implementation, terminal holding also uses the no-reversing, fixed-lane, crossing-corridor and no-rear-vehicle assumptions. Our empirical tracking allowance does not establish the paper's robust theorem. Source: Gatekeeper IV-D4, V-A/B; gatekeeper.py verify and retain.
 :::
 
-## Conformal prediction accounts for forecast error {#conformal-intuition data-section="Preliminaries"}
+## Gatekeeper algorithm {#keep-a-plan data-section="Preliminaries"}
 
-A predicted position is an estimate. **Conformal prediction uses past errors to choose the size of a prediction region.**
-
-![Illustrative prediction at ten meters, observed outcome at ten point six meters, and a region with radius zero point eight meters.](assets/diagrams/prediction-error.svg){.diagram fig-alt="Illustrative prediction at ten meters, observed outcome at ten point six meters, and a region with radius zero point eight meters."}
-
-::: {.source}
-Illustrative scalar example. Angelopoulos and Bates, [Introduction to conformal prediction](https://arxiv.org/abs/2107.07511)
-:::
-
-::: {.notes}
-The diagram is a teaching example, not a measured result from our simulation. Suppose a fixed predictor estimates a future position of 10 m. After observing the outcome at 10.6 m, we measure an absolute error of 0.6 m. The green interval would contain this outcome if separate calibration data selected a radius of 0.8 m. One successful example does not establish coverage. The next slide explains how the radius is selected.
-:::
-
-## Calibrate the region before deployment {#conformal-calibration data-section="Preliminaries"}
-
-1. **Freeze the predictor.** Run it on separate calibration examples.
-2. **Measure errors.** Compare each prediction with its observed outcome.
-3. **Choose a ranked error.** Use it to enlarge future predictions.
-
-![Nineteen illustrative scalar errors sorted in increasing order, with the largest selected at ninety-five percent coverage.](assets/diagrams/conformal-rank.svg){.diagram .rank-figure fig-alt="Nineteen illustrative scalar errors sorted in increasing order, with the largest selected at ninety-five percent coverage."}
-
-::: {.source}
-Illustrative errors. For $N$ examples, use rank $\lceil(N+1)(1-\alpha)\rceil$ in the scores plus $+\infty$. Here $\alpha=0.05$.
-:::
-
-::: {.notes}
-This is split conformal calibration. For a scalar absolute-error score, the threshold q has distance units. At N=19 and alpha=.05, the finite-sample rule selects rank 19, the maximum of the 19 calibration errors. In general the list includes an additional infinity score, so insufficient calibration can give an infinite region. The predictor must remain fixed, and the calibration examples must be exchangeable with the future example. The rank correction, rather than an ordinary interpolated 95th percentile, gives the finite-sample statement. Source: Angelopoulos and Bates, section on split conformal prediction.
-:::
-
-## What does 95% coverage mean? {#coverage-meaning data-section="Preliminaries"}
-
-For independent examples sampled from the same unchanged process, the calibrated region contains the new outcome with probability **at least 95%**. This satisfies the exchangeability assumption.
-
-### Our example is an entire driving episode
-
-An **episode** is one complete simulation run. We divide position errors by scales fitted on training episodes, then keep the **largest error across actors and forecast times**. Each episode supplies one calibration score.
-
-$$\Pr\bigl(\text{all evaluated actor positions in a new episode are covered}\bigr)\ge 0.95.$$
+1. **Propose a nominal trajectory** toward the goal.
+2. **Try switching times, latest first.** Simulate nominal tracking up to $T_S$, then backup control.
+3. **Accept the first valid candidate.** Check the whole trajectory and entry into $\mathcal C$.
+4. **Store it as the committed trajectory.** The tracking controller follows this accepted plan.
 
 ::: {.takeaway}
-This is a statement about prediction coverage. Collision avoidance also requires valid motion, tracking, and stopping assumptions.
+If no new candidate passes, continue the previous committed trajectory, including its backup.
 :::
 
+<div class="commit-strip"><span>Nominal tracking</span><span>Backup control</span><span>Remain in the backup set</span></div>
+
 ::: {.source}
-Angelopoulos and Bates, [conformal prediction](https://arxiv.org/abs/2107.07511). Episode construction: project report §III-B.
+[Gatekeeper](https://arxiv.org/abs/2211.14361), Definition 8 and Algorithm 1.
 :::
 
 ::: {.notes}
-Exchangeability means the calibration and new episode can be permuted without changing their joint distribution. Independent episodes from the same fixed generator satisfy it. It does not mean individual frames within one episode are independent. Training episodes first establish per-coordinate error scales. With those scales and the predictor fixed, a calibration score is the maximum normalized two-dimensional error across the complete issue-time, future-offset, and actor grid. This covers the indexed positions jointly and is marginal over a new episode. It does not imply 95% conditional safety for every accepted action, continuous-time coverage by itself, or exactly 95% empirical coverage in every finite batch. The full score is in the appendix.
+The finite search approximates the maximum valid switching duration. The controller does not wait for an imminent collision before deciding to brake. It has already checked the backup portion of its committed trajectory. Replanning can replace that plan only with another valid candidate. The original safety result assumes a valid initial commitment and the paper's perception, tracking, and backup assumptions. Our implementation additionally checks retained-plan validity and records a loss of certification if those checks fail. Its checked immediate-braking and uncertified emergency-braking branches are implementation responses, not an extra guarantee from the paper. Sources: Gatekeeper Definitions 6–9 and Algorithm 1; gatekeeper.py decide/retain.
+:::
+
+## Conformal prediction {#conformal-intuition data-section="Preliminaries"}
+
+Example: predict a pedestrian’s position one second ahead.
+
+<div class="teaching-demo" data-demo="conformal" aria-label="Conformal prediction animation"></div>
+
+::: {.source}
+Illustrative position example. Angelopoulos and Bates, [Conformal prediction](https://arxiv.org/abs/2107.07511), §1.1.
+:::
+
+::: {.notes}
+Advance four steps: paired past inputs/outcomes, absolute errors, the calibrated error threshold, and a new prediction region. The examples and values are illustrative, not measurements from the driving experiment. Each calibration scene has both a fixed model prediction and a later observed true position. For the example with predicted 10 m and observed 10.6 m, the score is .6 m. The complete 19-example teaching data set is [.06,.08,.11,.13,.16,.18,.20,.24,.26,.29,.33,.38,.42,.47,.52,.58,.60,.71,.80] meters. At 95% target coverage the adjusted rank is 19, so q=.8 m. The new scene's prediction is 12 m; its future position is not available when we form [11.2,12.8] m. We do not train the predictor on calibration outcomes. The next slide explains the rank rule, including its finite-sample correction.
+:::
+
+## Choosing the conformal threshold {#conformal-calibration data-section="Preliminaries"}
+
+For $N$ calibration errors and target coverage $1-\alpha$, sort the errors and select rank
+
+$$k=\lceil(N+1)(1-\alpha)\rceil,\qquad q=\text{error at rank }k.$$
+
+<div class="teaching-demo compact-demo" data-demo="quantile" aria-label="Conformal threshold selection"></div>
+
+::: {.source}
+Teaching example: $N=19$. If $k=N+1$, use $q=+\infty$. [Conformal prediction](https://arxiv.org/abs/2107.07511), §1.1 and Appendix D.
+:::
+
+::: {.notes}
+The controls compare 90% and 95% target coverage using the same 19 scalar errors. The selected ranks are 18 and 19, giving .71 m and .80 m. The N+1 correction accounts for the new test score: under exchangeability its rank among the calibration scores plus itself is uniform, with conservative treatment of ties. Selecting rank k makes the new score no greater than the threshold with probability at least k/(N+1), and therefore at least the requested target. This is marginal over both calibration and new examples. It does not assert conditional coverage for one fixed scene or one fixed calibration set. The scalar absolute-error example has q in meters; the implementation uses a normalized episode score and a dimensionless q.
+:::
+
+## What the coverage statement means {#coverage-meaning data-section="Preliminaries"}
+
+**Assumption:** calibration examples and the new example are exchangeable. Independent draws from the same unchanged process satisfy this.
+
+**Result:** a new outcome lies inside its prediction region with probability at least $1-\alpha$.
+
+$$\Pr\{Y_{\mathrm{new}}\in\mathcal P(X_{\mathrm{new}})\}\ge 1-\alpha.$$
+
+$X$ is the input, $Y$ is the true outcome, and $\mathcal P(X)$ is the calibrated prediction region.
+
+### In our driving method
+
+One example is a complete driving episode. Its score is the **largest normalized position error across actors and forecast times**. We calibrate one bound for all those positions together.
+
+::: {.takeaway}
+95% prediction coverage does not by itself establish 95% collision avoidance.
+:::
+
+::: {.source}
+[Conformal prediction](https://arxiv.org/abs/2107.07511), Theorem 1. Episode score: project report §III-B.
+:::
+
+::: {.notes}
+The probability averages over calibration episodes and a new episode from the same process. It is not a guarantee for every individual scene or exactly 95 successes in each 100 trials. Frames within one episode need not be independent: we reduce the full episode to one score, and exchangeability is required across episodes. The predictor and training scales remain fixed before calibration. The implementation normalizes two-dimensional errors by fitted coordinate scales, then takes the maximum over every issue time, future offset and surrounding actor. The result covers that finite set of indexed positions jointly. Continuous-time collision checks also need the speed, motion, tracking and terminal-hold assumptions in the appendix. A distribution shift can invalidate the exchangeability assumption. Source: conformal.py and report III-B/C.
 :::
 
 ## Method {#method data-section="Method"}
@@ -236,23 +275,23 @@ The code constructs these **three fixed variants** from the VLM parameters. Outp
 This sketch shows three variations conceptually; it is not a plot of measured trajectories. The actual numerical variants add entry delays of 0, .35, and .70 s, multiply walking speed by 1.10, 1.00, and .90, and use the pause parameter only in the last variant. For the recorded answer, entry delays are 0/.35/.70 s, walking speeds 1.32/1.20/1.08 m/s, and pauses 0/0/1.2 s. Each variant predicts all surrounding actors. Predicted lead braking begins at max(0, entry_delay-.7)+reaction_delay, giving .8 s for all three initial variants in this example. Crossing clearance affects lead resumption. These are fixed alternatives, not samples from a learned probability distribution. Current tracks initialize every rollout. Source: SemanticPredictor.rollout in prediction.py.
 :::
 
-## Conformal bounds enlarge the predicted positions {#prediction-regions data-section="Method"}
+## Traffic prediction regions {#prediction-regions data-section="Method"}
 
 ![An occupied region includes the actor body, variation among forecasts, and calibrated prediction error.](assets/diagrams/occupied-region.svg){.diagram fig-alt="An occupied region includes the actor body, variation among forecasts, and calibrated prediction error."}
 
 $$\text{region half-width} = \text{body half-size} + \text{forecast spread} + q\,\sigma.$$
 
-Here **$\sigma$** is an error scale fitted on training episodes. **$q$** is the multiplier fitted on separate calibration episodes. Both stay fixed during driving.
+Training runs set coordinate error scales **$\sigma$** from their largest errors. Separate calibration runs set **$q$** using each run’s largest error relative to those scales. Both stay fixed during driving.
 
 ::: {.notes}
 The formula applies to each coordinate. The mean of the three actor predictions is the center. Spread is the maximum coordinate deviation from that mean. The real implementation normalizes two-dimensional errors by training scales, so q is dimensionless and q*sigma has distance units. This differs from the unnormalized scalar teaching example in the preliminaries. At runtime the saved sigma and q remain fixed. Road support and speed-based padding also enter the final checker regions, explained in the appendix. Neither training nor calibration updates VLM weights. Source: conformal.py, Calibration.tube and fit_calibration.
 :::
 
-## Gatekeeper searches for a complete stopping plan {#gatekeeper-search data-section="Method"}
+## Gatekeeper in the driving scenario {#gatekeeper-search data-section="Method"}
 
 1. Propose **normal driving, then full braking, then waiting**.
 2. Check collision avoidance throughout the plan, including braking.
-3. Require a full stop **outside the crossing and behind the lead car**.
+3. Reach the **backup set**: zero speed, outside the crossing, behind the lead car.
 4. If the plan fails, shorten normal driving and try again.
 
 ![A long driving segment conflicts with an occupied region, while a shorter driving segment leaves a valid stopping plan.](assets/diagrams/candidate-search.svg){.diagram .search-figure fig-alt="A long driving segment conflicts with an occupied region, while a shorter driving segment leaves a valid stopping plan."}
@@ -460,7 +499,7 @@ Empty initialization triggers the first model update. Invalid new predictions sk
 | Ego motion | Longitudinal acceleration and braking in MuJoCo |
 | Other traffic | Prescribed trajectories, fixed lanes, no vehicle reversing |
 | Pedestrian | Crosswalk entry, no return across the crossing |
-| Perception | Noisy simulator tracks and an image rendered from those tracks |
+| Perception | Noisy simulator measurements and an image rendered from them |
 | Learned model | Fixed Code-as-World-VL-4B weights, structured event output |
 | Stopped continuation | Stop outside the crossing, behind the lead car, with no rear vehicle |
 | Tracking | Matched longitudinal model and an empirical allowance |

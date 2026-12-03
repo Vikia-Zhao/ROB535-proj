@@ -98,7 +98,7 @@ All 39 regression tests pass, including the original 22 safety tests. The audit 
 
 ## Quarto presentation and timing
 
-`slides/method.qmd` follows the driving problem, Gatekeeper and conformal preliminaries, the method block diagram, and measured results. The main talk has 20 slides. Six appendix slides contain equations, pseudocode, implementation assumptions, timings, and references. The rendered `slides/method.html` is self-contained, including the video. Open it locally, use arrow keys or section links to navigate, and press **S** for speaker notes.
+`slides/method.qmd` follows the driving problem, Gatekeeper and conformal preliminaries, the method block diagram, and measured results. The main talk has 21 slides. Six appendix slides contain equations, pseudocode, implementation assumptions, timings, and references. The rendered `slides/method.html` is self-contained, including the video. Open it locally, use arrow keys or section links to navigate, and press **S** for speaker notes.
 
 ```bash
 uv run scripts/build_explanation_figures.py
@@ -108,7 +108,7 @@ uv run python -m http.server 8765 --bind 127.0.0.1 --directory slides
 
 Then open `http://127.0.0.1:8765/method.html`. Install Quarto separately to rebuild the presentation; the Quarto executable is not included in this repository.
 
-The checked-in slide assets can be rendered immediately. `scripts/build_explanation_figures.py` generates schematic SVG diagrams and a plot of the saved learned calibration scores. The scalar conformal example is labeled illustrative. The VLM example uses the actual closed-loop seed-7 response archived in the report, rather than the separate diagnostic probe. `scripts/build_slide_evidence.py` remains an optional raw-evidence export utility for `_results.qmd` and `_timings.qmd`; the revised main deck no longer includes those verbose exports. Do not replace recorded results with new numbers until those experiments have been rerun. Fresh timing measurements use `scripts/profile_pipeline.py` and `scripts/profile_calibration.py`.
+The checked-in slide assets can be rendered immediately. `scripts/build_explanation_figures.py` generates schematic SVG diagrams and a plot of the saved learned calibration scores. The interactive Gatekeeper and conformal examples in `slides/teaching.js` are illustrative. Use their **Next step** or **Play** controls. Gatekeeper shows candidate motion in position–speed space, including switching times and the invariant backup set. Conformal prediction shows calibration pairs, errors, the ranked threshold, and the region for a new outcome. The VLM example uses the actual closed-loop seed-7 response archived in the report, rather than the separate diagnostic probe. `scripts/build_slide_evidence.py` remains an optional raw-evidence export utility for `_results.qmd` and `_timings.qmd`; the revised main deck no longer includes those verbose exports. Do not replace recorded results with new numbers until those experiments have been rerun. Fresh timing measurements use `scripts/profile_pipeline.py` and `scripts/profile_calibration.py`.
 
 The optional document builders are separate from simulation dependencies:
 
