@@ -17,9 +17,27 @@ from .world import Episode, TrafficWorld
 
 class Simulation:
     def __init__(self, episode, config):
+        # The procedural MJCF and VLM road description use this fixed geometry.
+        # Reject a different safety model instead of silently simulating another scene.
+        scene_geometry = {
+            "lane_y": -1.8,
+            "crosswalk_x": 43.0,
+            "crosswalk_half_width": 1.7,
+            "ego_half_length": 2.15,
+            "ego_half_width": 0.86,
+        }
+        for name, expected in scene_geometry.items():
+            if getattr(config, name) != expected:
+                raise ValueError(f"Fixed MJCF scene requires {name}={expected}")
+        if not np.isfinite(config.brake) or config.brake <= 0:
+            raise ValueError("brake must be finite and positive")
+        if not np.isfinite(config.max_accel) or config.max_accel < 0:
+            raise ValueError("max_accel must be finite and nonnegative")
         self.config, self.episode = config, episode
         self.world = TrafficWorld(episode, config)
         self.model = mujoco.MjModel.from_xml_string(scene_xml(config.dt))
+        drive = self.model.actuator("drive").id
+        self.model.actuator_ctrlrange[drive] = [-config.brake, config.max_accel]
         self.data = mujoco.MjData(self.model)
         self.data.qpos[1] = config.lane_y
         self.data.qvel[0] = episode.ego_speed
@@ -94,7 +112,7 @@ def run(
     destination = Path(output) if output else None
     if destination:
         destination.mkdir(parents=True, exist_ok=True)
-        (destination / "scene.xml").write_text(scene_xml(config.dt))
+        mujoco.mj_saveLastXML(str(destination / "scene.xml"), sim.model)
     recorder = None
     if render:
         from .visualization import Recorder
@@ -102,9 +120,9 @@ def run(
         recorder = Recorder(sim, destination, fps)
     handle = None
     if viewer:
-        import mujoco.viewer
+        from mujoco import viewer as mujoco_viewer
 
-        handle = mujoco.viewer.launch_passive(sim.model, sim.data)
+        handle = mujoco_viewer.launch_passive(sim.model, sim.data)
         handle.cam.lookat[:] = [38, 0, 0]
         handle.cam.distance, handle.cam.azimuth, handle.cam.elevation = 65, 90, -55
     trace, decisions, statuses = [], [], Counter()

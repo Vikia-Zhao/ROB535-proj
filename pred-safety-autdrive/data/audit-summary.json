@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-02",
+  "branch": "kaleb",
+  "scope": "Post-cleanup validation; archived report profile timings remain unchanged.",
+  "tests_passed": 39,
+  "lint": "ruff check passed",
+  "format": "ruff format --check passed",
+  "baseline_replays": {
+    "semantic": {
+      "episodes": 40,
+      "collisions": 0,
+      "goals_reached": 40,
+      "certificates_lost": 0,
+      "covered_episodes": 39
+    },
+    "constant-velocity": {
+      "episodes": 40,
+      "collisions": 0,
+      "goals_reached": 40,
+      "certificates_lost": 0,
+      "covered_episodes": 36
+    }
+  },
+  "baseline_comparison": "All per-episode collision, goal, certificate, final position, simulation time, coverage and status counts exactly match archived records.",
+  "gpu_probe": {
+    "loaded": true,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "parameter_devices": [
+      "cuda:0"
+    ],
+    "quantized_linear_layers": 346,
+    "inference_seconds": 4.009217956998327,
+    "peak_allocated_gb": 5.245377536
+  },
+  "learned_rendered_demo": {
+    "seed": 7,
+    "mode": "cross",
+    "collision": false,
+    "goal_reached": true,
+    "certificate_lost": false,
+    "simulation_time_s": 20.05999999999966,
+    "final_x_m": 82.00838700509523,
+    "statuses": {
+      "COMMIT": 68,
+      "RETAIN_BACKUP": 33
+    },
+    "pipeline_digest": "d4f287db8985c2980e9772943b049f0450f4e2461f285f1328ad8204c6a4b7ed"
+  },
+  "changes": [
+    "Handle missing NVIDIA diagnostics and driver-command failures.",
+    "Apply configured actuator limits and export the compiled MJCF.",
+    "Reject unsupported fixed-scene geometry and invalid acceleration limits.",
+    "Create calibration profiler output directory before replay.",
+    "Remove three unreferenced slide preview images."
+  ],
+  "prediction_fingerprints_changed": false
+}

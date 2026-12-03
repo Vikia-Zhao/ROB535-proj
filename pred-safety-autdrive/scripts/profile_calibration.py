@@ -12,6 +12,8 @@ from pred_safety_autdrive.code_as_world import CodeAsWorldPredictor
 from pred_safety_autdrive.config import Config
 
 config = Config()
+output = Path("outputs/profile")
+output.mkdir(parents=True, exist_ok=True)
 predictor = CodeAsWorldPredictor(config, "checkpoints/code-as-world-4b")
 try:
     expected = conformal.Calibration.load("data/code-as-world.npz", config, predictor)
@@ -36,7 +38,7 @@ try:
         "timings": timers.report(),
         "warning": "Cached replay time is not fresh-model calibration wall time.",
     }
-    Path("outputs/profile/calibration-timings.json").write_text(json.dumps(result, indent=2))
+    (output / "calibration-timings.json").write_text(json.dumps(result, indent=2))
     print(json.dumps(result, indent=2))
 finally:
     predictor.close()

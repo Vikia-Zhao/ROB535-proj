@@ -50,7 +50,7 @@ Semantic inference runs every four simulation seconds; numerical forecasts and G
 
 The optional fused-attention kernels are not required: Transformers can use its native PyTorch implementation on CUDA. A fast-kernel fallback message does not mean CPU inference. The probe records the actual parameter devices.
 
-Inside Codex's restricted sandbox, NVIDIA devices may be hidden even when the host GPU works. Run GPU checks and rendering with host device access. No driver modification is required for that situation.
+Inside a restricted sandbox, NVIDIA devices may be hidden even when the host GPU works. Run GPU checks and rendering with host device access. No driver modification is required for that situation.
 
 ## Algorithm and relationship to PSS
 
@@ -68,6 +68,7 @@ PSS motivates event-conditioned occupancy, shape bounds, hypothesis spread, cali
 
 - The ego has planar slide/slide/yaw joints and mass/inertia. A force actuator drives it in MuJoCo; its nominal/backup rollouts match the semi-implicit integration. It is not teleported through a precomputed video.
 - Vehicles and pedestrian have physical collision geometry. Traffic actors follow prescribed mocap trajectories; contact can affect the dynamic ego, but does not alter actor intentions. Tire/suspension dynamics and steering maneuvers are outside this first scenario.
+- The fixed MJCF geometry is checked at startup: unsupported lane, crosswalk, and ego dimensions raise an error. Configured braking and acceleration bounds are applied to the MuJoCo actuator and preserved in exported MJCF. Changing configuration still requires matching calibration.
 - The tracking sensor is simulated, not an image detector. The learned backend uses rendered images as semantic evidence; geometry comes from the noisy tracks.
 - Actors are exogenous, never reverse, and stay in prescribed lanes/crossing corridors. Pedestrian y is nondecreasing, including waits and sidewalk motion. There is no uncontrolled rear vehicle. These assumptions support both the finite-horizon map constraints and the terminal stopped-state contract. The verifier does not admit lane changes, jaywalking, or a pedestrian turning back. The HUD shows raw calibrated boxes (size-clipped for visibility), while verification applies the full numerical regions and these map constraints.
 - Conformal coverage is **marginal over exchangeable episodes on the specified finite sample grid**. It is not conditional on acceptance, is not a continuous-time or all-time driving guarantee, and does not cover unseen agents, new distributions, or ego-reactive traffic.
@@ -91,9 +92,9 @@ Final training seeds start at 1000, calibration at 4000, and final held-out eval
 
 ## Recorded results and limitations
 
-The final CPU semantic and constant-velocity controllers both reached all 40 goals with zero collisions or lost certificates on seeds 10000-10039. Complete-episode prediction coverage was 39/40 and 36/40 respectively. The learned Code-as-World controller had zero collisions and zero lost certificates on five held-out episodes, with 5/5 prediction coverage, but reached only 1/5 goals within 22 seconds. Its small calibration set produced a large threshold (`q = 16.4027`), so conservative waiting often limits progress. The successful seed-7 crossing video is a demonstration, not evidence of broad learned-controller reliability. Its goal time is 20.06 simulated seconds.
+The final CPU semantic and constant-velocity controllers both reached all 40 goals with zero collisions or lost certificates on seeds 10000-10039. Complete-episode prediction coverage was 39/40 and 36/40 respectively. The learned Code-as-World controller had zero collisions and zero lost certificates on five held-out episodes, with 5/5 prediction coverage, but reached only 1/5 goals within 22 seconds. Its small calibration set produced a large threshold (`q = 16.4027`), so conservative waiting limits progress: all four timeouts were sidewalk episodes that stopped near x = 38.57 m. The successful seed-7 crossing video is a demonstration, not evidence of broad learned-controller reliability. Its goal time is 20.06 simulated seconds.
 
-All 22 safety tests pass. Device evidence is saved in `outputs/model-probe/gpu-model-verification.json` and `outputs/render-verification.json`; compact evaluation results are in `data/validation-summary.json`. The model and renderer use the RTX 4060 Laptop GPU; native MuJoCo physics runs on CPU.
+All 39 regression tests pass, including the original 22 safety tests. The audit also replayed both 40-episode numerical baselines with matching outcomes. Device evidence is saved in `outputs/model-probe/gpu-model-verification.json` and `outputs/render-verification.json`; compact evaluation results are in `data/validation-summary.json`. The model and renderer use the RTX 4060 Laptop GPU; native MuJoCo physics runs on CPU.
 
 ## Detailed Quarto presentation and timing
 
@@ -160,3 +161,7 @@ Design follows the supplied scenario discussion and the local reference reposito
 - [PSS reference implementation](https://github.com/AlKeshi/predictive-semantic-safety).
 - [Code-as-World reference implementation](https://github.com/MirroS-Lab/Code-as-World) and [official 4B checkpoint](https://huggingface.co/MirroS-Lab/Code-as-World-VL-4B).
 - [MuJoCo Python API](https://mujoco.readthedocs.io/en/stable/python.html) and [MJCF reference](https://mujoco.readthedocs.io/en/stable/XMLreference.html).
+
+## Report and audit
+
+The [LaTeX report and archived evidence](https://github.com/kalebbennaveed/rob-535-report) define the implemented method and reproduce its analysis. [The unlisted slides](https://kalebbennaveed.github.io/rob-535-predictive-autonomous-driving/update-slides/) provide the detailed input/output walkthrough. Compact post-cleanup verification is recorded in `data/audit-summary.json`.

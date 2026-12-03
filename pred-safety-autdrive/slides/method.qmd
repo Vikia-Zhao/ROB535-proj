@@ -2,7 +2,7 @@
 title: "Predictive semantic safety"
 subtitle: "Inputs, predictions, safety checks and measured results"
 author: "pred-safety-autdrive"
-date: "2026-11-16"
+date: "2026-12-02"
 format:
   revealjs:
     theme: [default, theme.scss]
@@ -90,10 +90,10 @@ CodeAsWorldPredictor uses the official local checkpoint, quantized to fit the GP
 - The crossing is at **x = 43 m**. The pedestrian approaches from the lower-y sidewalk.
 - A successful episode reaches **x = 82 m within 22 simulated seconds**, without collision.
 
-An **episode** is one complete run with a newly sampled traffic scenario. The ego can accelerate or brake, but it cannot steer into another lane.
+An **episode** is one complete run with a newly sampled traffic scenario. The ego can accelerate or brake, but it cannot steer into another lane. The code rejects changes to this fixed road and vehicle geometry.
 
 ::: {.notes}
-Units are meters and seconds. The crossing half-width is 1.7 m. Ego half-length/half-width are 2.15/0.86 m. Config is frozen during calibration. The scene is procedural MJCF: road, sidewalks, zebra crossing, buildings, trees, cars, and capsule pedestrian. The actor order everywhere is lead, pedestrian, oncoming. Geometry tracking is simulated; there is no detector recovering metric positions from pixels.
+Units are meters and seconds. The crossing half-width is 1.7 m. Ego half-length/half-width are 2.15/0.86 m. Config is frozen during calibration. Simulation.__init__ rejects changes to lane_y, crosswalk_x, crosswalk_half_width, ego_half_length and ego_half_width because the MJCF and model prompt use this fixed geometry. The scene is procedural MJCF: road, sidewalks, zebra crossing, buildings, trees, cars, and capsule pedestrian. The actor order everywhere is lead, pedestrian, oncoming. Geometry tracking is simulated; there is no detector recovering metric positions from pixels.
 :::
 
 ## What changes between simulation runs {#randomized-episode-family}
@@ -121,7 +121,7 @@ Episode.sample uses NumPy default_rng(seed). Mode is drawn first, even if explic
 - The simulator prescribes the other actors' trajectories and places them at each step using MuJoCo's **mocap** mechanism.
 - MuJoCo renders the scene. A separate overlay adds labels, predicted regions and the speed display.
 
-**CPU:** vehicle physics. **GPU:** scene rendering and Code-as-World inference.
+**CPU:** MuJoCo physics and safety checks. **GPU:** CUDA model inference and OpenGL scene rendering.
 
 ::: {.notes}
 This is not a precomputed animation of the ego. The ego has x/y slide joints and yaw, mass and inertia; there is no z freedom, tire slip, suspension, or steering controller. Actor poses are prescribed from TrafficWorld and moved through mocap positions. Contacts can affect the dynamic ego, but do not alter actor intentions. The native MuJoCo viewer was also launched successfully. Runtime verification records the actual OpenGL renderer rather than inferring GPU use from a successful import.
@@ -136,12 +136,12 @@ $$v_{k+1}=\max(0,v_k+a_k\Delta t),\qquad x_{k+1}=x_k+v_{k+1}\Delta t.$$
 - Normal driving tries to reach **8.5 m/s**, with acceleration limited to **2.0 m/s²**.
 - The backup brakes at **−5.5 m/s²** until speed reaches zero.
 - The actuator applies **force = 1,200 × commanded acceleration** in newtons.
-- The trajectory predictor and MuJoCo use matching integration for this simplified car.
+- The planner and MuJoCo use the same acceleration limits and integration for this simplified car.
 
 Normal-driving rule: $a=\operatorname{clip}(1.6(8.5-v),-5.5,2.0)$.
 
 ::: {.notes}
-Nominal desired speed is 8.5 m/s. The ego model is deliberately frictionless in its planar longitudinal coordinate; it is not a validated road vehicle dynamics model. There is no actuator lag or unknown external disturbance. The simulation reapplies the committed plan's acceleration at every 50 Hz physics step, rather than holding only the first action for 0.2 s. No-reverse clipping is duplicated at the simulation boundary. A state that departs from the verified trajectory loses its certificate.
+Nominal desired speed is 8.5 m/s. The ego model is deliberately frictionless in its planar longitudinal coordinate; it is not a validated road vehicle dynamics model. There is no actuator lag or unknown external disturbance. Simulation.__init__ validates braking and acceleration bounds and sets MuJoCo's actuator control range from those same bounds. The simulation reapplies the committed plan's acceleration at every 50 Hz physics step, rather than holding only the first action for 0.2 s. No-reverse clipping is duplicated at the simulation boundary. A state that departs from the verified trajectory loses its certificate.
 :::
 
 ## Simulation time and computer time {#simulation-and-computation-schedules}
@@ -154,9 +154,9 @@ Nominal desired speed is 8.5 m/s. The ego model is deliberately frictionless in 
 | At 0, 0.1, …, 5 s into each forecast | Store 51 predicted future positions per actor |
 | Every 0.05 s | Save a frame for a 20-frame/s video |
 
-**The simulation pauses while the model computes.** One fresh model update took about **4.13 real seconds** on the measured GPU.
+**The simulation pauses while the model computes.** Fresh model updates averaged **4.13 real seconds** on the measured GPU.
 
-A smooth video shows simulation time and hides those pauses.
+This implementation does not run in real time. A smooth video shows simulation time and hides those pauses.
 
 ::: {.notes}
 Issue times for calibration are fixed at 0, 0.2, ..., 22 s: 111 indices. Horizons are 0, 0.1, ..., 5 s. Ground-truth trajectories extend to 27 s for calibration. Runtime can terminate at the goal or on collision; calibration still covers the full fixed index set. The initial learned update is at 0 s, then 4, 8, 12, 16 and 20 s if the episode continues. During intermediate issue times the numerical predictor executes again from current observations, using the last semantic event parameters.

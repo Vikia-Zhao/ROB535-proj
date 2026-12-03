@@ -52,8 +52,8 @@ def main():
         import subprocess
 
         print("mujoco", metadata.version("mujoco"))
-        print(
-            subprocess.run(
+        try:
+            gpu_info = subprocess.run(
                 [
                     "nvidia-smi",
                     "--query-gpu=name,memory.total,driver_version",
@@ -61,8 +61,15 @@ def main():
                 ],
                 capture_output=True,
                 text=True,
-            ).stdout.strip()
-        )
+            )
+        except FileNotFoundError:
+            print("nvidia-smi not found; NVIDIA driver diagnostics are unavailable")
+        else:
+            if gpu_info.returncode == 0:
+                print(gpu_info.stdout.strip())
+            else:
+                detail = gpu_info.stderr.strip() or gpu_info.stdout.strip()
+                print(f"nvidia-smi failed (exit {gpu_info.returncode}): {detail}")
         try:
             import torch
 

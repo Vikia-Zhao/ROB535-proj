@@ -114,12 +114,15 @@ Prediction coverage and collision avoidance measure different things. A predicti
 results += "\n## Code-as-World reached the goal in only 1 of 5 trials\n\n" + table(
     ["Predictor", "Trials", "Goals reached", "Collisions", "Lost certificate", "Covered"], rows
 )
-results += "\n\n**Four learned-model trials waited too long to reach the goal.** None collided or lost its certificate.\n\nThe CPU predictors use the same 40 trials. Code-as-World uses the first five of those trials. This small sample does not establish which predictor is better.\n"
+results += "\n\n**All four learned-model timeouts were sidewalk episodes.** The ego stopped near **x = 38.57 m** until the 22 s limit. None collided or lost its certificate.\n\nThe CPU predictors use the same 40 trials. Code-as-World uses the first five. These results show no goal-completion advantage for the learned predictor.\n"
 results += notes(
     "Sources: outputs/final-evaluation/summary.json, outputs/final-evaluation-cv/summary.json and "
     "outputs/final-evaluation-model/summary.json; compact copy in data/validation-summary.json. "
-    "Both CPU baselines use the same 40 episodes. The learned evaluation uses the first five of that set; "
-    "different sample sizes do not support a broad superiority claim. CPU/CV: seeds 10000–10039. "
+    "Both CPU baselines use the same 40 episodes. Learned seed 10000 crosses and reaches the goal in 20.68 simulated seconds. "
+    "Seeds 10001–10004 all stay on the sidewalk and time out at x=38.5666–38.5772 m. "
+    "All five satisfy the separate episode position-coverage test. "
+    "This five-episode subset is too small and unbalanced to estimate performance over the 60/25/15 scenario mixture. "
+    "CPU/CV: seeds 10000–10039. "
     "Learned model: seeds 10000–10004. Training and calibration use separate episodes. "
     "Earlier seeds 2000–2063, 3000–3019, 5000–5039, 6000–6039 and 9000–9039 informed development/controller audits. "
     "The final controller was frozen before the 10000 series."
@@ -152,21 +155,24 @@ results += notes(
     "Sources: metadata embedded in data/semantic.npz, data/constant-velocity.npz, data/code-as-world.npz."
 )
 results += """
-## Why the controller sometimes stopped and stayed stopped
+## A safe stop can still fail the driving task
 
-These development runs used different checks on the crossing example. They are separate from the final evaluation trials.
+The final learned controller failed to finish **all four sidewalk trials**, even though the pedestrian stayed out of the road.
 
-- **Cruise without Gatekeeper:** the ego hits the lead car in the crossing example.
-- **Use the large prediction boxes without map limits:** the early learned run loses its certificate and brakes near x = 6.09 m.
-- **Apply known lane and crossing limits:** the controller can certify a stop, but initially waits near x = 38.57 m.
-- **Also use the world's rule that the pedestrian cannot return:** the recorded run can resume and reach the goal.
+- The large calibrated prediction regions can still include the crossing.
+- Gatekeeper rejects forward plans that cannot pass its checks, then finishes the accepted braking plan.
+- The ego remains in **`HOLD_TERMINAL`**, meaning a checked stopped position, near **x = 38.57 m**.
+- The **22 s** time limit arrives before the car reaches the **82 m** goal.
 
-The error multiplier q stays unchanged. Progress depends on these strong assumptions about where traffic can move.
+The crossing video shows one successful case. The sidewalk failures show that retaining a stopping plan does not guarantee progress.
 """ + notes(
-    "Initial failure evidence: outputs/profile/initial-unconstrained-metrics.json and initial-unconstrained-timings.json. "
-    "The first corrected run stopped at x≈38.57 m without losing certification but did not reach the goal in 22 s. "
-    "The final verifier also applies the pre-existing nondecreasing pedestrian-y world contract, allowing the covered "
-    "current footprint to rule out a return into the cleared lane. No hidden intent or ground-truth future is used."
+    "Final failure evidence: outputs/final-evaluation-model/summary.json and each seed's decisions.json and trajectory.csv. "
+    "Seeds 10001–10004 spend respectively 53, 54, 64 and 58 decisions in HOLD_TERMINAL, with no certificate loss. "
+    "Large uncertainty and the stopping checks restrict progress even on benign sidewalk episodes. "
+    "The observed failures do not by themselves identify whether the semantic label, normalization, hypothesis spread or their combination is responsible. "
+    "Earlier development runs without map constraints lost certification near x=6.09 m. "
+    "Adding lane/crossing and nondecreasing pedestrian-y support allowed the crossing demonstration to complete, "
+    "but did not resolve these final sidewalk failures. The learned calibration threshold remains 16.4027."
 )
 results += """
 ## What the automated tests check
@@ -175,11 +181,13 @@ results += """
 - An accepted ego plan includes a complete stop outside the crossing. Changed predictor code invalidates old calibration.
 - Bad predictions, changed traffic assumptions, and excessive tracking error trigger the required fallback behavior.
 - Retaining a previous plan and holding a stopped state follow their validity checks.
-- MuJoCo ego motion agrees with the motion used to check candidate plans.
+- MuJoCo motion matches the checked plans. The code rejects unsupported geometry and keeps actuator limits consistent.
 
-These tests check implementation behavior. They do not prove the papers' full safety theorems.
+**39 regression tests pass.** They check implementation behavior and do not prove the papers' full safety theorems.
 """ + notes(
-    "Source: tests/test_safety.py. Final pytest output is recorded alongside the validation work. Unit tests and empirical episodes serve different purposes."
+    "Sources: tests/test_safety.py, tests/test_simulation_config.py and tests/test_cli.py. "
+    "The audit added checks for fixed geometry, actuator bounds, exported scene consistency and GPU diagnostics on machines without NVIDIA tools. "
+    "Unit tests and empirical episodes serve different purposes. No predictor or calibration fingerprint changed during this cleanup."
 )
 (SLIDES / "_results.qmd").write_text(results)
 
