@@ -1,0 +1,39 @@
+{
+  "kind": "lane_change",
+  "seed": 23000,
+  "controller": "constant-velocity",
+  "goal": true,
+  "collision": false,
+  "certificate_lost": false,
+  "simulated_seconds": 14.759999999999774,
+  "wall_seconds": 7.589215029991465,
+  "minimum_aabb_clearance_m": 0.49963921322762406,
+  "final_x": 78.10171139502953,
+  "final_y": 2.2495447861585807,
+  "maximum_y": 2.2495447861585807,
+  "time_stopped": 2.32,
+  "statuses": {
+    "COMMIT": 66,
+    "RETAIN": 8
+  },
+  "module_times": {
+    "decision": {
+      "calls": 74,
+      "mean_ms": 38.35330141855347,
+      "total_s": 2.838144304972957
+    },
+    "physics": {
+      "calls": 738,
+      "mean_ms": 0.125405808729637,
+      "total_s": 0.0925494868424721
+    },
+    "render": {
+      "calls": 295,
+      "mean_ms": 13.982264315798263,
+      "total_s": 4.124767973160488
+    }
+  },
+  "episode_score": 0.6575515763123104,
+  "q": 1.0622902135652936,
+  "covered": true
+}

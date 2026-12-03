@@ -1,0 +1,39 @@
+{
+  "kind": "overtaking",
+  "seed": 23002,
+  "controller": "code-as-world",
+  "goal": true,
+  "collision": false,
+  "certificate_lost": false,
+  "simulated_seconds": 15.699999999999754,
+  "wall_seconds": 10.502991945002577,
+  "minimum_aabb_clearance_m": 0.607573157473074,
+  "final_x": 87.85671138732286,
+  "final_y": -2.0536362374241075,
+  "maximum_y": 2.249569856537584,
+  "time_stopped": 0.58,
+  "statuses": {
+    "COMMIT": 67,
+    "RETAIN": 12
+  },
+  "module_times": {
+    "decision": {
+      "calls": 79,
+      "mean_ms": 131.4520987472423,
+      "total_s": 10.384715801032144
+    },
+    "physics": {
+      "calls": 785,
+      "mean_ms": 0.02662985210060765,
+      "total_s": 0.020904433898977004
+    },
+    "render": {
+      "calls": 0,
+      "mean_ms": null,
+      "total_s": 0
+    }
+  },
+  "episode_score": 1.4603043668609386,
+  "q": 5.624068369529934,
+  "covered": true
+}

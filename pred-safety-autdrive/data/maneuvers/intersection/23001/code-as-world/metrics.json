@@ -1,0 +1,39 @@
+{
+  "kind": "intersection",
+  "seed": 23001,
+  "controller": "code-as-world",
+  "goal": true,
+  "collision": false,
+  "certificate_lost": false,
+  "simulated_seconds": 14.259999999999785,
+  "wall_seconds": 10.777119492995553,
+  "minimum_aabb_clearance_m": 3.0246577055865647,
+  "final_x": 78.02300734465574,
+  "final_y": -2.25,
+  "maximum_y": -2.25,
+  "time_stopped": 1.82,
+  "statuses": {
+    "COMMIT": 56,
+    "RETAIN": 16
+  },
+  "module_times": {
+    "decision": {
+      "calls": 72,
+      "mean_ms": 147.9031612630529,
+      "total_s": 10.649027610939811
+    },
+    "physics": {
+      "calls": 713,
+      "mean_ms": 0.03092105626203721,
+      "total_s": 0.022046713114832528
+    },
+    "render": {
+      "calls": 0,
+      "mean_ms": null,
+      "total_s": 0
+    }
+  },
+  "episode_score": 0.863622585784088,
+  "q": 6.127775441745708,
+  "covered": true
+}

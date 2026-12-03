@@ -1,6 +1,10 @@
 # Predictive semantic safety for autonomous driving
 
-A working MuJoCo experiment combining event-conditioned traffic prediction, episode-level split conformal occupancy, and a Gatekeeper that commits a nominal trajectory **together with a complete braking backup**.
+MuJoCo experiments combining VLM traffic forecasts, episode-level conformal prediction, and Gatekeeper trajectory commitments.
+
+**The current slides use three new maneuvers: intersection crossing, lane change around a stopped car, and overtaking with oncoming traffic.** They have planar ego motion, separate calibration, and scenario-specific stop or cruise backups. See [the maneuver guide](docs/maneuvers.md) for reproduction, inputs/outputs, and assumptions.
+
+The sections below document the earlier crosswalk benchmark, retained for reproducibility. Its results and calibration are separate from the new maneuvers.
 
 ## The scenario
 
@@ -94,11 +98,11 @@ Final training seeds start at 1000, calibration at 4000, and final held-out eval
 
 The final CPU semantic and constant-velocity controllers both reached all 40 goals with zero collisions or lost certificates on seeds 10000-10039. Complete-episode prediction coverage was 39/40 and 36/40 respectively. The learned Code-as-World controller had zero collisions and zero lost certificates on five held-out episodes, with 5/5 prediction coverage, but reached only 1/5 goals within 22 seconds. Its small calibration set produced a large threshold (`q = 16.4027`), so conservative waiting limits progress: all four timeouts were sidewalk episodes that stopped near x = 38.57 m. The successful seed-7 crossing video is a demonstration, not evidence of broad learned-controller reliability. Its goal time is 20.06 simulated seconds.
 
-All 40 regression tests pass, including the original 22 safety tests and the scenario motion check. The earlier audit also replayed both 40-episode numerical baselines with matching outcomes. Device evidence is saved in `outputs/model-probe/gpu-model-verification.json` and `outputs/render-verification.json`; compact evaluation results are in `data/validation-summary.json`. The model and renderer use the RTX 4060 Laptop GPU; native MuJoCo physics runs on CPU.
+The crosswalk regression tests remain alongside the new planar-dynamics, terminal-set, and invalid-forecast checks in `tests/test_maneuvers.py`. The earlier audit also replayed both 40-episode numerical baselines with matching outcomes. Device evidence is saved in `outputs/model-probe/gpu-model-verification.json` and `outputs/render-verification.json`; compact evaluation results are in `data/validation-summary.json`. The model and renderer use the RTX 4060 Laptop GPU; native MuJoCo physics runs on CPU.
 
 ## Quarto presentation and timing
 
-`slides/method.qmd` follows the driving problem, Gatekeeper and conformal preliminaries, the method block diagram, and measured results. The main talk has 25 slides. Six appendix slides contain equations, pseudocode, implementation assumptions, timings, and references. The rendered `slides/method.html` is self-contained, including all three scenario videos. Open it locally, use arrow keys or section links to navigate, and press **S** for speaker notes.
+`slides/method.qmd` follows the driving problem, Gatekeeper and conformal preliminaries, the method block diagram, and measured results. The current deck covers the three road families described in the maneuver guide, with measured videos and separate calibration. Appendix slides contain equations, pseudocode, assumptions, and references. The rendered `slides/method.html` is self-contained, including all three scenario videos. Open it locally, use arrow keys or section links to navigate, and press **S** for speaker notes.
 
 ```bash
 uv run scripts/build_explanation_figures.py
@@ -108,11 +112,11 @@ uv run python -m http.server 8765 --bind 127.0.0.1 --directory slides
 
 Then open `http://127.0.0.1:8765/method.html`. Install Quarto separately to rebuild the presentation; the Quarto executable is not included in this repository.
 
-The checked-in slide assets can be rendered immediately. `scripts/build_explanation_figures.py` generates schematic SVG diagrams and a plot of the saved learned calibration scores. The interactive Gatekeeper and conformal examples in `slides/teaching.js` are illustrative. Use their **Next step** or **Play** controls. Gatekeeper shows candidate motion in position–speed space, including switching times and the invariant backup set. Conformal prediction shows calibration pairs, errors, the ranked threshold, and the region for a new outcome. The VLM example uses the actual closed-loop seed-7 response archived in the report, rather than the separate diagnostic probe. `scripts/build_slide_evidence.py` remains an optional raw-evidence export utility for `_results.qmd` and `_timings.qmd`; the revised main deck no longer includes those verbose exports. Do not replace recorded results with new numbers until those experiments have been rerun. Fresh timing measurements use `scripts/profile_pipeline.py` and `scripts/profile_calibration.py`.
+The checked-in slide assets can be rendered immediately. `scripts/build_explanation_figures.py` generates schematic SVG diagrams and a plot of the saved learned calibration scores. The interactive Gatekeeper and conformal examples in `slides/teaching.js` are illustrative. Use their **Next step** or **Play** controls. Gatekeeper shows candidate motion in position–speed space, including switching times and the invariant backup set. Conformal prediction shows calibration pairs, errors, the ranked threshold, and the region for a new outcome. The current VLM input example comes from the first intersection test; the earlier seed-7 response remains in the archived report evidence. `scripts/build_slide_evidence.py` remains an optional raw-evidence export utility for `_results.qmd` and `_timings.qmd`; the revised main deck no longer includes those verbose exports. Do not replace recorded results with new numbers until those experiments have been rerun. Fresh timing measurements use `scripts/profile_pipeline.py` and `scripts/profile_calibration.py`.
 
-### Three driving demonstrations
+### Archived crosswalk demonstrations
 
-The results slides include a crossing, a pedestrian pausing in the road, and a pedestrian staying on the sidewalk. Seed 12000 fixes the initial conditions and sensor noise across these three modes. Each runs with the frozen VLM, both calibrated numerical baselines, and unfiltered cruise. The scenario label is never given to a predictor.
+The earlier demonstration suite contains a crossing, a pedestrian pausing in the road, and a pedestrian staying on the sidewalk. These are variants of the old crosswalk scenario, not the current three-maneuver results. Seed 12000 fixes the initial conditions and sensor noise across these three modes. Each runs with the frozen VLM, both calibrated numerical baselines, and unfiltered cruise. The scenario label is never given to a predictor.
 
 ```bash
 uv sync --frozen --extra gpu

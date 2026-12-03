@@ -1,0 +1,33 @@
+{
+  "kind": "overtaking",
+  "seed": 23001,
+  "controller": "nominal",
+  "goal": false,
+  "collision": true,
+  "certificate_lost": false,
+  "simulated_seconds": 3.2600000000000025,
+  "wall_seconds": 0.02572075100033544,
+  "minimum_aabb_clearance_m": 0.0,
+  "final_x": 25.571930425670647,
+  "final_y": 1.7916163492010229,
+  "maximum_y": 1.7916163492010229,
+  "time_stopped": 0.02,
+  "statuses": {},
+  "module_times": {
+    "decision": {
+      "calls": 0,
+      "mean_ms": null,
+      "total_s": 0
+    },
+    "physics": {
+      "calls": 163,
+      "mean_ms": 0.021633141166302005,
+      "total_s": 0.0035262020101072267
+    },
+    "render": {
+      "calls": 0,
+      "mean_ms": null,
+      "total_s": 0
+    }
+  }
+}

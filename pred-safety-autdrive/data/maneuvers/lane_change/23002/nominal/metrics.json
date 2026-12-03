@@ -1,0 +1,33 @@
+{
+  "kind": "lane_change",
+  "seed": 23002,
+  "controller": "nominal",
+  "goal": false,
+  "collision": true,
+  "certificate_lost": false,
+  "simulated_seconds": 4.179999999999999,
+  "wall_seconds": 0.051816762002999894,
+  "minimum_aabb_clearance_m": 0.0,
+  "final_x": 27.78184714244113,
+  "final_y": 1.7126155118392608,
+  "maximum_y": 1.7126155118392608,
+  "time_stopped": 0.0,
+  "statuses": {},
+  "module_times": {
+    "decision": {
+      "calls": 0,
+      "mean_ms": null,
+      "total_s": 0
+    },
+    "physics": {
+      "calls": 209,
+      "mean_ms": 0.033312579382959596,
+      "total_s": 0.006962329091038555
+    },
+    "render": {
+      "calls": 0,
+      "mean_ms": null,
+      "total_s": 0
+    }
+  }
+}
