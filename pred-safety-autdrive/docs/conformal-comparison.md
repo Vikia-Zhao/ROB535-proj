@@ -22,7 +22,7 @@ uses 10000–10039. The fitted quantities use training or calibration episodes
 only. Gatekeeper uses the same motion model, sample grid, and explicit map
 support across runs.
 
-- **Kaleb.** The frozen calibrator takes the maximum normalized Euclidean error
+- **Normalized L2 split CP.** Kaleb’s baseline takes the maximum normalized Euclidean error
   and adds both the conformal margin and the forecast spread to the actor box.
 - **Box-aligned.** The maximum normalized coordinate error calibrates the
   axis-aligned box directly. It uses the baseline scales and additive spread.
@@ -56,7 +56,7 @@ MuJoCo 3.8.1, NumPy 2.5.5, 40 matched test episodes.
 
 | Method | Whole-episode coverage | Mean area (m²) | Area change | Goals | Collisions | Certificate losses | Mean stopped time (s) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Kaleb | 39/40 | 24.15 | Reference | 40/40 | 0 | 0 | 2.95 |
+| Normalized L2 split CP | 39/40 | 24.15 | Reference | 40/40 | 0 | 0 | 2.95 |
 | Box-aligned | 39/40 | 22.19 | −8.1% | 40/40 | 0 | 0 | 2.98 |
 | Spread-adaptive | 40/40 | 46.00 | +90.5% | 40/40 | 0 | 0 | 2.98 |
 | Multimodal | 39/40 | 22.12 | −8.4% | 40/40 | 0 | 0 | 2.98 |
@@ -82,7 +82,7 @@ MUJOCO_GL=disable uv run python -m pred_safety_autdrive.maneuvers.compare_confor
   --output outputs/conformal-comparison/maneuvers
 ```
 
-The maneuver comparison reruns nominal driving, Kaleb's frozen calibration, and
+The maneuver comparison reruns nominal driving, normalized L2 split CP, and
 the four variants in MuJoCo. Each CP method runs with constant velocity and
 with Kaleb's exact archived Code-as-World responses. The original inference
 cache lookup is used, with any cache miss treated as an error. Training seeds
@@ -101,9 +101,9 @@ directory contains the ego trajectory and decision history.
 ### Measured maneuver results
 
 Each row contains three held-out seeds. The percentages are changes in mean
-occupancy area relative to Kaleb’s CP for the same scenario and predictor.
+occupancy area relative to normalized L2 split CP for the same scenario and predictor.
 
-| Maneuver | Predictor | Kaleb area (m²) | Box-aligned | Spread-adaptive | Multimodal | Quantile regression |
+| Maneuver | Predictor | Normalized L2 CP area (m²) | Box-aligned | Spread-adaptive | Multimodal | Quantile regression |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | Intersection | constant-velocity | 10.17 | -0.3% | -3.2% | -0.3% | -3.1% |
 | Intersection | code-as-world | 19.66 | 0.0% | +5.1% | -26.4% | -24.6% |
@@ -120,6 +120,6 @@ roundoff. Nominal collided on all nine seeds.
 With Code-as-World forecasts, multimodal CP reduced mean overtaking goal time
 from 16.00 to 14.28 s and mean intersection goal time from 14.39 to 14.26 s.
 Mean lane-change goal time stayed at 14.68 s for every method. With constant
-velocity, every method matched Kaleb’s completion times on every seed. Three
+velocity, every method matched the normalized L2 baseline’s completion times on every seed. Three
 test seeds per maneuver are enough to reproduce the demos and too few to
 estimate reliable coverage or collision rates.
