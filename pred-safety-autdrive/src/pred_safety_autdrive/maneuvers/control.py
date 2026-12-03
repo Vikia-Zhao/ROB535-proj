@@ -8,6 +8,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
+from ..conformal_variants import tube_members
 from .world import BODY, LANE
 
 
@@ -136,6 +137,10 @@ def terminal(state, lower, upper, kind, backup, margin):
 
 
 def verify(plan, tube, world, config):
+    return all(_verify_member(plan, member, world, config) for member in tube_members(tube))
+
+
+def _verify_member(plan, tube, world, config):
     if (
         not np.isfinite(tube.half_sizes).all()
         or plan.times[0] < tube.times[0] - 1e-7
@@ -183,25 +188,9 @@ class Gatekeeper:
         if index < len(plan.actions):
             if np.max(np.abs(state - plan.states[index])) > 0.05:
                 return None
-            centers = np.array(
-                [
-                    [np.interp(obs.time, tube.times, tube.centers[:, j, k]) for k in range(2)]
-                    for j in range(2)
-                ]
-            )
-            half = (
-                np.array(
-                    [
-                        [
-                            np.interp(obs.time, tube.times, tube.half_sizes[:, j, k])
-                            for k in range(2)
-                        ]
-                        for j in range(2)
-                    ]
-                )
-                - self.world.half_sizes
-            )
-            if np.any(np.abs(obs.positions - centers) > half + self.config.noise):
+            if not any(
+                _matches_observation(member, obs, self.world) for member in tube_members(tube)
+            ):
                 return None
             return plan, "RETAIN", True
         # After a verified terminal state, the physical route/speed contract gives
@@ -265,3 +254,17 @@ class Gatekeeper:
             "EMERGENCY_UNCERTIFIED",
             False,
         )
+
+
+def _matches_observation(tube, obs, world):
+    def interpolate(values):
+        return np.array(
+            [
+                [np.interp(obs.time, tube.times, values[:, actor, axis]) for axis in range(2)]
+                for actor in range(len(world.half_sizes))
+            ]
+        )
+
+    centers = interpolate(tube.centers)
+    half = interpolate(tube.half_sizes) - world.half_sizes
+    return not np.any(np.abs(obs.positions - centers) > half + world.config.noise)

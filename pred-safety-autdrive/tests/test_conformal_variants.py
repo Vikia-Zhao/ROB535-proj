@@ -72,3 +72,26 @@ def test_union_area_counts_overlapping_boxes_once():
     shifted = replace(unit, centers=centers + [1, 0])
     union = UnionTube(0, unit.offsets, centers, unit.half_sizes, "test", (unit, shifted, unit))
     assert occupancy_area(union).item() == pytest.approx(6)
+
+
+def test_maneuver_single_hypothesis_matches_box_and_route_support():
+    from pred_safety_autdrive.maneuvers.calibration import Calibration
+    from pred_safety_autdrive.maneuvers.compare_conformal import ManeuverCalibration
+    from pred_safety_autdrive.maneuvers.prediction import ConstantVelocity
+    from pred_safety_autdrive.maneuvers.world import Config as ManeuverConfig
+    from pred_safety_autdrive.maneuvers.world import World
+
+    config = ManeuverConfig()
+    world = World("intersection", 23000, config)
+    forecast = ConstantVelocity(config, world.kind).predict(world.observe(0))
+    scales = np.ones_like(forecast.mean)
+    baseline = Calibration(scales, 1, {})
+    records = [
+        ManeuverCalibration(baseline, VariantCalibration(method, scales[None], {}, q=1))
+        for method in ("box-aligned", "multimodal")
+    ]
+    box, union = [record.tube(forecast, config, world) for record in records]
+    assert len(tube_members(union)) == 1
+    np.testing.assert_allclose(occupancy_area(box), occupancy_area(union))
+    np.testing.assert_allclose(box.centers[..., 0], 37.25)
+    np.testing.assert_allclose(box.half_sizes[0, :, 0], world.half_sizes[:, 0])

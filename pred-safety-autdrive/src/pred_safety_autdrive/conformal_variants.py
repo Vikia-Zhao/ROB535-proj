@@ -22,10 +22,11 @@ def tube_members(tube):
     return tube.members if isinstance(tube, UnionTube) else (tube,)
 
 
-def _feature_groups(mean, config):
-    near_crosswalk = np.abs(mean[..., 0, :, 0] - config.crosswalk_x) <= 8
+def _feature_groups(mean, config, anchor):
+    axis, coordinate = anchor if anchor is not None else (0, config.crosswalk_x)
+    near_anchor = np.abs(mean[..., 0, :, axis] - coordinate) <= 8
     moving = np.linalg.norm(mean[..., 1, :, :] - mean[..., 0, :, :], axis=-1)
-    return 2 * near_crosswalk + (moving >= config.forecast_dt)
+    return 2 * near_anchor + (moving >= config.forecast_dt)
 
 
 @dataclass
@@ -55,13 +56,13 @@ def _fit_spread(training, scales):
     return np.maximum(error_mean - slope * spread_mean, 0.10), slope
 
 
-def _fit_quantiles(training, config):
+def _fit_quantiles(training, config, anchor):
     # Piecewise-constant quantile regression with four fixed feature groups.
     means = np.concatenate([episode.means for episode in training])
     errors = np.concatenate([episode.truth - episode.means for episode in training])
-    groups = _feature_groups(means, config)
-    bounds = np.empty((4, 2, errors.shape[1], *HALF_SIZES.shape))
-    for actor in range(len(HALF_SIZES)):
+    groups = _feature_groups(means, config, anchor)
+    bounds = np.empty((4, 2, *errors.shape[1:]))
+    for actor in range(errors.shape[-2]):
         for group in range(len(bounds)):
             mask = groups[:, actor] == group
             samples = errors[mask, :, actor] if mask.any() else errors[:, :, actor]
@@ -77,6 +78,7 @@ class VariantCalibration:
     q: float = np.inf
     spread_parameters: tuple | None = None
     quantiles: np.ndarray | None = None
+    feature_anchor: tuple[int, float] | None = None
 
     def _base_region(self, mean, spread, hypotheses, scales, config):
         """Return centers, lower/upper residual offsets and positive scales."""
@@ -86,10 +88,10 @@ class VariantCalibration:
             intercept, slope = self.spread_parameters
             scales = intercept * scales + slope * spread
         if self.method == "quantile-regression":
-            groups = _feature_groups(mean, config)
+            groups = _feature_groups(mean, config, self.feature_anchor)
             # Index by actor after moving the actor axis next to the group axis.
             bounds = self.quantiles.transpose(0, 3, 1, 2, 4)
-            selected = bounds[groups, np.arange(len(HALF_SIZES))]
+            selected = bounds[groups, np.arange(mean.shape[-2])]
             lower, upper = np.moveaxis(selected, -3, 0)
             return mean, lower.swapaxes(-2, -3), upper.swapaxes(-2, -3), scales
         return mean, 0, 0, scales
@@ -132,26 +134,37 @@ class VariantCalibration:
                 forecast.event,
             )
 
+        lower, upper = self.bounds(forecast, config, index)
+        if self.method != "multimodal":
+            return _occupancy(forecast, lower - HALF_SIZES, upper + HALF_SIZES)
+        members = tuple(
+            _occupancy(forecast, low - HALF_SIZES, high + HALF_SIZES)
+            for low, high in zip(lower, upper, strict=True)
+        )
+        return union_tube(forecast, members)
+
+    def bounds(self, forecast, config, index):
+        """Center bounds before physical padding or scenario support."""
         centers, lower, upper, scales = self._base_region(
             forecast.mean, forecast.spread, forecast.hypotheses, self.scales[index], config
         )
-        padding = HALF_SIZES + self.q * scales
+        padding = self.q * scales
         if self.method in ("box-aligned", "spread-adaptive"):
             padding = padding + forecast.spread
-        if self.method != "multimodal":
-            return _occupancy(forecast, centers + lower - padding, centers + upper + padding)
+        return centers + (lower - padding), centers + (upper + padding)
 
-        members = tuple(_occupancy(forecast, mode - padding, mode + padding) for mode in centers)
-        low = np.min([member.centers - member.half_sizes for member in members], axis=0)
-        high = np.max([member.centers + member.half_sizes for member in members], axis=0)
-        return UnionTube(
-            forecast.issued_at,
-            forecast.offsets,
-            (low + high) / 2,
-            (high - low) / 2,
-            forecast.event,
-            members,
-        )
+
+def union_tube(forecast, members):
+    low = np.min([member.centers - member.half_sizes for member in members], axis=0)
+    high = np.max([member.centers + member.half_sizes for member in members], axis=0)
+    return UnionTube(
+        forecast.issued_at,
+        forecast.offsets,
+        (low + high) / 2,
+        (high - low) / 2,
+        forecast.event,
+        members,
+    )
 
 
 def _occupancy(forecast, low, high):
@@ -165,16 +178,19 @@ def _occupancy(forecast, low, high):
     )
 
 
-def fit_variant(method, config, baseline, training, calibration):
+def fit_variant(method, config, baseline, training, calibration, *, feature_anchor=None):
     if method not in METHODS:
         raise ValueError(f"Unknown conformal method: {method}")
     model = VariantCalibration(
-        method, baseline.scales, {**baseline.metadata, "conformal_method": method}
+        method,
+        baseline.scales,
+        {**baseline.metadata, "conformal_method": method},
+        feature_anchor=feature_anchor,
     )
     if method == "spread-adaptive":
         model.spread_parameters = _fit_spread(training, model.scales)
     if method == "quantile-regression":
-        model.quantiles = _fit_quantiles(training, config)
+        model.quantiles = _fit_quantiles(training, config, feature_anchor)
     scores = [model.score(episode, config) for episode in calibration]
     model.q = conformal_quantile(scores, baseline.metadata["alpha"])
     model.metadata["scores"] = scores

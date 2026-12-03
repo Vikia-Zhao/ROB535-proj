@@ -74,3 +74,52 @@ It recovered nearly all the observed area reduction of the tube union and uses
 the single-box verifier. The tested spread-adaptive fit traded nearly twice
 the area for one additional covered episode. These are held-out results for the
 CPU semantic predictor on this scenario family.
+
+## Intersection, lane change, and overtaking
+
+```sh
+MUJOCO_GL=disable uv run python -m pred_safety_autdrive.maneuvers.compare_conformal \
+  --output outputs/conformal-comparison/maneuvers
+```
+
+The maneuver comparison reruns nominal driving, Kaleb's frozen calibration, and
+the four variants in MuJoCo. Each CP method runs with constant velocity and
+with Kaleb's exact archived Code-as-World responses. The original inference
+cache lookup is used, with any cache miss treated as an error. Training seeds
+21000–21003, calibration seeds 22000–22018, and held-out seeds 23000–23002
+match the archive, separately for each maneuver and predictor.
+
+The maneuver variants reuse Kaleb's route and speed support, actor dimensions,
+and controller criteria. For quantile regression, the crosswalk-distance
+feature becomes distance along the relevant route axis to a fixed scenario
+reference: the ego lane at the intersection, the nominal stopped-car position
+for lane change, and the nominal lead-car start for overtaking. The experiment
+reports per-actor area after route support and before swept verification.
+`comparison.json` includes per-episode metrics and archive checks. Each run
+directory contains the ego trajectory and decision history.
+
+### Measured maneuver results
+
+Each row contains three held-out seeds. The percentages are changes in mean
+occupancy area relative to Kaleb’s CP for the same scenario and predictor.
+
+| Maneuver | Predictor | Kaleb area (m²) | Box-aligned | Spread-adaptive | Multimodal | Quantile regression |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Intersection | constant-velocity | 10.17 | -0.3% | -3.2% | -0.3% | -3.1% |
+| Intersection | code-as-world | 19.66 | 0.0% | +5.1% | -26.4% | -24.6% |
+| Lane change | constant-velocity | 8.70 | -0.2% | -0.4% | -0.2% | -0.7% |
+| Lane change | code-as-world | 13.45 | 0.0% | +0.9% | -7.8% | -27.3% |
+| Overtaking | constant-velocity | 9.85 | -0.1% | -1.3% | -0.1% | -0.5% |
+| Overtaking | code-as-world | 24.81 | 0.0% | -9.7% | -29.8% | -15.1% |
+
+All five CP methods covered and completed all nine maneuver episodes per
+predictor, with zero collisions and zero certificate losses. All 27 original
+baseline trajectories (including nominal) reproduced to within numerical
+roundoff. Nominal collided on all nine seeds.
+
+With Code-as-World forecasts, multimodal CP reduced mean overtaking goal time
+from 16.00 to 14.28 s and mean intersection goal time from 14.39 to 14.26 s.
+Mean lane-change goal time stayed at 14.68 s for every method. With constant
+velocity, every method matched Kaleb’s completion times on every seed. Three
+test seeds per maneuver are enough to reproduce the demos and too few to
+estimate reliable coverage or collision rates.

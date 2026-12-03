@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from functools import partial
 from pathlib import Path
 
 import mujoco
@@ -30,12 +31,12 @@ def forecast_episode(episode, config, predictor):
     )
 
 
-def evaluate_occupancy(record, samples, config):
+def evaluate_occupancy(make_tube, samples, half_sizes=HALF_SIZES):
     covered = True
     areas = []
     for forecast, truth in zip(samples.forecasts, samples.truth, strict=True):
         try:
-            tube = record.tube(forecast, config)
+            tube = make_tube(forecast)
         except ValueError:
             covered = False
             continue
@@ -43,7 +44,7 @@ def evaluate_occupancy(record, samples, config):
             covered = False
             continue
         covered &= any(
-            np.all(np.abs(truth - member.centers) + HALF_SIZES <= member.half_sizes + 1e-9)
+            np.all(np.abs(truth - member.centers) + half_sizes <= member.half_sizes + 1e-9)
             for member in tube_members(tube)
         )
         areas.append(occupancy_area(tube).mean())
@@ -131,7 +132,7 @@ def main():
             rows.append(
                 {
                     **run(episode, config, predictor, record),
-                    **evaluate_occupancy(record, samples, config),
+                    **evaluate_occupancy(partial(record.tube, config=config), samples),
                     "score": score,
                     "score_covers_episode": bool(score <= record.q),
                 }
