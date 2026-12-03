@@ -360,18 +360,129 @@ A checked stopping plan can prevent progress. These results show no VLM advantag
 Covered means every indexed actor-position error in the episode satisfies the calibrated score threshold. Collision and coverage are separate measurements. Certificate loss means no accepted new plan, valid saved remainder, or valid terminal hold remains. Mean successful arrival times were 18.908 s for constant velocity, 17.088 s for hand-written events, and 20.680 s for the single successful VLM test. The five-episode learned set is too small and unbalanced for a general comparison. Sources: report evidence/evaluation/*.json and evidence/summary.json; data/validation-summary.json.
 :::
 
-## A recorded crossing run {#recorded-run data-section="Results"}
+## Three driving scenarios {#driving-scenarios data-section="Results"}
 
-<video controls preload="metadata" src="assets/simulation.mp4" aria-label="Recorded MuJoCo crossing run with VLM predictions and Gatekeeper"></video>
+Same road, initial speeds, and following distance. We change the pedestrian’s behavior.
 
-The car brakes, waits, resumes, and reaches the goal in **20.06 simulated seconds**.
+| Scenario | What happens | What the controller must do |
+|---|---|---|
+| **1. Crossing** | The pedestrian crosses. The lead car yields. | Brake, wait, then resume. |
+| **2. Pause in the road** | The pedestrian stops in our lane for **1.07 s**. | Keep waiting until the path clears. |
+| **3. Sidewalk** | The pedestrian turns away. The lead car keeps moving. | Follow traffic without waiting for a crossing. |
+
+All three use the same frozen VLM and calibration. Each also runs with the two baseline predictors and unfiltered driving.
 
 ::: {.source}
-Separate seed-7 demonstration, outside the held-out test table. Video playback hides the pauses used for VLM inference.
+Three controlled MuJoCo demonstrations. These runs are separate from the randomized test results above.
 :::
 
 ::: {.notes}
-Actual native MuJoCo simulation recording from outputs/code-as-world/simulation.mp4. The ego responds to applied actuator force. Surrounding actors follow prescribed motion. The same seed-7 crossing with unfiltered nominal cruise collides at 3.22 s. Do not report the demonstration's 20.06 s as the held-out learned success, whose arrival is 20.68 s. The recorded crossing has no collision or certificate loss. Source: report evidence/trajectories/*seed7* and implementation recording.
+The scenario suite uses seed 12000 with the existing cross, pause, and sidewalk modes. All initial conditions and pre-divergence sensor noise match. The mode changes only ground truth traffic behavior and is never passed to the predictor. The paused pedestrian stops at y=-1.5 for 1.0747807464 s. Each predictor loads its original checked-in calibration, whose pipeline fingerprint is verified. The suite uses an empty model-response cache for each VLM run. These deliberately selected cases are not an exchangeable test sample, a success-rate estimate, or a per-mode conformal coverage claim. They remain within the existing fixed-lane, no-reversing scenario family. Source: data/scenarios/summary.json, scripts/run_scenarios.py, and world.py.
+:::
+
+## Scenario 1: Pedestrian crosses {#recorded-run .scenario-slide data-section="Results"}
+
+The pedestrian enters the crossing and the lead car yields.
+
+:::: {.columns}
+::: {.column width="66%"}
+<video controls preload="metadata" poster="assets/scenarios/cross.jpg" src="assets/scenarios/cross.mp4" aria-label="MuJoCo recording of the VLM controller yielding to a crossing pedestrian"></video>
+:::
+::: {.column width="31%"}
+### VLM controller
+
+**Reached the goal in 19.90 s**
+
+Braked behind the lead car and resumed after the crossing cleared.
+
+Time stopped: **2.94 s**
+
+No collision or loss of a checked continuation.
+:::
+::::
+
+::: {.source}
+Recorded MuJoCo run. Cyan: our car. Amber: lead car. Playback uses simulation time and omits inference pauses.
+:::
+
+::: {.notes}
+Source: data/scenarios/cross/code-as-world/{metrics.json,trajectory.csv,decisions.json,model-responses.json}. First braking begins at 2.02 s. Arrival is 19.90 simulated seconds. Total stopped time counts 50 Hz samples with speed below .1 m/s, including several small stop-and-creep intervals. The minimum measured footprint clearance across all actors is 1.88 m. There are 71 COMMIT and 29 RETAIN_BACKUP decisions, with no certificate loss. Five fresh VLM calls run on CUDA. The wall time is 24.86 s including recording but excluding model initialization. This replaces the old seed-7 video on the main results slide. The earlier seed-7 worked decision and compute profile elsewhere in the deck retain their original evidence and times.
+:::
+
+## Scenario 2: Pedestrian pauses in the road {#scenario-pause .scenario-slide data-section="Results"}
+
+The pedestrian pauses in our lane before finishing the crossing.
+
+:::: {.columns}
+::: {.column width="66%"}
+<video controls preload="metadata" poster="assets/scenarios/pause.jpg" src="assets/scenarios/pause.mp4" aria-label="MuJoCo recording of the VLM controller waiting for a pedestrian paused in the road"></video>
+:::
+::: {.column width="31%"}
+### VLM controller
+
+**Reached the goal in 21.08 s**
+
+Waited longer behind the lead car before continuing.
+
+Time stopped: **4.16 s**
+
+No collision or loss of a checked continuation.
+:::
+::::
+
+::: {.source}
+Recorded MuJoCo run. The pedestrian pauses for 1.07 s. Playback uses simulation time and omits inference pauses.
+:::
+
+::: {.notes}
+Source: data/scenarios/pause/code-as-world/{metrics.json,trajectory.csv,decisions.json,model-responses.json} and pause/traffic.csv. The ground-truth pedestrian pause lasts 1.0747807464 s. The VLM-controlled ego accumulates 4.16 s below .1 m/s, versus 2.94 s in the crossing case. Arrival takes 21.08 s, 1.18 s longer than the crossing run. This is an observed difference from the matched pair, not evidence that the VLM correctly estimated the pause: at simulated time 4 s its predicted pause was .4 s. There are 71 COMMIT and 35 RETAIN_BACKUP decisions. Six fresh VLM calls run on CUDA. Wall time is 28.19 s including recording and excluding model initialization.
+:::
+
+## Scenario 3: Pedestrian stays on the sidewalk {#scenario-sidewalk .scenario-slide data-section="Results"}
+
+The pedestrian turns along the sidewalk. The lead car continues driving.
+
+:::: {.columns}
+::: {.column width="66%"}
+<video controls preload="metadata" poster="assets/scenarios/sidewalk.jpg" src="assets/scenarios/sidewalk.mp4" aria-label="MuJoCo recording of the VLM controller stopping unnecessarily when the pedestrian stays on the sidewalk"></video>
+:::
+::: {.column width="31%"}
+### VLM controller
+
+**Timed out at 22.00 s**
+
+The car stopped before the crossing and did not resume.
+
+The VLM predicted **cross** at all **6 updates**.
+
+No collision, but no goal completion.
+:::
+::::
+
+::: {.source}
+Recorded failure case. Both calibrated baseline predictors reached the goal in this same traffic situation.
+:::
+
+::: {.notes}
+Source: data/scenarios/sidewalk/code-as-world/{metrics.json,trajectory.csv,decisions.json,model-responses.json}. Final position is 38.5437 m, with 16.10 s below .1 m/s. The car makes one brief creep after its first stop, then remains stopped from 6.06 s through the 22 s limit. The six VLM responses at times 0,4,8,12,16,20 all say behavior=cross, despite the observed sidewalk turn. The controller has 20 COMMIT, 34 RETAIN_BACKUP, and 56 HOLD_TERMINAL decisions, with no loss of a checked continuation. The semantic error and conservative stopping are both observed. This run does not isolate how much of the failure comes from the event prediction versus the large calibrated error bound. The hand-written predictor reaches the goal at 13.88 s and constant velocity at 20.08 s. Unfiltered cruise collides with the slower lead car at 8.80 s, even though no pedestrian crosses. Wall time is 28.48 s including recording and excluding model initialization.
+:::
+
+## Progress across the three scenarios {#scenario-comparison data-section="Results"}
+
+![Recorded distance travelled over simulation time for four controllers in the three driving scenarios.](assets/scenarios/comparison.svg){.diagram .scenario-comparison-figure fig-alt="Four measured position traces per scenario. The VLM finishes crossing and paused crossing, but stops in the sidewalk case. Unfiltered driving collides in every case."}
+
+| Time to goal | Crossing | Pause in road | Sidewalk |
+|---|---:|---:|---:|
+| **VLM events** | **19.90 s** | **21.08 s** | **Timeout at 22 s** |
+| Hand-written events | 17.38 s | 18.44 s | 13.88 s |
+| Constant velocity | 18.02 s | 18.46 s | 20.08 s |
+
+::: {.source}
+No collisions or lost continuations in these nine Gatekeeper runs. Red crosses mark collisions under unfiltered driving. Three controlled demonstrations, not a success-rate estimate.
+:::
+
+::: {.notes}
+Source: data/scenarios/summary.json and all archived trajectory.csv files. The plot shows recorded ego position, starting at zero, and ends each trace at collision, arrival, or the fixed 22 s limit. There are four controllers per case: three calibrated Gatekeeper predictors and nominal speed control without Gatekeeper. Unfiltered collision times are 3.48, 3.48, and 8.80 s respectively. Each calibrated predictor uses its own frozen training scales and conformal threshold, just as in the randomized evaluation. The VLM completes two demonstrations and both numerical baselines complete all three. Do not combine these selected cases with the earlier held-out test counts or infer a conditional safety probability from them. Reproduce with uv run --extra gpu python scripts/run_scenarios.py --render, followed by uv run python scripts/build_scenario_assets.py.
 :::
 
 ## Large calibrated uncertainty restricts progress {#failure-mode data-section="Results"}
@@ -398,7 +509,7 @@ Actual q=16.40269570048235 from calibration seed 4015. The remaining 18 scores r
 4.125 s
 :::
 
-Mean of 6 fresh model calls on an RTX 4060 Laptop GPU.
+Mean of 6 fresh calls in the earlier seed-7 profiling run, on an RTX 4060 Laptop GPU.
 :::
 ::: {.column width="48%"}
 ### Other controller work
@@ -411,7 +522,7 @@ Mean per decision across 101 decisions, excluding model update and reuse.
 :::
 ::::
 
-The **20.06 s** demonstration took **30.22 s** of wall time, excluding initialization.
+That profiling run took **20.06 s of simulation time** and **30.22 s of wall time**, excluding initialization.
 
 ::: {.takeaway}
 Simulation pauses during inference. Real-time deployment needs asynchronous prediction and checks that account for delay.
