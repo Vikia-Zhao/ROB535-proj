@@ -1,8 +1,7 @@
 ---
-title: "Predictive semantic safety"
-subtitle: "Inputs, predictions, safety checks and measured results"
-author: "pred-safety-autdrive"
-date: "2026-12-02"
+title: "VLM-Guided Predictive Safety for Autonomous Driving"
+subtitle: "ROB 535 · Team 13"
+author: "Kaleb Ben Naveed, Madhumita Singh, Phillip Zacharoudis, and Weijia Zhao"
 format:
   revealjs:
     theme: [default, theme.scss]
@@ -10,15 +9,16 @@ format:
     height: 900
     margin: 0.06
     center: false
+    auto-stretch: false
     slide-number: c/t
     transition: none
     navigation-mode: linear
     controls: true
-    progress: true
+    progress: false
     history: true
     hash-type: title
     code-overflow: wrap
-    code-copy: true
+    code-copy: false
     html-math-method: katex
     embed-resources: true
     menu: true
@@ -26,768 +26,468 @@ format:
 include-in-header:
   text: |
     <meta name="robots" content="noindex, nofollow, noarchive">
+include-after-body: navigation.html
 execute:
   enabled: false
 ---
 
-## The driving problem {#the-implemented-experiment}
+## Motivation {#motivation data-section="Motivation and problem"}
+
+A pedestrian approaching a crossing may cause the lead car to brake.
+**Our car must anticipate that interaction and leave room to stop.**
+
+![Our car follows a lead car toward a pedestrian crossing.](assets/diagrams/scenario.svg){.diagram fig-alt="Our car follows a lead car toward a pedestrian crossing."}
+
+::: {.notes}
+The ego is the car we control. Its lane may be clear now even though the lead vehicle will soon brake for a pedestrian. The sketch explains the scenario and is not a measured trajectory. We begin with the driving question, before introducing model interfaces or simulator dimensions. Sources: TrafficWorld in src/pred_safety_autdrive/world.py and the project report, Introduction.
+:::
+
+## The problem we study {#problem data-section="Motivation and problem"}
 
 :::: {.columns}
-::: {.column width="52%"}
-The **ego car** is the car we control. It follows a lead car toward a pedestrian crossing.
+::: {.column width="48%"}
+### What we observe
 
-A pedestrian may step into the road. The lead car may brake, so the ego must leave enough room to stop.
+- A scene image.
+- Traffic positions and velocities, called **tracks**.
+- Our car’s current position and speed.
+- The road and crossing location.
 
-**Task:** reach the end of the road while keeping a checked braking plan available.
+### What we do not know
+
+Whether the pedestrian will cross, and when the lead car will brake.
 :::
 ::: {.column width="48%"}
-![](assets/scene.png){width=100%}
+### What we must choose
+
+An **acceleration or braking command** for our car.
+
+### Objective
+
+Make progress toward the goal while keeping a **checked stopping plan** available.
 :::
 ::::
 
-::: {.notes}
-Ego means the controlled vehicle. Lead means the vehicle ahead in the same lane. This research simulation combines a learned traffic predictor with a hand-written trajectory generator and a controller that checks a complete stopping continuation. Source: world.py, prediction.py, gatekeeper.py and simulation.py. The image is an actual recorded MuJoCo frame with explanatory overlays.
+::: {.takeaway}
+Can traffic-event predictions help the car make progress without losing its stopping option?
 :::
 
-## What goes in and what comes out
-
-| Stage | Input | Output |
-|---|---|---|
-| Code-as-World model | Current image, measured tracks, road description | Behavior label and numerical parameters in JSON |
-| Hand-written prediction code | JSON plus current tracks | Three possible futures for surrounding traffic |
-| Conformal uncertainty calculation | Current mean/spread, saved error scales and q | Regions surrounding actors may occupy |
-| Gatekeeper controller | Those regions and the ego state | An accepted driving/braking plan |
-| MuJoCo | The plan's acceleration command | The next physical state and rendered frame |
-
-**The JSON is an intermediate prediction. The final driving output is an acceleration/braking command.**
-
 ::: {.notes}
-A track is an actor's measured position and velocity over time. JSON is structured text containing field names and values. At runtime the conformal module uses previously fitted scales and a fixed threshold, together with the current trajectory mean and spread. It does not refit calibration every decision. Each module's input and output is detailed on the following slides.
+The project first evaluates longitudinal driving in MuJoCo. The predictor receives measurements, not hidden simulator intentions or future states. A checked plan means the implemented verifier accepts its motion and terminal stop under the stated model and traffic assumptions. It is not an unconditional safety guarantee. CARLA is future integration work. Sources: report sections II–III and simulation.py.
 :::
 
-## What the model chooses and what the code fixes
+## Gatekeeper checks the stopping continuation {#gatekeeper data-section="Preliminaries"}
 
-| Learned model chooses | Implementation fixes |
-|---|---|
-| One label: cross, sidewalk, or clear | The allowed labels and numerical output ranges |
-| Crossing delay and walking speed | Three trajectory variations and their multipliers |
-| Lead reaction/braking and pedestrian pause parameters | Equations that convert parameters into motion |
-| A new JSON response on scheduled updates | Update schedule, map assumptions and safety checks |
+A **nominal controller** drives toward the goal. A **backup controller** brakes to rest.
+Gatekeeper checks them together before allowing further driving.
 
-The pretrained model's weights remain fixed. It supplies parameters to existing Python code.
+![A proposed plan includes normal driving, full braking, and waiting.](assets/diagrams/gatekeeper-plan.svg){.diagram fig-alt="A proposed plan includes normal driving, full braking, and waiting."}
 
-**No new Python prediction program is generated or executed in this implementation.**
-
-::: {.notes}
-CodeAsWorldPredictor uses the official local checkpoint, quantized to fit the GPU, without fine-tuning. The prompt requests JSON. SemanticPredictor.rollout is the fixed implementation that consumes it. These are deliberate restrictions of this experiment. Model-generated probabilities over the trajectory variations are not available.
+::: {.source}
+Agrawal, Chen, and Panagou, [Gatekeeper](https://arxiv.org/abs/2211.14361)
 :::
 
-## Road layout and success condition {#scenario-geometry-and-objective}
-
-- The road runs along **x**, measured in meters. **y** measures position across the road.
-- The ego and lead car use the lane centered at **y = −1.8 m**. Oncoming traffic uses **y = +1.8 m**.
-- The ego starts at **x = 0 m**, with the lead car **17–19 m ahead**.
-- The crossing is at **x = 43 m**. The pedestrian approaches from the lower-y sidewalk.
-- A successful episode reaches **x = 82 m within 22 simulated seconds**, without collision.
-
-An **episode** is one complete run with a newly sampled traffic scenario. The ego can accelerate or brake, but it cannot steer into another lane. The code rejects changes to this fixed road and vehicle geometry.
-
 ::: {.notes}
-Units are meters and seconds. The crossing half-width is 1.7 m. Ego half-length/half-width are 2.15/0.86 m. Config is frozen during calibration. Simulation.__init__ rejects changes to lane_y, crosswalk_x, crosswalk_half_width, ego_half_length and ego_half_width because the MJCF and model prompt use this fixed geometry. The scene is procedural MJCF: road, sidewalks, zebra crossing, buildings, trees, cars, and capsule pedestrian. The actor order everywhere is lead, pedestrian, oncoming. Geometry tracking is simulated; there is no detector recovering metric positions from pixels.
+The central question is whether the car can continue nominal behavior briefly and still execute a safe backup. A candidate must satisfy constraints throughout the whole trajectory and finish in a state with a safe continuation. In this implementation the backup is full braking and the terminal continuation is waiting outside the crossing, behind the lead car. The original Gatekeeper theory has additional dynamical and tracking assumptions. Our empirical tracking allowance does not establish its full robust theorem. Source: Gatekeeper paper and gatekeeper.py, candidate and verify.
 :::
 
-## What changes between simulation runs {#randomized-episode-family}
+## Gatekeeper keeps an accepted plan {#keep-a-plan data-section="Preliminaries"}
 
-| Quantity sampled at the start | Distribution |
-|---|---|
-| Pedestrian's actual behavior | Cross 60%, stay on sidewalk 25%, cross with a pause 15% |
-| Approach speed / walking speed | Uniform 0.75–1.0 / 1.15–1.65 m/s |
-| Wait at curb / lead reaction delay | Uniform 0.1–0.7 / 0.15–0.55 s |
-| Lead speed / braking magnitude | Uniform 6.5–7.3 m/s / 3.7–4.8 m/s² |
-| Ego initial speed | Uniform 7.6–8.4 m/s |
-| Pause duration, when applicable | Uniform 0.7–1.4 s |
+::: {.decision-list}
+**1. A new plan passes**
 
-These are the simulator's hidden settings. The predictor receives noisy measurements of their effects, rather than these settings themselves.
+Store the plan, including its braking continuation. Execute its next short segment.
 
-::: {.notes}
-Episode.sample uses NumPy default_rng(seed). Mode is drawn first, even if explicitly overridden for a demonstration. Therefore a forced cross demonstration is not a random mixture evaluation episode. All other parameters are sampled once per episode and hidden from the predictor. Lead braking begins at 1.0 + reaction_delay seconds for crossing and pause cases; the lead resumes 0.45 s after pedestrian clearance. Oncoming traffic also yields. The sidewalk mode turns along the sidewalk and leaves lead traffic moving. Exogenous actors do not change behavior in response to the ego car.
+**2. A replacement fails**
+
+Continue the stored plan while its remaining motion and stopping conditions remain valid.
+
+**3. No stored plan remains valid**
+
+Check immediate braking. If that check also fails, brake and report the loss of a checked continuation.
 :::
 
-## What MuJoCo simulates {#what-is-actually-mujoco}
-
-- MuJoCo builds the road, cars, pedestrian and collision geometry from an XML scene.
-- Each call to **`mujoco.mj_step`** advances the ego car under an applied force.
-- The ego has mass **1,200 kg**. Its speed and position respond to the controller's acceleration command.
-- The simulator prescribes the other actors' trajectories and places them at each step using MuJoCo's **mocap** mechanism.
-- MuJoCo renders the scene. A separate overlay adds labels, predicted regions and the speed display.
-
-**CPU:** MuJoCo physics and safety checks. **GPU:** CUDA model inference and OpenGL scene rendering.
-
-::: {.notes}
-This is not a precomputed animation of the ego. The ego has x/y slide joints and yaw, mass and inertia; there is no z freedom, tire slip, suspension, or steering controller. Actor poses are prescribed from TrafficWorld and moved through mocap positions. Contacts can affect the dynamic ego, but do not alter actor intentions. The native MuJoCo viewer was also launched successfully. Runtime verification records the actual OpenGL renderer rather than inferring GPU use from a successful import.
+::: {.takeaway}
+Rejecting a new proposal does not discard the previously accepted stopping plan.
 :::
 
-## How a command moves the ego car {#ego-dynamics-and-controller-model}
-
-For a **0.02-second** physics step, acceleration $a_k$ updates speed $v$ and road position $x$:
-
-$$v_{k+1}=\max(0,v_k+a_k\Delta t),\qquad x_{k+1}=x_k+v_{k+1}\Delta t.$$
-
-- Normal driving tries to reach **8.5 m/s**, with acceleration limited to **2.0 m/s²**.
-- The backup brakes at **−5.5 m/s²** until speed reaches zero.
-- The actuator applies **force = 1,200 × commanded acceleration** in newtons.
-- The planner and MuJoCo use the same acceleration limits and integration for this simplified car.
-
-Normal-driving rule: $a=\operatorname{clip}(1.6(8.5-v),-5.5,2.0)$.
-
-::: {.notes}
-Nominal desired speed is 8.5 m/s. The ego model is deliberately frictionless in its planar longitudinal coordinate; it is not a validated road vehicle dynamics model. There is no actuator lag or unknown external disturbance. Simulation.__init__ validates braking and acceleration bounds and sets MuJoCo's actuator control range from those same bounds. The simulation reapplies the committed plan's acceleration at every 50 Hz physics step, rather than holding only the first action for 0.2 s. No-reverse clipping is duplicated at the simulation boundary. A state that departs from the verified trajectory loses its certificate.
+::: {.source}
+Agrawal et al., [Gatekeeper](https://arxiv.org/abs/2211.14361). Driving adaptation: project implementation.
 :::
 
-## Simulation time and computer time {#simulation-and-computation-schedules}
-
-| On the simulation clock | What happens |
-|---|---|
-| Every 0.02 s | Apply an ego command and advance MuJoCo |
-| Every 0.20 s | Read tracks, predict traffic and check an ego plan |
-| Every 4 s, starting at time 0 | Request fresh model parameters, unless an identical response is cached |
-| At 0, 0.1, …, 5 s into each forecast | Store 51 predicted future positions per actor |
-| Every 0.05 s | Save a frame for a 20-frame/s video |
-
-**The simulation pauses while the model computes.** Fresh model updates averaged **4.13 real seconds** on the measured GPU.
-
-This implementation does not run in real time. A smooth video shows simulation time and hides those pauses.
-
 ::: {.notes}
-Issue times for calibration are fixed at 0, 0.2, ..., 22 s: 111 indices. Horizons are 0, 0.1, ..., 5 s. Ground-truth trajectories extend to 27 s for calibration. Runtime can terminate at the goal or on collision; calibration still covers the full fixed index set. The initial learned update is at 0 s, then 4, 8, 12, 16 and 20 s if the episode continues. During intermediate issue times the numerical predictor executes again from current observations, using the last semantic event parameters.
+A commitment is an accepted trajectory stored with the prediction used to check it and its original time stamps. Retention uses the remaining original trajectory, not a shifted old forecast. A stopped terminal state can remain valid under the traffic assumptions. Immediate braking is checked only when a valid new forecast is available. Uncertified emergency braking clears the valid commitment and records certificate loss. Source: gatekeeper.py, decide and retain.
 :::
 
-## One controller decision, step by step {#complete-online-pipeline}
+## Conformal prediction accounts for forecast error {#conformal-intuition data-section="Preliminaries"}
 
-1. Read the current ego state and surrounding actors' measured tracks.
-2. Obtain the model's behavior parameters, either by updating or reusing its last JSON answer.
-3. Run fixed Python code to predict three possible traffic futures.
-4. Enlarge those predictions using previously calibrated error margins.
-5. Try an ego plan that drives briefly, then brakes all the way to a stop.
-6. If the entire plan passes the checks, store it and apply its next acceleration.
+A predicted position is an estimate. **Conformal prediction uses past errors to choose the size of a prediction region.**
 
-If a new plan fails, check whether the remaining old plan is still usable. If no checked plan remains, brake and explicitly report that verification failed.
+![Illustrative prediction at ten meters, observed outcome at ten point six meters, and a region with radius zero point eight meters.](assets/diagrams/prediction-error.svg){.diagram fig-alt="Illustrative prediction at ten meters, observed outcome at ten point six meters, and a region with radius zero point eight meters."}
 
-::: {.notes}
-Relevant code: TrafficWorld.observe → CodeAsWorldPredictor.infer → SemanticPredictor.rollout → Calibration.tube → Gatekeeper.decide/verify/retain → Simulation.step. The committed action is recomputed from its absolute trajectory timestamps at every physics step. Invalid model output is not substituted with the CPU heuristic, because that would change the calibrated pipeline.
+::: {.source}
+Illustrative scalar example. Angelopoulos and Bates, [Introduction to conformal prediction](https://arxiv.org/abs/2107.07511)
 :::
 
-## Model input: measured traffic and road information {#predictor-input-boundary}
-
-Each model request contains an **image** and a **text prompt**. The text supplies:
-
-- Known lane coordinates, road edges and crossing location.
-- Current **(x, y) positions and velocities** for the lead car, pedestrian and oncoming car.
-- Their position history at **t−0.4 s, t−0.2 s and t**. Before time zero, timestamps clamp to zero.
-- The required JSON fields and an example of the response format.
-
-Simulated sensor noise: position σ = **0.025 m**, velocity σ = **0.0125 m/s**.
-
-The model never receives the hidden behavior label, future trajectory or candidate ego plan.
-
 ::: {.notes}
-TrafficWorld holds the hidden episode. Observation has no episode or seed attribute. At t=0 an initial velocity measurement is made from the initial state parameters, not a future rendered frame. Later velocity measurements are backward differences over 0.08 s plus sensor noise. Noisy observations are deterministically seeded by episode ID and issue index so paired controller comparisons use identical measurements. This determinism is for reproducibility and does not make the predictor aware of the seed.
+The diagram is a teaching example, not a measured result from our simulation. Suppose a fixed predictor estimates a future position of 10 m. After observing the outcome at 10.6 m, we measure an absolute error of 0.6 m. The green interval would contain this outcome if separate calibration data selected a radius of 0.8 m. One successful example does not establish coverage. The next slide explains how the radius is selected.
 :::
 
-## Model input: the actual traffic image {#the-image-actually-supplied-to-the-model}
+## Calibrate the region before deployment {#conformal-calibration data-section="Preliminaries"}
+
+1. **Freeze the predictor.** Run it on separate calibration examples.
+2. **Measure errors.** Compare each prediction with its observed outcome.
+3. **Choose a ranked error.** Use it to enlarge future predictions.
+
+![Nineteen illustrative scalar errors sorted in increasing order, with the largest selected at ninety-five percent coverage.](assets/diagrams/conformal-rank.svg){.diagram .rank-figure fig-alt="Nineteen illustrative scalar errors sorted in increasing order, with the largest selected at ninety-five percent coverage."}
+
+::: {.source}
+Illustrative errors. For $N$ examples, use rank $\lceil(N+1)(1-\alpha)\rceil$ in the scores plus $+\infty$. Here $\alpha=0.05$.
+:::
+
+::: {.notes}
+This is split conformal calibration. For a scalar absolute-error score, the threshold q has distance units. At N=19 and alpha=.05, the finite-sample rule selects rank 19, the maximum of the 19 calibration errors. In general the list includes an additional infinity score, so insufficient calibration can give an infinite region. The predictor must remain fixed, and the calibration examples must be exchangeable with the future example. The rank correction, rather than an ordinary interpolated 95th percentile, gives the finite-sample statement. Source: Angelopoulos and Bates, section on split conformal prediction.
+:::
+
+## What does 95% coverage mean? {#coverage-meaning data-section="Preliminaries"}
+
+For independent examples sampled from the same unchanged process, the calibrated region contains the new outcome with probability **at least 95%**. This satisfies the exchangeability assumption.
+
+### Our example is an entire driving episode
+
+An **episode** is one complete simulation run. We divide position errors by scales fitted on training episodes, then keep the **largest error across actors and forecast times**. Each episode supplies one calibration score.
+
+$$\Pr\bigl(\text{all evaluated actor positions in a new episode are covered}\bigr)\ge 0.95.$$
+
+::: {.takeaway}
+This is a statement about prediction coverage. Collision avoidance also requires valid motion, tracking, and stopping assumptions.
+:::
+
+::: {.source}
+Angelopoulos and Bates, [conformal prediction](https://arxiv.org/abs/2107.07511). Episode construction: project report §III-B.
+:::
+
+::: {.notes}
+Exchangeability means the calibration and new episode can be permuted without changing their joint distribution. Independent episodes from the same fixed generator satisfy it. It does not mean individual frames within one episode are independent. Training episodes first establish per-coordinate error scales. With those scales and the predictor fixed, a calibration score is the maximum normalized two-dimensional error across the complete issue-time, future-offset, and actor grid. This covers the indexed positions jointly and is marginal over a new episode. It does not imply 95% conditional safety for every accepted action, continuous-time coverage by itself, or exactly 95% empirical coverage in every finite batch. The full score is in the appendix.
+:::
+
+## Method {#method data-section="Method"}
+
+![Method block diagram showing scene inputs, VLM event parameters, future traffic positions, conformal occupied regions, Gatekeeper, and the final command.](assets/diagrams/method.svg){.method-diagram fig-alt="Method block diagram showing scene inputs, VLM event parameters, future traffic positions, conformal occupied regions, Gatekeeper, and the final command."}
+
+::: {.notes}
+Read the upper row left to right: measured image/tracks/history/road enter the VLM; the event answer feeds fixed motion models; their predicted positions and saved offline calibration produce occupied regions. Current tracks also initialize the motion models. The lower row is the ego side: current ego state gives a proposed drive–brake–wait trajectory. Gatekeeper checks that trajectory against the occupied regions and chooses an acceleration sequence or a valid saved continuation. MuJoCo executes it and supplies new measurements. The VLM is Code-as-World-VL-4B with fixed weights and a structured output interface. PSS supplies the event-to-occupancy idea. Gatekeeper supplies plan checking and retention. Sources: prediction.py, conformal.py, gatekeeper.py, simulation.py; PSS https://arxiv.org/abs/2609.34356; Gatekeeper https://arxiv.org/abs/2211.14361.
+:::
+
+## The VLM predicts traffic events {#vlm-input-output data-section="Method"}
 
 :::: {.columns}
-::: {.column width="55%"}
-![](assets/model-input.png){width=100%}
+::: {.column width="49%"}
+### Input
+
+![Actual image supplied to the traffic predictor.](assets/model-input.png){width=100% fig-alt="Actual image supplied to the traffic predictor."}
+
+Scene image + measured positions and velocities + recent history + road information.
 :::
-::: {.column width="45%"}
-This is an actual **640 × 384** image sent to the model.
+::: {.column width="47%"}
+### Output: one recorded answer
 
-MuJoCo renders the actors at their **currently measured positions**. The text prompt supplies their numerical tracks as well.
-
-The controlled ego car is removed. Its planned motion therefore does not change this predictor input.
+| Event parameter | Model prediction |
+|---|---|
+| Pedestrian behavior | Cross |
+| Entry delay | 0 s |
+| Walking speed | 1.2 m/s |
+| Lead reaction delay | 0.8 s |
+| Lead deceleration | 3.5 m/s² |
+| Pedestrian pause | 1.2 s |
 :::
 ::::
 
-**Simplification:** a simulated sensor supplies the tracks. We do not run a vision detector to recover positions from this image.
-
-::: {.notes}
-ObservationCamera sets the actors to measured positions, not future ground truth. Its ego qpos is −1000 so ego geometry is outside the view. Camera lookat is [40,0,0], distance 39, azimuth 90°, elevation −58°. The image can omit actors outside the field of view; the text still supplies all measured tracks. This is a semantic image input built from tracking, not an end-to-end camera perception pipeline. The image shown is saved from an actual model request.
+::: {.takeaway}
+The **vision-language model (VLM)** supplies event parameters to fixed motion code.
 :::
 
-## Model output: one actual JSON response {#image-and-tracks-become-event-parameters}
+::: {.notes}
+These are the actual closed-loop initial response values for seed 7, time 0.0, archived in the report evidence/worked-example/initial-model-response.json. They differ from a separate diagnostic model probe with integer time 0. No mixed probe/run values are used here. The allowed behavior labels are cross, sidewalk, and clear. The code checks the output schema and bounds. It does not execute newly generated Python or train the pretrained weights. The scene image uses noisy measured tracks, and the ego car is removed from this predictor view. There is no learned object detector. Sources: prediction.py and the report evidence archive.
+:::
 
-The model returned these values during the initial probe. The prompt specified the fields and an example format, rather than these exact answers.
+## Motion models turn events into traffic trajectories {#traffic-prediction data-section="Method"}
 
-```json
-{
-  "behavior": "cross",
-  "entry_delay": 0.8,
-  "walking_speed": 1.2,
-  "lead_reaction": 0.5,
-  "lead_deceleration": 3.5,
-  "pause_seconds": 0.4
-}
-```
+![One VLM estimate produces early, central, and late or paused traffic forecasts through fixed motion models.](assets/diagrams/traffic-futures.svg){.diagram fig-alt="One VLM estimate produces early, central, and late or paused traffic forecasts through fixed motion models."}
 
-**This output becomes input to the hand-written trajectory generator.** It describes surrounding traffic rather than an ego control command.
+::: {.takeaway}
+The code constructs these **three fixed variants** from the VLM parameters. Output: future actor positions over five seconds.
+:::
 
-## Meaning of the model's six output fields
+::: {.notes}
+This sketch shows three variations conceptually; it is not a plot of measured trajectories. The actual numerical variants add entry delays of 0, .35, and .70 s, multiply walking speed by 1.10, 1.00, and .90, and use the pause parameter only in the last variant. For the recorded answer, entry delays are 0/.35/.70 s, walking speeds 1.32/1.20/1.08 m/s, and pauses 0/0/1.2 s. Each variant predicts all surrounding actors. Predicted lead braking begins at max(0, entry_delay-.7)+reaction_delay, giving .8 s for all three initial variants in this example. Crossing clearance affects lead resumption. These are fixed alternatives, not samples from a learned probability distribution. Current tracks initialize every rollout. Source: SemanticPredictor.rollout in prediction.py.
+:::
 
-| Output in this example | Meaning in the prediction code |
+## Conformal bounds enlarge the predicted positions {#prediction-regions data-section="Method"}
+
+![An occupied region includes the actor body, variation among forecasts, and calibrated prediction error.](assets/diagrams/occupied-region.svg){.diagram fig-alt="An occupied region includes the actor body, variation among forecasts, and calibrated prediction error."}
+
+$$\text{region half-width} = \text{body half-size} + \text{forecast spread} + q\,\sigma.$$
+
+Here **$\sigma$** is an error scale fitted on training episodes. **$q$** is the multiplier fitted on separate calibration episodes. Both stay fixed during driving.
+
+::: {.notes}
+The formula applies to each coordinate. The mean of the three actor predictions is the center. Spread is the maximum coordinate deviation from that mean. The real implementation normalizes two-dimensional errors by training scales, so q is dimensionless and q*sigma has distance units. This differs from the unnormalized scalar teaching example in the preliminaries. At runtime the saved sigma and q remain fixed. Road support and speed-based padding also enter the final checker regions, explained in the appendix. Neither training nor calibration updates VLM weights. Source: conformal.py, Calibration.tube and fit_calibration.
+:::
+
+## Gatekeeper searches for a complete stopping plan {#gatekeeper-search data-section="Method"}
+
+1. Propose **normal driving, then full braking, then waiting**.
+2. Check collision avoidance throughout the plan, including braking.
+3. Require a full stop **outside the crossing and behind the lead car**.
+4. If the plan fails, shorten normal driving and try again.
+
+![A long driving segment conflicts with an occupied region, while a shorter driving segment leaves a valid stopping plan.](assets/diagrams/candidate-search.svg){.diagram .search-figure fig-alt="A long driving segment conflicts with an occupied region, while a shorter driving segment leaves a valid stopping plan."}
+
+::: {.notes}
+The diagram illustrates the descending search and is not a measured collision plot. The implementation tests ten nominal-driving durations between 3 and .2 s, longest first, over a five-second horizon. It checks tracking and complete forecast support, swept collision avoidance over the entire trajectory, zero final speed, a stop outside the crossing, and separation behind the lead car. It accepts the first passing candidate. If no new candidate passes, the retention and braking branches described in the preliminaries apply. Source: gatekeeper.py, decide, candidate and verify. Full pseudocode appears in the report Algorithm 1.
+:::
+
+## Execute a short segment and check again {#command-output data-section="Method"}
+
+### Recorded first decision
+
+Gatekeeper accepts **0.6 s of nominal driving**, followed by braking and waiting.
+
+The first command is **+0.420 m/s²**, starting from **8.238 m/s**.
+
+::: {.timeline}
+<div><b>Now</b><span>Store the accepted plan</span></div>
+<div><b>Next 0.2 s</b><span>Apply its acceleration sequence</span></div>
+<div><b>At 0.2 s</b><span>Use new measurements to check a replacement</span></div>
+:::
+
+::: {.takeaway}
+If a replacement fails, continue the saved plan while it remains valid.
+:::
+
+::: {.notes}
+Source: report evidence/worked-example/decisions.json and the recorded seed-7 trajectory. The initial accepted nominal prefix is .6 s. The nominal controller gives 1.6*(8.5-8.237655543001637)=.4197511312 m/s². MuJoCo executes the accepted sequence at .02 s physics steps. A .6 s prefix does not suspend replanning for .6 s. Numerical traffic prediction and Gatekeeper repeat every .2 simulated seconds. VLM event parameters refresh every four simulated seconds, with countdown adjustment between updates. Simulation currently pauses during model calls. Invalid new predictions cannot obtain a fresh learned certificate. Sources: simulation.py, prediction.py, gatekeeper.py.
+:::
+
+## Evaluation {#evaluation data-section="Results"}
+
+We change the **traffic predictor** while keeping Gatekeeper and the ego controller fixed.
+
+| Predictor | How it forecasts traffic | Training / calibration / test episodes |
+|---|---|---:|
+| Constant velocity | Extend measured velocity | 128 / 64 / 40 |
+| Hand-written events | Traffic rules supply event parameters | 128 / 64 / 40 |
+| VLM events | The model supplies event parameters | 8 / 19 / 5 |
+
+Each predictor has its own calibration. Training, calibration, and test episodes are separate.
+
+::: {.takeaway}
+The VLM tests are the first five baseline tests. Unequal data sizes limit the comparison.
+:::
+
+::: {.notes}
+An episode is one randomized simulation run. Tests include crossing, sidewalk, and paused-crossing behavior drawn from the frozen scenario generator. Both numerical baselines use the same 40 test seeds. The learned subset happens to contain one crossing and four sidewalk episodes. Constant velocity uses one path and zero hypothesis spread. Event predictors use the three fixed variants. Training here fits error scales, not VLM weights. Sources: data/validation-summary.json, saved calibration metadata, and report evidence/summary.json. Original raw evaluations: outputs/final-evaluation*, seeds 10000 onwards.
+:::
+
+## The VLM predictor completed 1 of 5 test episodes {#results data-section="Results"}
+
+| Predictor | Goals reached | Collisions | Losses of a checked continuation | Covered episodes |
+|---|---:|---:|---:|---:|
+| Constant velocity | **40 / 40** | 0 | 0 | 36 / 40 |
+| Hand-written events | **40 / 40** | 0 | 0 | 39 / 40 |
+| VLM events | **1 / 5** | 0 | 0 | 5 / 5 |
+
+**All four VLM failures were sidewalk episodes.** The car stopped before the crossing and reached the time limit.
+
+::: {.takeaway}
+A checked stopping plan can prevent progress. These results show no VLM advantage in goal completion.
+:::
+
+::: {.notes}
+Covered means every indexed actor-position error in the episode satisfies the calibrated score threshold. Collision and coverage are separate measurements. Certificate loss means no accepted new plan, valid saved remainder, or valid terminal hold remains. Mean successful arrival times were 18.908 s for constant velocity, 17.088 s for hand-written events, and 20.680 s for the single successful VLM test. The five-episode learned set is too small and unbalanced for a general comparison. Sources: report evidence/evaluation/*.json and evidence/summary.json; data/validation-summary.json.
+:::
+
+## A recorded crossing run {#recorded-run data-section="Results"}
+
+<video controls preload="metadata" src="assets/simulation.mp4" aria-label="Recorded MuJoCo crossing run with VLM predictions and Gatekeeper"></video>
+
+The car brakes, waits, resumes, and reaches the goal in **20.06 simulated seconds**.
+
+::: {.source}
+Separate seed-7 demonstration, outside the held-out test table. Video playback hides the pauses used for VLM inference.
+:::
+
+::: {.notes}
+Actual native MuJoCo simulation recording from outputs/code-as-world/simulation.mp4. The ego responds to applied actuator force. Surrounding actors follow prescribed motion. The same seed-7 crossing with unfiltered nominal cruise collides at 3.22 s. Do not report the demonstration's 20.06 s as the held-out learned success, whose arrival is 20.68 s. The recorded crossing has no collision or certificate loss. Source: report evidence/trajectories/*seed7* and implementation recording.
+:::
+
+## Large calibrated uncertainty restricts progress {#failure-mode data-section="Results"}
+
+![Nineteen actual learned-predictor calibration scores, with one large score setting the conformal multiplier.](assets/diagrams/calibration-outlier.svg){.diagram .outlier-figure fig-alt="Nineteen actual learned-predictor calibration scores, with one large score setting the conformal multiplier."}
+
+The large multiplier enlarges occupied regions. The controller retains a stop before the crossing in all four sidewalk tests.
+
+::: {.takeaway}
+The records show conservative stopping. They do not isolate why the extreme prediction error occurred.
+:::
+
+::: {.notes}
+Actual q=16.40269570048235 from calibration seed 4015. The remaining 18 scores range from 1.1085366 to 1.7417282. With N=19, alpha=.05 selects the maximum score. Removing the outlier after calibration would change the stated procedure. Training scales differ across predictors, so comparing q alone does not compare their region sizes. The final sidewalk tests time out while retaining a terminal stop. The logs do not isolate whether semantic label, timing, normalization, or their combination caused the extreme calibration score. Source: data/code-as-world.npz and report evidence/summary.json.
+:::
+
+## Inference prevents real-time operation {#compute-time data-section="Results"}
+
+:::: {.columns}
+::: {.column width="48%"}
+### VLM update
+
+::: {.big-number}
+4.125 s
+:::
+
+Mean of 6 fresh model calls on an RTX 4060 Laptop GPU.
+:::
+::: {.column width="48%"}
+### Other controller work
+
+::: {.big-number}
+4.844 ms
+:::
+
+Mean per decision across 101 decisions, excluding model update and reuse.
+:::
+::::
+
+The **20.06 s** demonstration took **30.22 s** of wall time, excluding initialization.
+
+::: {.takeaway}
+Simulation pauses during inference. Real-time deployment needs asynchronous prediction and checks that account for delay.
+:::
+
+::: {.notes}
+Fresh means model responses were generated on the GPU, not replayed from disk. The control decision interval is .2 simulated seconds. VLM updates occur every four simulated seconds. Initialization took 14.527 s and is excluded from the wall time shown. Peak allocated CUDA memory was 5.245 GB. MuJoCo physics runs on CPU; rendering and VLM inference use GPU. Other-controller-work mean is computed from complete decision time minus semantic-update and semantic-reuse totals, divided by 101. Detailed nested measurements are in the appendix and data/profile-summary.json. Six model calls do not establish worst-case latency.
+:::
+
+## Findings and next steps {#findings data-section="Results"}
+
+### What the experiment establishes
+
+Event predictions can feed calibrated traffic regions and a Gatekeeper stopping-plan check in MuJoCo.
+
+### What limits the current method
+
+The learned predictor stops too conservatively in the small test set. Model inference also blocks real-time control.
+
+### Next steps
+
+Evaluate all predictors on larger matched data sets. Improve error scaling and account for inference delay. Then validate the method with CARLA perception and reactive traffic.
+
+::: {.source}
+[Reproducible implementation, branch kaleb](https://github.com/Vikia-Zhao/ROB535-proj/tree/kaleb/pred-safety-autdrive) · [Report and archived evidence](https://github.com/kalebbennaveed/rob-535-report)
+:::
+
+::: {.notes}
+This is an integration experiment, not a new safety theorem or a demonstration of improved learned driving performance. It uses simulated tracking, prescribed traffic, fixed lanes, and a matched longitudinal ego model. CARLA closed-loop safety results are not available. The current empirical tracking margin does not establish the robust tracking bound in the original Gatekeeper theorem. These limitations affect the conclusions and are not hidden in the detailed implementation appendix.
+:::
+
+## Appendix {#appendix data-section="Appendix"}
+
+- [Exact conformal score and region](#conformal-equations)
+- [Gatekeeper decision procedure](#algorithm)
+- [Implementation assumptions](#implementation-details)
+- [Module timing measurements](#module-times)
+- [Related work and reproduction](#references)
+
+::: {.notes}
+The main presentation ends with findings. These slides contain the mathematical and implementation details needed for questions. Press S for speaker notes and the menu icon to jump to a slide.
+:::
+
+## Exact conformal score {#conformal-equations data-section="Appendix"}
+
+Let $r$ index an actor, forecast issue time, and future offset. Let $p_r$ be the true position and $\mu_r$ the mean forecast.
+
+Training episodes determine error scales $\sigma_{r,x},\sigma_{r,y}$ in meters. For calibration episode $c$:
+
+$$R_c=\max_r\sqrt{\left(\frac{p^{(c)}_{r,x}-\mu^{(c)}_{r,x}}{\sigma_{r,x}}\right)^2+\left(\frac{p^{(c)}_{r,y}-\mu^{(c)}_{r,y}}{\sigma_{r,y}}\right)^2}.$$
+
+With $N$ calibration episodes and $\alpha=0.05$, choose $q$ at rank $\lceil(N+1)(1-\alpha)\rceil$ in $R_1,\ldots,R_N,+\infty$.
+
+For coordinate $u$, the online rectangle has half-width
+
+$$w_{r,u}=\underbrace{b_{j,u}}_{\text{body}}+\underbrace{\max_m|\hat p^{(m)}_{r,u}-\mu_{r,u}|}_{\text{forecast spread}}+\underbrace{q\sigma_{r,u}}_{\text{prediction error}}.$$
+
+Here $j$ is the actor indexed by $r$, $b_{j,u}$ is its body half-size, and $\hat p^{(m)}$ is the position predicted by motion variant $m$.
+
+::: {.notes}
+Scales are the maximum absolute training error for each actor/offset/coordinate, also pooling issue times within plus or minus one second, with a .10 m floor. They are not standard deviations. The score is the maximum over 111 issue times, 51 future offsets, and three actors. The full grid includes forecasts after runtime termination and ground truth through 27 s. The rectangle encloses the ellipse implied by the normalized Euclidean score. Physical map support and coordinate speed padding modify the final collision-checking region. Source: conformal.py and report III-B/C.
+:::
+
+## Gatekeeper decision procedure {#algorithm data-section="Appendix"}
+
+**Input:** ego state, traffic measurements, saved calibration, previous accepted plan.
+
+1. Obtain valid event parameters and build traffic forecasts and occupied regions.
+2. For each nominal-driving duration, longest first, simulate driving, full braking, and waiting.
+3. Accept the first plan that passes tracking, forecast support, swept collision, and terminal-stop checks. Store its plan, forecast, and timestamps.
+4. If no new plan passes, continue the valid saved remainder or valid terminal hold.
+5. Otherwise, check immediate braking using a valid new forecast.
+6. If no checked continuation exists, clear the valid commitment, brake, and record certificate loss.
+
+**Output:** the acceleration sequence for the next control interval and its validity status.
+
+::: {.notes}
+Empty initialization triggers the first model update. Invalid new predictions skip fresh plan certification and go directly to retained-plan/terminal-hold checks. The candidate switching times are 3, 2.6, 2.2, 1.8, 1.4, 1.0, .8, .6, .4, .2 seconds, with a five-second full horizon. A valid saved plan uses its original forecast at the original absolute times. A terminal hold relies on the physical traffic contract. Pure braking requires a valid new forecast. Source: gatekeeper.py; report Algorithm 1.
+:::
+
+## Implementation assumptions {#implementation-details data-section="Appendix"}
+
+| Component | Current implementation |
 |---|---|
-| `behavior: cross` | Predict that the pedestrian crosses the road |
-| `entry_delay: 0.8` | Predict road entry in 0.8 seconds |
-| `walking_speed: 1.2` | Use a walking speed of 1.2 m/s |
-| `lead_reaction: 0.5` | Add 0.5 seconds to the lead car's predicted braking trigger |
-| `lead_deceleration: 3.5` | Use a lead braking magnitude of 3.5 m/s², before variant multipliers |
-| `pause_seconds: 0.4` | Add a 0.4-second pause in the delayed crossing variant |
+| Ego motion | Longitudinal acceleration and braking in MuJoCo |
+| Other traffic | Prescribed trajectories, fixed lanes, no vehicle reversing |
+| Pedestrian | Crosswalk entry, no return across the crossing |
+| Perception | Noisy simulator tracks and an image rendered from those tracks |
+| Learned model | Fixed Code-as-World-VL-4B weights, structured event output |
+| Stopped continuation | Stop outside the crossing, behind the lead car, with no rear vehicle |
+| Tracking | Matched longitudinal model and an empirical allowance |
 
-These are predicted parameters. The simulator's actual future may differ.
-
-::: {.notes}
-Input messages contain one image and one text block. AutoProcessor.apply_chat_template performs image/text preprocessing; tensors move to CUDA; model.generate returns tokens; batch_decode converts only new tokens to text. The model can emit empty think tags, which the parser strips before JSON parsing. This adapter constrains Code-as-World to semantic parameter extraction. The model does not author arbitrary simulator programs, output actuator commands, or prove safety. Hand-written numerical behavior programs execute the event parameters. This is a deliberate simplification of the broader Code-as-World idea.
-:::
-
-## Allowed model answers and numerical checks {#output-validation-and-failure-handling}
-
-| Output field | Choices or range we allow |
-|---|---|
-| `behavior` | One of `cross`, `sidewalk`, `clear` |
-| `entry_delay` | Any finite number from 0 to 8 s |
-| `walking_speed` | Any finite number from 0.5 to 2.5 m/s |
-| `lead_reaction` | Any finite number from 0 to 2 s |
-| `lead_deceleration` | Any finite number from 1 to 8 m/s² |
-| `pause_seconds` | Any finite number from 0 to 4 s |
-
-**We chose these restrictions manually. They are not conformal confidence bounds.** The prompt states the labels and most ranges. The 0–8 s entry-delay bound is enforced only after generation.
-
-## What happens when a model response is invalid
-
-The parser checks that the response has exactly the required fields, recognized labels and finite numbers within the allowed ranges.
-
-- A valid response can be used to predict traffic. It still needs calibration and controller checks.
-- An invalid response produces an error. The code does not silently switch to the separate CPU predictor.
-- Gatekeeper first checks whether an older accepted plan remains usable.
-- If no checked plan remains, the ego brakes and reports **`EMERGENCY_UNCERTIFIED`**.
-
-A well-formed JSON response alone does not establish that a driving plan is safe.
+The original robust Gatekeeper theorem has not been established for this implementation.
 
 ::: {.notes}
-parse_events removes optional Markdown code fences and a leading think section, then calls json.loads. Payload must be a dict with exactly the event_schema keys. Events.validate checks behavior and numerical ranges, rejecting booleans and nonfinite numbers. The online Gatekeeper can retain a still-valid old commitment when a new prediction fails. During calibration, a missing required forecast gives an infinite episode score; a training failure prevents finite scale fitting. There is no silent fallback to the hand-written CPU predictor.
+Detailed geometry remains in the source code and report, not the main talk. The fixed-geometry constructor rejects unsupported layout changes. Ego state steps at .02 s, decisions at .2 s, model event updates at four simulated seconds, and future predictions at .1 s spacing across five seconds. The image does not contain the ego. Numeric hypotheses and occupied regions are recomputed from new tracks every decision even when the model answer is reused. Model inference pauses simulation. The guarantee depends on exchangeable episodes and unchanged prediction/calibration fingerprints. Sources: config.py, world.py, prediction.py, conformal.py, gatekeeper.py, simulation.py.
 :::
 
-## Reusing the last answer during a run {#semantic-reuse-and-response-caching}
+## Measured module times {#module-times data-section="Appendix"}
 
-The model is expensive, so we request new parameters only every **4 simulated seconds**.
-
-Suppose the answer at time 0 predicts entry in **0.8 s** and walking speed **1.2 m/s**:
-
-| Simulation time | Remaining entry delay | Retained walking speed |
+| Operation | Calls | Mean per call |
 |---|---:|---:|
-| 0.0 s | 0.8 s | 1.2 m/s |
-| 0.2 s | 0.6 s | 1.2 m/s |
-| 0.8 s | 0 s | 1.2 m/s |
-| 4.0 s | Request new model parameters | Request new model parameters |
+| Complete VLM update | 6 | 4,125.238 ms |
+| Three traffic forecasts, mean and spread | 101 | 0.208 ms |
+| Conformal occupied regions | 101 | 0.071 ms |
+| One ego candidate rollout | 798 | 0.427 ms |
+| One swept and terminal verification | 831 | 0.137 ms |
+| Native MuJoCo physics step | 1,003 | 0.019 ms |
+| Video frame and overlay | 401 | 11.298 ms |
 
-Every **0.2 s**, fresh tracks still rebuild the trajectories. Until the next model update, all JSON fields except the entry-delay countdown stay fixed.
-
-**Limitation:** the model's interpretation can become outdated between updates.
-
-## Replaying a saved answer in a repeated experiment
-
-After a model request, the program saves the response as a file on disk. This is the **response cache**.
-
-- For the same measured input and configuration, a later run can read the saved JSON instead of running the GPU model again.
-- A fingerprint identifies the observations, prompt, model revision, relevant code and package versions.
-- A changed fingerprint requires another model request.
-- Timing experiments use an **empty cache**, so their model timings measure real GPU generation.
-
-Reading a saved answer is a speedup for repeated experiments. It is separate from retaining the last answer for four seconds within a run.
+One seed-7 run on an RTX 4060 Laptop GPU. Calls have different frequencies. Nested times must not be added.
 
 ::: {.notes}
-CodeAsWorldPredictor.reset clears temporal event state at each episode. Cache files store raw output, observations, descriptor, GPU name, latency and peak allocated memory, plus the input PNG. Cache lookup does not access hidden episode information. Cached inference is reproducible replay, not a fresh model computation. Hardware and package changes can alter model outputs; calibration checks runtime versions, but broad cross-hardware reproducibility is not asserted. Model update parameters themselves are frozen with calibration.
+All values are inclusive times from data/profile-summary.json. Complete decision mean including model calls is 249.918 ms across 101 decisions, median 4.857 ms. Complete VLM update includes generation, image/prompt handling, parsing, and cache handling. GPU generation alone averages 4076.991 ms. Rendering/frame work is outside the control timing. Initial model and simulator setup takes 14.527 s. Source: scripts/profile_pipeline.py, recorded fresh-cache profile. These are one-run measurements, not worst-case bounds.
 :::
 
-## Three hand-written traffic variants {#three-executable-hypotheses}
+## Related work and reproduction {#references data-section="Appendix"}
 
-For a pedestrian still outside the road, reuse the example prediction: **0.8 s entry delay, 1.2 m/s walking speed and 0.4 s pause**.
+**Gatekeeper.** Agrawal, Chen, and Panagou. Check a nominal trajectory together with its backup and retain an accepted continuation. [Paper](https://arxiv.org/abs/2211.14361)
 
-| Variant written into the code | Entry delay | Walking speed | Pause |
-|---|---:|---:|---:|
-| Early / faster | 0.8 + 0 = **0.8 s** | 1.2 × 1.10 = **1.32 m/s** | 0 s |
-| Middle | 0.8 + 0.35 = **1.15 s** | 1.2 × 1.00 = **1.20 m/s** | 0 s |
-| Delayed / slower | 0.8 + 0.70 = **1.50 s** | 1.2 × 0.90 = **1.08 m/s** | **0.4 s** |
+**Conformal prediction.** Angelopoulos and Bates. Calibrate prediction regions with finite-sample coverage under exchangeability. [Introduction](https://arxiv.org/abs/2107.07511)
 
-**The model supplies the base values. We chose the extra delays and multipliers.** It does not invent these variants or assign probabilities to them.
+**Predictive Semantic Safety.** Kim et al. Connect visual event predictions, motion hypotheses, calibrated occupancy, and a backup-CBF filter. We use Gatekeeper for the control check. [Paper](https://arxiv.org/abs/2609.34356)
 
-Once the pedestrian is in the road, the code sets entry delay to zero. For other behavior labels, the three variants can produce identical paths.
+**Code as Worlds.** Wang et al. Study executable world representations. We use the pretrained model to parameterize fixed motion code. [Paper](https://arxiv.org/abs/2608.27549)
 
-## Trajectory output: positions for every actor and time
-
-Each variant predicts **five seconds** of surrounding traffic, starting at the current measured positions.
-
-**51 × 3 × 2** is the shape of one output array:
-
-- **51 times:** 0, 0.1, 0.2, …, 5.0 seconds into the future.
-- **3 actors:** lead car, pedestrian and oncoming car.
-- **2 coordinates:** each actor's predicted x and y position, in meters.
-
-For example, `path[10, 1]` is the pedestrian's predicted **(x, y)** position **one second ahead**.
-
-There are three such arrays, one per variant. These describe surrounding traffic. Gatekeeper builds the ego car's candidate plans separately.
+[Code and run instructions](https://github.com/Vikia-Zhao/ROB535-proj/tree/kaleb/pred-safety-autdrive) · [Report, citations, and recorded measurements](https://github.com/kalebbennaveed/rob-535-report)
 
 ::: {.notes}
-When the pedestrian is already in the road, entry delay is set to zero by the numerical rollout. Approach displacement is limited to the curb; walking starts after entry; a pause can occur near y=−1.5. Pedestrian y is capped at 5.4 m. Sidewalk motion uses current velocity; clear motion is capped beyond the crossing. Hypothesis disagreement is represented geometrically, not by calibrated event-class probabilities. Oncoming prediction remains constant velocity; its ground-truth yield is covered by the position calibration and the known opposing-lane support.
-:::
-
-## How a pedestrian forecast changes the lead-car forecast {#lead-vehicle-response-inside-each-hypothesis}
-
-For each crossing variant, fixed Python code makes the predicted lead car brake before or near pedestrian entry:
-
-$$\text{brake time}=\max(0,\text{entry delay}-0.7)+\text{lead reaction}.$$
-
-The example gives braking triggers of **0.60 s**, **0.95 s** and **1.30 s**. The rollout applies them on its **0.1-second grid**.
-
-- Early variant: braking magnitude = **1.05 × the model's value**. Others: **0.95 ×**.
-- Speed never goes below zero. Position is integrated every **0.1 s**.
-- The lead car resumes after predicted pedestrian clearance plus **0.4 s**.
-- For `sidewalk` or `clear`, a slow lead car accelerates toward **7 m/s**.
-
-These equations are hand-written predictions. The simulator uses different hidden traffic parameters, so prediction errors remain possible.
-
-::: {.notes}
-This rollout is a model, not the ground-truth traffic policy. Ground truth uses different sampled timing and braking equations, so prediction errors are real. The numerical lead predictor uses 1.05 times deceleration for the early hypothesis and 0.95 for the other two. It also continues braking when observed lead speed is below 0.3 m/s until predicted clearance. Prediction.py never imports TrafficWorld. Hypotheses use observed current velocities; no private policy parameters are supplied.
-:::
-
-## Combining three traffic predictions {#mean-and-hypothesis-spread}
-
-At one future time, imagine the three variants predict an actor's x position as **10 m, 12 m and 14 m**. These numbers illustrate the calculation.
-
-- **Mean position:** (10 + 12 + 14) / 3 = **12 m**.
-- **Spread:** largest distance from the mean = **2 m**.
-- Repeat for y, every actor and every future time.
-
-The code treats all three variants equally. Their spread measures disagreement among these hand-written alternatives. It is not a learned standard deviation.
-
-**The true future could fall outside all three predictions.** Conformal calibration therefore adds a separate error margin based on earlier episodes.
-
-## Exact mean and spread calculations
-
-For three predicted paths $p^{(m)}$, actor $j$, forecast start time $k$, future offset $\tau$ and coordinate $a\in\{x,y\}$:
-
-$$\bar p_{j,k}(\tau)=\frac{1}{3}\sum_{m=1}^{3}p^{(m)}_{j,k}(\tau).$$
-
-$$s_{j,k,a}(\tau)=\max_m\left|p^{(m)}_{j,k,a}(\tau)-\bar p_{j,k,a}(\tau)\right|.$$
-
-Here $\bar p$ is the mean position and $s$ is the spread in each coordinate.
-
-Calibration compares the true position with **the mean**, rather than choosing whichever variant happened to be closest. Spread is added separately afterward.
-
-::: {.notes}
-PSS Eqs. (5)–(6) motivate executable hypotheses and their geometric dispersion. This implementation uses axis-aligned spread boxes, not a Gaussian covariance model. Adding hypothesis spread after calibrating mean error is conservative. Mean/spread are numpy arrays with shape [51,3,2]. The raw forecast also retains all hypothesis paths and a human-readable event label. The controller uses occupancy regions rather than treating any individual hypothesis as ground truth.
-:::
-
-## What conformal calibration learns from earlier runs {#calibration-split-and-normalization}
-
-We run the fixed predictor on separate groups of simulator episodes:
-
-| Group | Purpose | CPU baselines | Code-as-World |
-|---|---|---:|---:|
-| Training episodes | Set a scale for typical x/y prediction errors | 128 | 8 |
-| Calibration episodes | Choose how much to multiply those scales | 64 | 19 |
-| Evaluation episodes | Measure behavior on unused scenarios | 40 | 5 |
-
-**“Training” here fits error scales. It does not fine-tune the neural model.**
-
-The model, prompt and trajectory code stay fixed. Calibration and evaluation must use different episode IDs and the same scenario distribution.
-
-## Error scales make different predictions comparable
-
-A **residual** is the difference between a true position and the predicted mean position.
-
-For each actor, forecast start time, future offset and x/y coordinate:
-
-1. Take the largest absolute residual across training episodes.
-2. Include neighboring forecast start times within **±1 simulated second**.
-3. Use at least **0.10 m**, so tiny training errors do not cause division by zero or extreme normalization.
-
-The result is a pair of scales, $D_x$ and $D_y$, in meters. Calibration errors are divided by these scales before scoring.
-
-These scales come only from the training group. No calibration or evaluation episode adjusts them.
-
-::: {.notes}
-There are 111 issue times, 51 horizon samples, 3 agents and 2 coordinates: 33,966 scalar residual entries per episode, or 16,983 two-dimensional vectors. D is a positive diagonal xy scale indexed by issue time, horizon and agent. Smoothing covers ±1 s in issue time and uses training data only. It is a fixed normalization rule; calibration data do not fit the scale. Small training and calibration sizes are a computational simplification, not evidence that the learned model generalizes broadly. Source/runtime fingerprints tie each npz calibration record to its pipeline.
-:::
-
-## One error score for an entire episode {#one-score-represents-a-complete-episode}
-
-For every predicted actor position, divide its x and y errors by the corresponding training scales. Then calculate their Euclidean length.
-
-**Illustrative example:** errors (0.3 m, 0.4 m), scales (0.1 m, 0.1 m):
-
-$$\text{normalized error}=\sqrt{(0.3/0.1)^2+(0.4/0.1)^2}=5.$$
-
-The episode's score is the **largest** such error across every actor, forecast start time and future offset:
-
-$$R_c=\max_{j,k,\tau}\left\|D_{j,k,\tau}^{-1}\left(p^{\mathrm{true}}_{c,j,k}(\tau)-\bar p_{c,j,k}(\tau)\right)\right\|_2.$$
-
-$c$ identifies an episode. A missing required prediction contributes **infinity**, rather than being dropped from the calculation.
-
-::: {.notes}
-PSS Eq. (7) is the source of the joint maximum score. PSS uses a scalar scale with circular regions; this implementation explicitly adapts it to diagonal xy normalization and ellipses. The code test checks a [3,4] residual has score 5, not 4. Taking one score per timestamp or per agent and then interpreting it as a full-episode guarantee would be incorrect. Correlations within an episode do not require independence because all components are inside one maximum score.
-:::
-
-## What the 95% coverage target actually means
-
-For a new episode drawn like the calibration episodes, the target is for **all true actor positions on the predefined forecast grid to lie inside their calibrated prediction regions together**, with at least 95% marginal coverage.
-
-“Marginal” means across new episodes, rather than a separate promise for each particular situation. The fixed grid includes all three actors, forecast starts every **0.2 s over 22 s**, and future offsets every **0.1 s up to five seconds**.
-
-- This is a statistical statement over new episodes, rather than a confidence value the model assigns to `cross`.
-- It requires a frozen prediction pipeline and exchangeable episodes, such as new independent draws from the same simulator distribution.
-- It does not give each accepted ego action a 95% collision-free guarantee.
-
-Collision checking also depends on vehicle dynamics, map rules, tracking and safe stopping assumptions.
-
-::: {.notes}
-Coverage is marginal over a new exchangeable episode for the frozen predictor and predefined finite forecast grid. This describes prediction error, not a conditional guarantee for every accepted ego action. Source: conformal.py, episode_score and conformal_quantile.
-:::
-
-## Choosing the error multiplier q {#finite-sample-conformal-threshold}
-
-Sort the calibration episodes' scores from smallest to largest. For a target coverage of **95%**, choose rank:
-
-$$r=\left\lceil(n_{\rm cal}+1)\times0.95\right\rceil.$$
-
-| Number of calibration episodes | Rank to choose | Result |
-|---|---:|---|
-| 19 | 19 | Largest of the 19 scores |
-| 64 | 62 | 62nd smallest score |
-| 18 | 19 | No 19th score, so use infinity |
-
-The chosen score is **q**, a dimensionless error multiplier. The learned-model run used **q = 16.4027**, driven by one large error episode.
-
-No outlier was removed or clipped to make the demo move.
-
-::: {.notes}
-PSS Eq. (8). In the actual learned calibration q was 16.4026957 because one episode produced a much larger normalized error. The threshold was not lowered to improve the demo. This makes the role of known map support especially visible. The guarantee is marginal over exchangeable episodes and applies to the frozen predictor; it is not conditional on a Gatekeeper candidate being accepted. An infinite quantile produces explicitly unbounded occupancy and is rejected by verification.
-:::
-
-## Turning predicted positions into occupied regions {#calibrated-occupancy-construction}
-
-At each predicted position, build a box large enough to include:
-
-$$\text{half-size}=\text{actor half-size}+\text{variant spread}+q\times\text{training error scale}.$$
-
-**Illustrative x-axis calculation:**
-
-- Mean x position = **20 m**, actor half-length = **2 m**.
-- Variant spread = **0.5 m**, scale = **0.2 m**, multiplier q = **3**.
-- Box half-length = 2 + 0.5 + 3 × 0.2 = **3.1 m**.
-- Occupied x interval = **[16.9 m, 23.1 m]**.
-
-Repeat for y and future times. The sequence of boxes is called an **occupancy tube**: regions another actor might occupy as time passes.
-
-::: {.notes}
-PSS Eqs. (9)–(12) motivate combining calibrated position uncertainty with hypothesis spread and physical geometry. Boxes enclose the calibrated ellipses and are conservative. HALF_SIZES follows each collision footprint. Calibration.tube rejects issue times outside the fixed index set or offsets that do not match the frozen horizon. The lead lower bound cannot move backward; the opposing upper bound cannot move forward. If an intersection is empty, prediction and motion contract contradict, so the forecast is rejected. The HUD displays raw calibrated boxes, clipped in size for readability; the verifier uses the complete numerical regions with map support.
-:::
-
-::: {.notes}
-The calibrated normalized-Euclidean error region is an ellipse: E={e: ||D^-1 e||₂ ≤ q}. Its axis-aligned outer box has coordinate half-widths q times diag(D). Adding physical half-size and variant spread produces the collision-checking boxes. The numerical example on the slide is illustrative, not a logged measurement. The original forecast issue time remains attached to these regions.
-:::
-
-## Road rules that restrict the uncertainty boxes {#known-map-support-is-a-strong-simplification}
-
-The verifier also uses facts built into this simulator:
-
-- Cars stay in their assigned lanes and never reverse.
-- A pedestrian can enter the ego lane only inside the crossing corridor.
-- The pedestrian never moves back toward the original sidewalk after clearing a lane.
-- No uncontrolled car approaches the ego from behind.
-
-These rules let the verifier remove impossible parts of broad uncertainty regions. They are **assumptions about the world**, rather than discoveries made by the model.
-
-The stopping argument would need to change for lane changes, jaywalking, reversing or a pedestrian turning back.
-
-::: {.notes}
-The initial learned run treated broad CP boxes as physically possible anywhere. It lost certification and braked upstream. The correction preserves the statistical q and uses the same explicit scenario contracts already needed by the terminal waiting set. In verify, vehicle y is set to its lane and physical half-width; collision-relevant pedestrian x is bounded by crosswalk half-width 1.7 m. Pedestrian future lower y is bounded below by its covered footprint at forecast issue time. This remains conditional on the joint position-coverage event plus the deterministic traffic contracts. It is not an image-derived free-space guarantee. Map constraints are necessary to interpreting this experiment's results.
-:::
-
-## Checking motion between predicted timestamps {#safety-between-forecast-samples}
-
-Forecast boxes are available every **0.1 s**, but actors can move between those timestamps.
-
-The verifier adds room for that motion using a known maximum speed $L$ and sample spacing $h$:
-
-$$\text{extra coordinate margin}=Lh/2.$$
-
-- Vehicle x motion: **7.5 m/s × 0.1 s / 2 = 0.375 m**.
-- Pedestrian x/y motion: **1.7 m/s × 0.1 s / 2 = 0.085 m**.
-
-It then checks boxes that enclose the motion over each whole interval, including every ego rollout step.
-
-This step depends on the stated speed limits. It adds a deterministic motion margin to the statistically calibrated position regions.
-
-::: {.notes}
-This is a deterministic interpolation bound under the stated component speed contract, not an additional statistical theorem. The absolute difference from the endpoint interpolation is bounded by (1−λ)Lλh + λL(1−λ)h ≤ Lh/2. Minkowski combination with endpoint uncertainty boxes contains the interpolated true endpoints; the added speed margin covers deviation between them. Ego rollout uses 0.02 s steps matched to native MuJoCo. Physical contact and footprint clearance are separately measured at each 50 Hz simulation step.
-:::
-
-## An ego plan includes driving and a complete stop {#gatekeeper-candidate-trajectory}
-
-An ego candidate answers: **“Can I drive normally for a little longer and still brake safely all the way to a stop?”**
-
-Example candidate with a **1-second driving segment**:
-
-1. Drive toward the desired speed for one second.
-2. Brake at **−5.5 m/s²** until stopped.
-3. Remain stopped for the rest of the **five-second** prediction horizon.
-
-The initial driving segment is the **nominal prefix**. Everything after the switch is the **braking backup**.
-
-Gatekeeper checks the whole candidate, including braking. It tries driving durations **3.0, 2.6, 2.2, 1.8, 1.4, 1.0, 0.8, 0.6, 0.4 and 0.2 s**, accepting the first that passes.
-
-::: {.notes}
-Gatekeeper Definition 6 / Eq. (21) and Algorithm 1 motivate this construction and descending switching-time search. A new candidate starts at the current measured ego state. Horizon is 5 s for every candidate. Verifying only the nominal prefix would be insufficient because the ego must remain safe while braking afterward. When no nominal prefix passes and no old commitment can be retained, an immediate pure-braking candidate is checked; it can be CERTIFIED_BRAKE or EMERGENCY_UNCERTIFIED.
-:::
-
-## What an accepted ego plan must satisfy {#candidate-acceptance-checks}
-
-1. Traffic predictions cover the entire five-second plan, including waiting after braking.
-2. The actual ego state is close enough to the state assumed by the plan.
-3. The space occupied by the moving ego body stays separated from every relevant actor region throughout the plan.
-4. The ego reaches zero speed within the five-second horizon.
-5. Its stopping position is a place where it can safely keep waiting under the simulator's traffic rules.
-
-The ego footprint includes **0.35 m clearance** and a **0.12 m tracking allowance** on each axis.
-
-A **certificate** in the logs means these implementation checks passed under their assumptions. It is not an unconditional proof for arbitrary real traffic.
-
-::: {.notes}
-verify rejects nonfinite centers/half-sizes, forecast support starting after now, and support ending before the candidate terminal time. It checks |ego.y−lane_y| ≤0.12 m, |yaw|≤0.03 rad, longitudinal error≤0.12 m, and speed error≤0.1 m/s. Times include every ego rollout knot and every forecast knot within support. For each adjacent interval, bounding boxes of both endpoint regions are compared; separation along either axis is sufficient. This is a conservative swept AABB test, not continuous optimization or a signed-distance CBF QP.
-:::
-
-## Where the ego is allowed to finish braking {#terminal-waiting-set}
-
-The ego must stop far enough from the crossing that its body and margins do not block it:
-
-$$|x_{\rm stop}-43|>1.7+2.15+0.35+0.12=4.32\text{ m}.$$
-
-The terms are crossing half-width, ego half-length, clearance and tracking allowance.
-
-Therefore the ego center must stop at **x < 38.68 m** or **x > 47.32 m**, and stay behind the lead car's conservative rear-position bound.
-
-This is the **terminal waiting set**: stopped positions that remain safe if the assumed lane, crossing and no-reversing rules continue to hold.
-
-After the forecast ends, the controller can keep waiting there only while its stopping and consistency checks remain valid.
-
-::: {.notes}
-Gatekeeper Definition 7 / Eqs. (22)–(23) motivate the terminal invariant set. The crossing condition rules out stopping in the crosswalk, even if the pedestrian is currently elsewhere. This is an analytically specified set for a restricted world, not a numerically computed general viability kernel. Once the commitment ends, HOLD_TERMINAL verifies near-zero speed, terminal x tracking, exact lane/yaw to numerical tolerance, and a lead observation consistent with the retained non-reversing bound. It then holds zero acceleration without extrapolating the expired forecast.
-:::
-
-## What happens when a new plan fails {#commitment-retention-and-loss}
-
-An accepted plan is stored with its original start time, actions and traffic forecast. This stored plan is the **commitment**.
-
-**Illustrative example:** at time 10 s, accept a plan to drive until 11 s and then brake. If a replacement fails at 10.2 s, continue the remaining old plan if its checks still pass.
-
-- The old plan may still include driving before its scheduled brake switch.
-- A forecast issued at 10 s for five seconds still ends at **15 s**. Rejecting a replacement does not extend it to 15.2 s.
-- If the old plan is unusable, try a checked immediate stop when a valid new forecast exists.
-- If no checked plan remains, brake and report the loss of verification.
-
-## Reading the controller status labels
-
-| Status in the video or logs | What the ego does |
-|---|---|
-| `COMMIT` | Start a newly accepted driving-and-braking plan |
-| `RETAIN_BACKUP` | Continue the remaining old accepted plan, possibly before its brake switch |
-| `CERTIFIED_BRAKE` | Brake immediately using a plan that passed the checks |
-| `HOLD_TERMINAL` | Stay stopped in an allowed waiting position |
-| `EMERGENCY_UNCERTIFIED` | Brake while explicitly reporting that no checked plan remains |
-
-A run can avoid a collision and still lose its certificate. The evaluation records these as separate outcomes.
-
-::: {.notes}
-Gatekeeper Definition 8 / Eqs. (24)–(26) supports retaining the previous accepted commitment when a replacement fails. The implementation rechecks remaining trajectory support, tracking and observation consistency. An invalid model output can trigger this same retention path. Current observation consistency compares measured centers against the retained position box with tracking allowance; it is an engineering invalidation check, not a new statistical guarantee. When no certificate remains, the program records certificate_lost independently from whether a collision actually occurs. A safe-looking video cannot erase a reported certificate failure.
-:::
-
-## How this implementation uses Predictive Semantic Safety {#relationship-to-predictive-semantic-safety}
-
-| Idea from the PSS paper | What this driving implementation does |
-|---|---|
-| Predict several possible traffic futures, Eqs. (5)–(6) | Fixed trajectory variants use parameters supplied by the model |
-| Calibrate prediction errors over an episode, Eqs. (7)–(8) | One largest-error score per episode and the finite-sample multiplier q |
-| Combine uncertainty with actor size, Eqs. (9)–(12) | Use boxes containing calibrated position errors, variant spread and physical shape |
-| Keep track of prediction validity, Section IV-F | Preserve forecast timestamps and report failed checks |
-| Select controls with a backup control barrier function (Backup-CBF) optimization, Eq. (17) | Use the requested Gatekeeper plan-checking approach instead |
-
-This adapts the paper's prediction and uncertainty logic to a restricted driving simulator.
-
-::: {.notes}
-Source: local predcitive_semantic_safety.pdf and the PSS reference implementation. Scalar circular normalization is adapted to diagonal ellipse normalization. Generated arbitrary behavior code is replaced with a strict event schema and fixed numerical programs. There is no reproduction claim for the paper's robot, detector, learning setup, quantitative results, or theorem. The purpose is to preserve the predictive semantic occupancy and backup feasibility logic within a controlled driving experiment.
-:::
-
-## How this implementation uses Gatekeeper {#relationship-to-gatekeeper}
-
-| Idea from the Gatekeeper paper | What the code implements |
-|---|---|
-| Normal driving followed by backup, Definition 6 | A short driving segment followed by complete braking |
-| Check a safe continuation, Definition 7 | Verify the whole plan and a stopped waiting position |
-| Retain a usable old plan, Definition 8 and Algorithm 1 | Keep the original plan when a replacement fails its checks |
-| Robust tracking argument, Definition 9 | Use an engineering tracking margin without deriving the paper's disturbance guarantee |
-
-The checks depend on covered traffic positions and the stated simulator rules. This experiment does not establish the full paper theorem for a vehicle with unknown disturbances.
-
-::: {.notes}
-Source: local gatekeeper.pdf, arXiv:2211.14361. This is a nominal discrete-time simulation adaptation. The 0.12 m tracking margin is an engineering tolerance, not the robust tracking radius R or additional invariant-set erosion r derived in the paper. Stochastic marginal coverage does not automatically satisfy the original theorem's deterministic conservative safe-set and monotonic-update assumptions. The software therefore logs certificate loss explicitly and does not claim unconditional recursive safety under arbitrary disturbances.
-:::
-
-## Simplifications that make this experiment possible {#assumptions-that-limit-interpretation}
-
-- Other actors follow prescribed behavior. They do not react to the ego car's choices.
-- Cars stay in their lanes, and pedestrians obey the fixed crossing and no-return rules.
-- Ego acceleration dynamics are known. Steering, tire slip and actuator delay are omitted.
-- A simulated sensor provides actor identities and metric tracks. There are no missed detections or identity swaps.
-- Calibration and evaluation draw from the same specified scenario distribution.
-- The simulator pauses for model inference rather than handling asynchronous real-time delays.
-
-Changing these assumptions requires new prediction, calibration or stopping checks.
-
-::: {.notes}
-These are methodological assumptions, not just implementation conveniences. Removing them changes the validity of the terminal set, collision-relevant map intersection, calibration exchangeability, or timing interpretation. Noise is Gaussian and reproducible, with no missed detections or identity swaps. Geometry uses known footprints. The world has no uncontrolled rear actor, so stopping is a meaningful backup. A real autonomous vehicle deployment would require measured tracking and actuator error bounds, interaction-aware prediction, occlusion reasoning, real-time scheduling, and renewed calibration.
-:::
-
-## How to interpret the results {#what-the-results-can-establish}
-
-The experiments show whether the implemented simulator, GPU model and controller execute correctly in the tested scenarios.
-
-Three outcomes answer different questions:
-
-- **Goal reached:** did the ego finish the route within the episode time limit?
-- **Collision:** did the measured physical footprints or MuJoCo contacts indicate a collision?
-- **Certificate lost:** did the controller ever lack a plan that passed its stated checks?
-
-Conformal position coverage is a separate prediction metric. None of these measurements alone establishes safety in arbitrary road traffic or real-time model performance.
-
-::: {.notes}
-The conformal statement is marginal simultaneous position coverage for one new exchangeable episode on the predeclared finite index set. Continuous-between-sample reasoning additionally requires known component speed bounds. Trajectory safety additionally requires the ego dynamics, tracking, geometric and terminal assumptions. Empirical prediction coverage and empirical collision count are separate metrics. Goal completion matters because an emergency stop can avoid a collision while failing to accomplish the task.
-:::
-
-{{< include _results.qmd >}}
-
-{{< include _timings.qmd >}}
-
-## Implementation details and reproducible commands
-
-The remaining slides document model internals, file locations and commands. The measured results above come from the fixed implementation described earlier.
-
-
-## Code-as-World in this implementation
-
-**Checkpoint:** `MirroS-Lab/Code-as-World-VL-4B`  
-**Pinned revision:** `e40376ec0273abfee74132b7593ed6e39e650f3a`
-
-- Local `Qwen3_5ForConditionalGeneration` loaded through Transformers.
-- We store weights in **4-bit NF4** form to fit GPU memory. Calculations use **BF16**, a 16-bit number format.
-- Every layer assigned to `cuda:0`; loading fails when CUDA is unavailable.
-- `trust_remote_code=False` prevents the loader from running Python supplied by the checkpoint.
-- `do_sample=False` selects tokens without random sampling. A response can contain at most **160 new tokens**.
-
-::: {.notes}
-The official weight file SHA-256 was checked against Hugging Face metadata. The measured model has 346 Linear4bit modules. Quantization is an adaptation for the 8 GB RTX 4060 Laptop GPU, and is part of the frozen predictor identity. The default CPU SemanticPredictor is a separate hand-written baseline; its name is never used as a substitute for real Code-as-World loading. Optional fused attention kernels were unavailable, so native PyTorch CUDA kernels were used. Actual parameter placement and inference memory were verified.
-:::
-
-## Inside the vision-language model
-
-1. Preprocessing turns the image into patches and the text prompt into tokens, the units the model reads.
-2. A **24-layer vision encoder** converts the image patches into numerical features.
-3. The language model consumes visual features together with prompt tokens.
-4. A **32-layer text decoder** generates the JSON response one token at a time.
-5. Only newly generated tokens are decoded and passed to schema validation.
-
-This checkpoint uses 24 linear-attention and 8 full-attention text layers, with hidden width **2,560**.
-
-::: {.notes}
-Exact dimensions are read from the pinned checkpoint config.json: vision hidden size 1024, depth 24, 16 heads, patch size 16, spatial merge size 2, temporal patch size 2, output hidden size 2560. Text has 32 layers, full attention every fourth layer, 16 attention heads, 4 key/value heads and intermediate size 9216. Image preprocessing pixel budget is set to shortest_edge=65536 and longest_edge=131072 by the adapter. KV/state caching is enabled explicitly for generation. The profiler measures encoder, prompt prefill and autoregressive decoding together within CUDA generation; it does not separately measure each model layer. Architecture reference: https://huggingface.co/docs/transformers/en/model_doc/qwen3_5 and the local pinned checkpoint configuration.
-:::
-
-## Where each step lives in the repository {#source-files-and-responsibilities}
-
-| Files under `src/pred_safety_autdrive/` | Responsibility |
-|---|---|
-| `world.py`, `config.py`, `types.py` | Hidden traffic behavior, noisy measurements, geometry and time settings |
-| `code_as_world.py` | Load the model, build its input, parse JSON and reuse saved answers |
-| `prediction.py` | Turn the parameters into traffic paths, mean positions and spread |
-| `conformal.py` | Fit error scales and q, then construct uncertainty regions |
-| `gatekeeper.py` | Build ego plans, check them and retain an accepted plan |
-| `scene.py`, `simulation.py`, `visualization.py` | Build the MuJoCo world, apply controls and record the scene |
-
-`cli.py`, `scripts/` and `tests/` provide commands, profiling and regression checks.
-
-::: {.notes}
-All code is in pred-safety-autdrive, with a uv.lock and Python 3.12 selection. Model weights and large generated outputs are ignored by Git; calibration npz records and validation evidence live in data. Calibration identity hashes config, types, prediction, world, conformal and, for the learned backend, code_as_world, scene, visualization, plus model/runtime descriptors. Controller changes do not change prediction calibration but require controller validation. The presentation is published separately to the unlisted website path. Publishing the slides does not publish model weights or simulator output directories.
-:::
-
-## Reproduce the simulation
-
-```bash
-cd ROB535-proj/pred-safety-autdrive
-uv sync --extra gpu
-uv run --extra gpu autodrive doctor
-uv run --extra gpu autodrive model-probe
-uv run --extra gpu autodrive demo --predictor code-as-world \
-  --viewer --realtime
-uv run --extra gpu autodrive demo --predictor code-as-world \
-  --render --output outputs/code-as-world
-```
-
-The default `semantic` predictor uses hand-written rules and its own calibration. `--realtime` paces physics playback but does not remove inference pauses.
-
-::: {.notes}
-If the checkpoint is absent, first run uv run --extra gpu python scripts/download_model.py. If any frozen predictor source, config or runtime package changes, recalibrate with the matching backend. GPU device access must be available to the process; a restricted sandbox can hide NVIDIA devices even if the host driver works. No driver modifications were made. Native viewer uses GLFW and requires a desktop display; offscreen rendering uses EGL. MuJoCo physics itself runs on CPU.
-:::
-
-## Reproduce calibration, evaluation and timing
-
-```bash
-uv run --extra gpu autodrive calibrate --predictor code-as-world \
-  --train-episodes 8 --calibration-episodes 19
-uv run --extra gpu autodrive evaluate --predictor code-as-world \
-  --episodes 5 --start-seed 10000 --output outputs/final-evaluation-model
-OMP_NUM_THREADS=4 uv run --extra gpu python scripts/profile_pipeline.py
-uv run --extra gpu pytest -q
-```
-
-`timings.json` contains call counts, mean, median, p95, maximum and totals, with inclusive and exclusive timing scopes.
-
-::: {.notes}
-The fresh-cache profiler leaves the calibrated algorithm unchanged and wraps functions with perf_counter timers. CUDA synchronization after generation ensures the measured call includes GPU completion. It measures one episode, so p95 from five or six VLM calls is descriptive, not a reliable tail latency estimate. The profiler records exactly which frame and output metrics were generated. The final evaluation seed ranges are documented in data/validation-summary.json, while earlier development runs are retained under outputs.
-:::
-
-## What would be needed for broader driving scenarios {#research-extensions-require-new-validation}
-
-- Recover actor tracks from measured sensor data and quantify tracking errors.
-- Predict lane changes, jaywalking, pedestrian return motion and reactions to the ego.
-- Build a stopping strategy that remains valid with actuator error and disturbances.
-- Use larger independent calibration and evaluation sets, including specified distribution changes.
-- Run model requests asynchronously and account for observations becoming old during inference.
-
-These features are future work. The reported results use the restricted implementation described in this deck.
-
-::: {.notes}
-These are future work, not features silently implied by the demo. In particular, known map support makes this restricted scenario tractable and must not be carried into an open-road deployment without justification. A wider world might require multimodal occupancy unions rather than large axis-aligned outer boxes. More data may reduce the outlier sensitivity of the learned threshold, but any predictor or normalization redesign must be frozen before a fresh calibration/evaluation split.
-:::
-
-## References and evidence
-
-- [Gatekeeper](https://arxiv.org/abs/2211.14361): Definitions 6–9, Algorithm 1.
-- [Predictive Semantic Safety](https://arxiv.org/abs/2609.34356): Eqs. (5)–(12), Eq. (17), Section IV-F.
-- [Code-as-World repository](https://github.com/MirroS-Lab/Code-as-World) and [official checkpoint](https://huggingface.co/MirroS-Lab/Code-as-World-VL-4B).
-- [MuJoCo Python API](https://mujoco.readthedocs.io/en/stable/python.html).
-- [Quarto presentations](https://quarto.org/docs/presentations/) and [Reveal.js format](https://quarto.org/docs/presentations/revealjs/).
-- Local evidence: `data/validation-summary.json`, `outputs/profile/timings.json`, GPU/renderer verification and recorded trajectories.
-
-::: {.notes}
-Local supplied sources were relevant-papers/gatekeeper.pdf, relevant-papers/predcitive_semantic_safety.pdf, relevant-papers/codeasworld.pdf, the user scenario PDF, the earlier scenario conversation, and the local reference repositories. Exact implementation assumptions and differences are recorded in README.md. This deck is authored in Quarto, with editable .qmd source and local HTML output. Arrow keys navigate; S opens speaker notes; the slide menu allows direct navigation. Videos display recorded simulation-time playback, not actual inference wall-clock delay.
+Additional related work is cited in the report: DriveVLM, pedestrian intention prediction with vision-language models, safe planning using conformal prediction, MuJoCo, and CARLA. The implementation does not reproduce Code as Worlds program discovery, does not generate a learned distribution over executable programs, and does not reproduce PSS's backup-CBF optimization. The report explains these distinctions. The source branch is kaleb. The slide diagrams can be regenerated with uv run scripts/build_explanation_figures.py, then quarto render slides/method.qmd. The current slides are unlisted using noindex metadata and no site-navigation entry, but anyone with their URL can access them.
 :::

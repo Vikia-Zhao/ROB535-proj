@@ -1,0 +1,37 @@
+<nav id="section-nav" aria-label="Presentation sections">
+  <a href="#/motivation" data-section="Motivation and problem">Motivation and problem</a>
+  <a href="#/gatekeeper" data-section="Preliminaries">Preliminaries</a>
+  <a href="#/method" data-section="Method">Method</a>
+  <a href="#/evaluation" data-section="Results">Results</a>
+  <a href="#/appendix" data-section="Appendix">Appendix</a>
+</nav>
+<script>
+(function () {
+  const aliases = {
+    'the-implemented-experiment': 'motivation',
+    'what-goes-in-and-what-comes-out': 'method',
+    'randomized-episode-family': 'evaluation',
+    'complete-online-pipeline': 'method',
+    'recorded-learned-model-run': 'recorded-run'
+  };
+  const oldId = location.hash.replace(/^#\//, '');
+  if (aliases[oldId]) location.replace('#/' + aliases[oldId]);
+  function refresh() {
+    const current = Reveal.getCurrentSlide();
+    const section = current && current.dataset.section;
+    document.querySelectorAll('#section-nav a').forEach(a => {
+      a.classList.toggle('active', a.dataset.section === section);
+      if (a.dataset.section === section) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  function connect() {
+    if (typeof Reveal === 'undefined') return;
+    Reveal.on('ready', refresh);
+    Reveal.on('slidechanged', refresh);
+    if (Reveal.isReady()) refresh();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', connect);
+  else connect();
+})();
+</script>

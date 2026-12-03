@@ -96,21 +96,19 @@ The final CPU semantic and constant-velocity controllers both reached all 40 goa
 
 All 39 regression tests pass, including the original 22 safety tests. The audit also replayed both 40-episode numerical baselines with matching outcomes. Device evidence is saved in `outputs/model-probe/gpu-model-verification.json` and `outputs/render-verification.json`; compact evaluation results are in `data/validation-summary.json`. The model and renderer use the RTX 4060 Laptop GPU; native MuJoCo physics runs on CPU.
 
-## Detailed Quarto presentation and timing
+## Quarto presentation and timing
 
-`slides/method.qmd` contains the full method with speaker notes, paper alignment, every major simplification, measured module timings, evaluation results, and an embedded simulation video. The rendered `slides/method.html` is self-contained, including the video. Open it locally, use arrow keys to navigate, and press **S** for speaker notes.
+`slides/method.qmd` follows the driving problem, Gatekeeper and conformal preliminaries, the method block diagram, and measured results. The main talk has 20 slides. Six appendix slides contain equations, pseudocode, implementation assumptions, timings, and references. The rendered `slides/method.html` is self-contained, including the video. Open it locally, use arrow keys or section links to navigate, and press **S** for speaker notes.
 
 ```bash
-uv run --extra gpu python scripts/profile_pipeline.py
-uv run --extra gpu python scripts/profile_calibration.py
-uv run --extra gpu python scripts/build_slide_evidence.py
+uv run scripts/build_explanation_figures.py
 quarto render slides/method.qmd
-uv run --extra gpu python -m http.server 8765 --bind 127.0.0.1 --directory slides
+uv run python -m http.server 8765 --bind 127.0.0.1 --directory slides
 ```
 
 Then open `http://127.0.0.1:8765/method.html`. Install Quarto separately to rebuild the presentation; the Quarto executable is not included in this repository.
 
-The checked-in `slides/method.html`, Quarto includes, and slide assets can be viewed or rendered immediately. `scripts/build_slide_evidence.py` regenerates the measured-results slides from raw runs under `outputs/`; it requires the evaluation summaries, profiling records, and recorded images/video referenced in that script. It is not needed to view the included presentation. Do not replace the recorded results with new numbers until those experiments have been rerun.
+The checked-in slide assets can be rendered immediately. `scripts/build_explanation_figures.py` generates schematic SVG diagrams and a plot of the saved learned calibration scores. The scalar conformal example is labeled illustrative. The VLM example uses the actual closed-loop seed-7 response archived in the report, rather than the separate diagnostic probe. `scripts/build_slide_evidence.py` remains an optional raw-evidence export utility for `_results.qmd` and `_timings.qmd`; the revised main deck no longer includes those verbose exports. Do not replace recorded results with new numbers until those experiments have been rerun. Fresh timing measurements use `scripts/profile_pipeline.py` and `scripts/profile_calibration.py`.
 
 The optional document builders are separate from simulation dependencies:
 
