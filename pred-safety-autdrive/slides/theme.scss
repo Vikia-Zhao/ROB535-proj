@@ -1,0 +1,40 @@
+/*-- scss:defaults --*/
+$font-family-sans-serif: "DejaVu Sans", "Arial", sans-serif;
+$font-family-monospace: "DejaVu Sans Mono", monospace;
+$presentation-font-size-root: 29px;
+$presentation-heading-font: "DejaVu Sans", "Arial", sans-serif;
+$presentation-heading-color: #153b48;
+$presentation-h1-font-size: 2.1em;
+$presentation-h2-font-size: 1.6em;
+$body-bg: #f8fafb;
+$body-color: #192d38;
+$link-color: #006d83;
+$selection-bg: #a2e0dc;
+/*-- scss:rules --*/
+.reveal .slides { text-align: left; }
+.reveal .slides section { padding-top: 8px; }
+.reveal h1, .reveal h2 { font-weight: 700; letter-spacing: -0.03em; text-transform: none; }
+.reveal h2 { margin-bottom: 0.55em; }
+.reveal strong { color: #006d83; }
+.reveal ul, .reveal ol { margin-left: 1.1em; }
+.reveal li { margin-bottom: 0.45em; }
+.reveal p { line-height: 1.45; }
+.reveal table { width: 100%; font-size: 0.82em; margin: 0.6em 0; }
+.reveal table th { color: #006d83; border-bottom: 2px solid #006d83; }
+.reveal table td, .reveal table th { padding: 0.4em 0.5em; }
+.reveal pre { width: 100%; font-size: 0.71em; box-shadow: none; line-height: 1.35; }
+.reveal code { color: #3e5261; }
+.reveal pre code { max-height: 610px; padding: 16px; }
+.reveal .columns { gap: 40px; }
+.reveal img { object-fit: contain; max-height: 600px; }
+.reveal video { max-height: 650px; width: auto; max-width: 100%; }
+.reveal .slide-number { font-size: 18px; background: transparent; color: #53717f; }
+.reveal .katex { font-size: 1.06em; }
+#title-slide { padding-top: 170px; }
+#title-slide .subtitle { margin-top: 0.8em; color: #52717d; font-size: 1.1em; }
+#title-slide .quarto-title-author-name { margin-top: 1.7em; font-size: 0.8em; }
+.small { font-size: 0.79em; }
+
+/* Give operation names room; numeric columns need less width. */
+.reveal .timing-detail col:first-child { width: 46% !important; }
+.reveal .timing-detail col:not(:first-child) { width: 13.5% !important; }
