@@ -8,7 +8,7 @@ Code-as-World predictor adapter, conformal calibration, Gatekeeper controller,
 tests, calibration data, diagrams, and Quarto slides. It uses Python 3.12 and `uv`.
 
 ```bash
-git clone --branch codex/mujoco-predictive-safety https://github.com/Vikia-Zhao/ROB535-proj.git
+git clone --branch kaleb https://github.com/Vikia-Zhao/ROB535-proj.git
 cd ROB535-proj/pred-safety-autdrive
 uv sync --frozen
 uv run autodrive demo

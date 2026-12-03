@@ -13,7 +13,7 @@ The ego stays in its lane, slows or stops upstream, and resumes after the crossi
 Python 3.12 is selected by `.python-version`; dependencies are pinned in `uv.lock`.
 
 ```bash
-git clone --branch codex/mujoco-predictive-safety https://github.com/Vikia-Zhao/ROB535-proj.git
+git clone --branch kaleb https://github.com/Vikia-Zhao/ROB535-proj.git
 cd ROB535-proj/pred-safety-autdrive
 uv sync --frozen
 uv run autodrive demo --render
