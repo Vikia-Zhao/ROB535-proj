@@ -126,12 +126,6 @@ def image(x, y, w, h, path, crop=None):
     ax.imshow(im, extent=(x, x + w, y + h, y), aspect="auto", zorder=1)
 
 
-def box(x, y, w, h, title, subtitle, fill, size=30):
-    rect(x, y, w, h, fill, NAVY, 1.4)
-    text(x + w / 2, y + 16, title, size, NAVY, "bold", SANS, ha="center")
-    text(x + w / 2, y + 62, subtitle, 28, INK, family=SANS, ha="center")
-
-
 def check_bottom(actual, limit, name):
     if actual > limit:
         raise ValueError(f"{name} overflows by {actual-limit:.1f} points")
@@ -317,7 +311,7 @@ text(116, 2182, "Traffic prediction follows Predictive Semantic Safety [1]; Gate
 pxs = [116, 579, 1042, 1505, 1968]
 pw, py, ph = 424, 2240, 482
 for i, (x, title, fill) in enumerate(zip(pxs,
-    ["Observe", "Predict behavior", "Roll out motion", "Build occupancy", "Verify and execute"],
+    ["Observe", "Predict behavior", "Predict positions", "Build occupancy", "Verify and execute"],
     ["#f3f5f7", "#eaf5fa", "#eaf5fa", "#f3edf7", "#eef5ee"], strict=True)):
     rect(x, py, pw, ph, fill, "#b6c2cc", 1.4)
     text(x + 16, py + 18, f"{i+1}. {title}", 29, NAVY, "bold", SANS)
@@ -355,7 +349,7 @@ car(1675, 2390, "#b17bd3", 76, 32)
 text(1717, 2330, "At one future time", 23, PURPLE, ha="center")
 text(1521, 2495, r"$r=d+q\sigma,\quad C=\mu+[-r,r]$", 26, NAVY)
 text(1521, 2540, r"$O=(C\cap K)\oplus F$", 31, PURPLE)
-para(1521, 2585, "r: center-region half-widths. K: route/speed support. F: car body. ⊕ adds the body at every center. O: occupied region.",
+para(1521, 2585, "C: possible centers; r: half-widths. K: centers allowed by route/speed limits. F: car body. ⊕ adds F at each center. O: occupied area.",
      390, size=23, leading=28)
 # 5: no VLM judgment of safety; Gatekeeper checks candidates against these sets.
 road(1984, 2320, 392, 160)

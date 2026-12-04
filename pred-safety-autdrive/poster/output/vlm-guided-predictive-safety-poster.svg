@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-04T00:16:50.078155</dc:date>
+    <dc:date>2026-12-04T00:19:10.528605</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -4679,7 +4679,7 @@ z
     <text style="fill: #00274c; font: 700 29px 'DejaVu Sans'; text-anchor: start" x="595" y="2280.035469" transform="rotate(-0 595 2280.035469)">2. Predict behavior</text>
    </g>
    <g id="text_89">
-    <text style="fill: #00274c; font: 700 29px 'DejaVu Sans'; text-anchor: start" x="1058" y="2280.035469" transform="rotate(-0 1058 2280.035469)">3. Roll out motion</text>
+    <text style="fill: #00274c; font: 700 29px 'DejaVu Sans'; text-anchor: start" x="1058" y="2280.035469" transform="rotate(-0 1058 2280.035469)">3. Predict positions</text>
    </g>
    <g id="text_90">
     <text style="fill: #00274c; font: 700 29px 'DejaVu Sans'; text-anchor: start" x="1521" y="2280.035469" transform="rotate(-0 1521 2280.035469)">4. Build occupancy</text>
@@ -5032,196 +5032,199 @@ z
     </g>
    </g>
    <g id="text_119">
-    <text style="fill: #16242e; font: 23px 'DejaVu Serif'; text-anchor: start" x="1521" y="2602.476406" transform="rotate(-0 1521 2602.476406)">r: center-region half-widths. K:</text>
+    <text style="fill: #16242e; font: 23px 'DejaVu Serif'; text-anchor: start" x="1521" y="2602.476406" transform="rotate(-0 1521 2602.476406)">C: possible centers; r:</text>
    </g>
    <g id="text_120">
-    <text style="fill: #16242e; font: 23px 'DejaVu Serif'; text-anchor: start" x="1521" y="2630.476406" transform="rotate(-0 1521 2630.476406)">route/speed support. F: car body.</text>
+    <text style="fill: #16242e; font: 23px 'DejaVu Serif'; text-anchor: start" x="1521" y="2630.476406" transform="rotate(-0 1521 2630.476406)">half-widths. K: centers allowed</text>
    </g>
    <g id="text_121">
-    <text style="fill: #16242e; font: 23px 'DejaVu Serif'; text-anchor: start" x="1521" y="2658.476406" transform="rotate(-0 1521 2658.476406)">⊕ adds the body at every center.</text>
+    <text style="fill: #16242e; font: 23px 'DejaVu Serif'; text-anchor: start" x="1521" y="2658.476406" transform="rotate(-0 1521 2658.476406)">by route/speed limits. F: car</text>
    </g>
    <g id="text_122">
-    <text style="fill: #16242e; font: 23px 'DejaVu Serif'; text-anchor: start" x="1521" y="2686.476406" transform="rotate(-0 1521 2686.476406)">O: occupied region.</text>
+    <text style="fill: #16242e; font: 23px 'DejaVu Serif'; text-anchor: start" x="1521" y="2686.476406" transform="rotate(-0 1521 2686.476406)">body. ⊕ adds F at each center. O:</text>
    </g>
    <g id="text_123">
-    <text style="fill: #bf443b; font: 24px 'DejaVu Serif'; text-anchor: start" x="2150" y="2349.895" transform="rotate(-0 2150 2349.895)">reject</text>
+    <text style="fill: #16242e; font: 23px 'DejaVu Serif'; text-anchor: start" x="1521" y="2714.476406" transform="rotate(-0 1521 2714.476406)">occupied area.</text>
    </g>
    <g id="text_124">
-    <text style="fill: #18804e; font: 23px 'DejaVu Serif'; text-anchor: start" x="2135" y="2469.476406" transform="rotate(-0 2135 2469.476406)">backup</text>
+    <text style="fill: #bf443b; font: 24px 'DejaVu Serif'; text-anchor: start" x="2150" y="2349.895" transform="rotate(-0 2150 2349.895)">reject</text>
    </g>
    <g id="text_125">
-    <text style="fill: #16242e; font: 25px 'DejaVu Serif'; text-anchor: start" x="1984" y="2513.996094" transform="rotate(-0 1984 2513.996094)">Our car's state + policies +</text>
+    <text style="fill: #18804e; font: 23px 'DejaVu Serif'; text-anchor: start" x="2135" y="2469.476406" transform="rotate(-0 2135 2469.476406)">backup</text>
    </g>
    <g id="text_126">
-    <text style="fill: #16242e; font: 25px 'DejaVu Serif'; text-anchor: start" x="1984" y="2545.996094" transform="rotate(-0 1984 2545.996094)">occupancy → test candidates</text>
+    <text style="fill: #16242e; font: 25px 'DejaVu Serif'; text-anchor: start" x="1984" y="2513.996094" transform="rotate(-0 1984 2513.996094)">Our car's state + policies +</text>
    </g>
    <g id="text_127">
-    <text style="fill: #16242e; font: 25px 'DejaVu Serif'; text-anchor: start" x="1984" y="2577.996094" transform="rotate(-0 1984 2577.996094)">and require entry into B.</text>
+    <text style="fill: #16242e; font: 25px 'DejaVu Serif'; text-anchor: start" x="1984" y="2545.996094" transform="rotate(-0 1984 2545.996094)">occupancy → test candidates</text>
    </g>
    <g id="text_128">
-    <text style="fill: #16242e; font: 25px 'DejaVu Serif'; text-anchor: start" x="1984" y="2609.996094" transform="rotate(-0 1984 2609.996094)">Execute the committed plan.</text>
+    <text style="fill: #16242e; font: 25px 'DejaVu Serif'; text-anchor: start" x="1984" y="2577.996094" transform="rotate(-0 1984 2577.996094)">and require entry into B.</text>
    </g>
    <g id="text_129">
-    <text style="fill: #18804e; font: 700 23px 'DejaVu Serif'; text-anchor: start" x="1984" y="2692.476406" transform="rotate(-0 1984 2692.476406)">Output: acceleration, steering</text>
+    <text style="fill: #16242e; font: 25px 'DejaVu Serif'; text-anchor: start" x="1984" y="2609.996094" transform="rotate(-0 1984 2609.996094)">Execute the committed plan.</text>
    </g>
    <g id="text_130">
-    <text style="fill: #8653a2; font: 23px 'DejaVu Sans'; text-anchor: start" x="1521" y="2753.476406" transform="rotate(-0 1521 2753.476406)">↑ Calibration supplies q and σ</text>
+    <text style="fill: #18804e; font: 700 23px 'DejaVu Serif'; text-anchor: start" x="1984" y="2692.476406" transform="rotate(-0 1984 2692.476406)">Output: acceleration, steering</text>
    </g>
    <g id="text_131">
-    <text style="fill: #00274c; font: 26px 'DejaVu Serif'; text-anchor: middle" x="1160" y="2799.755938" transform="rotate(-0 1160 2799.755938)">Execute 0.2 s, observe again, and repeat. VLM events refresh every 8 s.</text>
+    <text style="fill: #8653a2; font: 23px 'DejaVu Sans'; text-anchor: start" x="1521" y="2753.476406" transform="rotate(-0 1521 2753.476406)">↑ Calibration supplies q and σ</text>
    </g>
    <g id="text_132">
-    <text style="fill: #52606b; font: 23px 'DejaVu Serif'; text-anchor: start" x="116" y="2832.476406" transform="rotate(-0 116 2832.476406)">Gatekeeper uses bicycle dynamics. Backup continuation assumes known traffic routes/speed bounds and no new cars; tracking margins are empirical.</text>
+    <text style="fill: #00274c; font: 26px 'DejaVu Serif'; text-anchor: middle" x="1160" y="2799.755938" transform="rotate(-0 1160 2799.755938)">Execute 0.2 s, observe again, and repeat. VLM events refresh every 8 s.</text>
    </g>
    <g id="text_133">
-    <text style="fill: #00274c; font: 700 29px 'DejaVu Serif'" transform="translate(59.002187 3317.823047) rotate(-90)">MuJoCo results</text>
+    <text style="fill: #52606b; font: 23px 'DejaVu Serif'; text-anchor: start" x="116" y="2832.476406" transform="rotate(-0 116 2832.476406)">Gatekeeper uses bicycle dynamics. Backup continuation assumes known traffic routes/speed bounds and no new cars; tracking margins are empirical.</text>
    </g>
    <g id="text_134">
-    <text style="fill: #00274c; font: 700 40px 'DejaVu Serif'; text-anchor: start" x="116" y="2914.39375" transform="rotate(-0 116 2914.39375)">Three driving tasks; three held-out tests per task</text>
+    <text style="fill: #00274c; font: 700 29px 'DejaVu Serif'" transform="translate(59.002187 3317.823047) rotate(-90)">MuJoCo results</text>
    </g>
    <g id="text_135">
-    <text style="fill: #52606b; font: 27px 'DejaVu Serif'; text-anchor: start" x="116" y="2959.515781" transform="rotate(-0 116 2959.515781)">Recorded MuJoCo scenes. Cyan is our car; labels identify the other vehicles. Outcomes use the full runs.</text>
+    <text style="fill: #00274c; font: 700 40px 'DejaVu Serif'; text-anchor: start" x="116" y="2914.39375" transform="rotate(-0 116 2914.39375)">Three driving tasks; three held-out tests per task</text>
    </g>
    <g id="text_136">
-    <text style="fill: #00274c; font: 700 33px 'DejaVu Serif'; text-anchor: middle" x="476" y="3011.074844" transform="rotate(-0 476 3011.074844)">Intersection</text>
+    <text style="fill: #52606b; font: 27px 'DejaVu Serif'; text-anchor: start" x="116" y="2959.515781" transform="rotate(-0 116 2959.515781)">Recorded MuJoCo scenes. Cyan is our car; labels identify the other vehicles. Outcomes use the full runs.</text>
    </g>
    <g id="text_137">
-    <text style="fill: #00274c; font: 26px 'DejaVu Serif'; text-anchor: middle" x="476" y="3291.869688" transform="rotate(-0 476 3291.869688)">Yield to crossing traffic  |  3/3 goals</text>
+    <text style="fill: #00274c; font: 700 33px 'DejaVu Serif'; text-anchor: middle" x="476" y="3011.074844" transform="rotate(-0 476 3011.074844)">Intersection</text>
    </g>
    <g id="text_138">
-    <text style="fill: #00274c; font: 700 33px 'DejaVu Serif'; text-anchor: middle" x="1252" y="3011.074844" transform="rotate(-0 1252 3011.074844)">Lane change</text>
+    <text style="fill: #00274c; font: 26px 'DejaVu Serif'; text-anchor: middle" x="476" y="3291.869688" transform="rotate(-0 476 3291.869688)">Yield to crossing traffic  |  3/3 goals</text>
    </g>
    <g id="text_139">
-    <text style="fill: #00274c; font: 26px 'DejaVu Serif'; text-anchor: middle" x="1252" y="3291.869688" transform="rotate(-0 1252 3291.869688)">Merge around a stopped car  |  2/3 goals</text>
+    <text style="fill: #00274c; font: 700 33px 'DejaVu Serif'; text-anchor: middle" x="1252" y="3011.074844" transform="rotate(-0 1252 3011.074844)">Lane change</text>
    </g>
    <g id="text_140">
-    <text style="fill: #00274c; font: 700 33px 'DejaVu Serif'; text-anchor: middle" x="2028" y="3011.074844" transform="rotate(-0 2028 3011.074844)">Overtaking</text>
+    <text style="fill: #00274c; font: 26px 'DejaVu Serif'; text-anchor: middle" x="1252" y="3291.869688" transform="rotate(-0 1252 3291.869688)">Merge around a stopped car  |  2/3 goals</text>
    </g>
    <g id="text_141">
-    <text style="fill: #00274c; font: 26px 'DejaVu Serif'; text-anchor: middle" x="2028" y="3291.869688" transform="rotate(-0 2028 3291.869688)">Pass and return to our lane  |  2/3 goals</text>
+    <text style="fill: #00274c; font: 700 33px 'DejaVu Serif'; text-anchor: middle" x="2028" y="3011.074844" transform="rotate(-0 2028 3011.074844)">Overtaking</text>
    </g>
    <g id="text_142">
-    <text style="fill: #00274c; font: 700 24px 'DejaVu Sans'; text-anchor: start" x="126" y="3356.23625" transform="rotate(-0 126 3356.23625)">Controller</text>
+    <text style="fill: #00274c; font: 26px 'DejaVu Serif'; text-anchor: middle" x="2028" y="3291.869688" transform="rotate(-0 2028 3291.869688)">Pass and return to our lane  |  2/3 goals</text>
    </g>
    <g id="text_143">
-    <text style="fill: #00274c; font: 700 24px 'DejaVu Sans'; text-anchor: middle" x="915" y="3356.23625" transform="rotate(-0 915 3356.23625)">Goals</text>
+    <text style="fill: #00274c; font: 700 24px 'DejaVu Sans'; text-anchor: start" x="126" y="3356.23625" transform="rotate(-0 126 3356.23625)">Controller</text>
    </g>
    <g id="text_144">
-    <text style="fill: #00274c; font: 700 24px 'DejaVu Sans'; text-anchor: middle" x="1110" y="3356.23625" transform="rotate(-0 1110 3356.23625)">Collisions</text>
+    <text style="fill: #00274c; font: 700 24px 'DejaVu Sans'; text-anchor: middle" x="915" y="3356.23625" transform="rotate(-0 915 3356.23625)">Goals</text>
    </g>
    <g id="text_145">
-    <text style="fill: #16242e; font: 25px 'DejaVu Sans'; text-anchor: start" x="126" y="3399.996094" transform="rotate(-0 126 3399.996094)">VLM + conformal + Gatekeeper</text>
+    <text style="fill: #00274c; font: 700 24px 'DejaVu Sans'; text-anchor: middle" x="1110" y="3356.23625" transform="rotate(-0 1110 3356.23625)">Collisions</text>
    </g>
    <g id="text_146">
-    <text style="fill: #00274c; font: 700 26px 'DejaVu Sans'; text-anchor: middle" x="915" y="3400.755938" transform="rotate(-0 915 3400.755938)">7/9</text>
+    <text style="fill: #16242e; font: 25px 'DejaVu Sans'; text-anchor: start" x="126" y="3399.996094" transform="rotate(-0 126 3399.996094)">VLM + conformal + Gatekeeper</text>
    </g>
    <g id="text_147">
-    <text style="fill: #00274c; font: 700 26px 'DejaVu Sans'; text-anchor: middle" x="1110" y="3400.755938" transform="rotate(-0 1110 3400.755938)">0</text>
+    <text style="fill: #00274c; font: 700 26px 'DejaVu Sans'; text-anchor: middle" x="915" y="3400.755938" transform="rotate(-0 915 3400.755938)">7/9</text>
    </g>
    <g id="text_148">
-    <text style="fill: #16242e; font: 25px 'DejaVu Sans'; text-anchor: start" x="126" y="3439.996094" transform="rotate(-0 126 3439.996094)">Velocity + conformal + Gatekeeper</text>
+    <text style="fill: #00274c; font: 700 26px 'DejaVu Sans'; text-anchor: middle" x="1110" y="3400.755938" transform="rotate(-0 1110 3400.755938)">0</text>
    </g>
    <g id="text_149">
-    <text style="fill: #00274c; font: 700 26px 'DejaVu Sans'; text-anchor: middle" x="915" y="3440.755938" transform="rotate(-0 915 3440.755938)">9/9</text>
+    <text style="fill: #16242e; font: 25px 'DejaVu Sans'; text-anchor: start" x="126" y="3439.996094" transform="rotate(-0 126 3439.996094)">Velocity + conformal + Gatekeeper</text>
    </g>
    <g id="text_150">
-    <text style="fill: #00274c; font: 700 26px 'DejaVu Sans'; text-anchor: middle" x="1110" y="3440.755938" transform="rotate(-0 1110 3440.755938)">0</text>
+    <text style="fill: #00274c; font: 700 26px 'DejaVu Sans'; text-anchor: middle" x="915" y="3440.755938" transform="rotate(-0 915 3440.755938)">9/9</text>
    </g>
    <g id="text_151">
-    <text style="fill: #16242e; font: 25px 'DejaVu Sans'; text-anchor: start" x="126" y="3479.996094" transform="rotate(-0 126 3479.996094)">Nominal (no safety filter)</text>
+    <text style="fill: #00274c; font: 700 26px 'DejaVu Sans'; text-anchor: middle" x="1110" y="3440.755938" transform="rotate(-0 1110 3440.755938)">0</text>
    </g>
    <g id="text_152">
-    <text style="fill: #00274c; font: 700 26px 'DejaVu Sans'; text-anchor: middle" x="915" y="3480.755938" transform="rotate(-0 915 3480.755938)">0/9</text>
+    <text style="fill: #16242e; font: 25px 'DejaVu Sans'; text-anchor: start" x="126" y="3479.996094" transform="rotate(-0 126 3479.996094)">Nominal (no safety filter)</text>
    </g>
    <g id="text_153">
-    <text style="fill: #00274c; font: 700 26px 'DejaVu Sans'; text-anchor: middle" x="1110" y="3480.755938" transform="rotate(-0 1110 3480.755938)">9</text>
+    <text style="fill: #00274c; font: 700 26px 'DejaVu Sans'; text-anchor: middle" x="915" y="3480.755938" transform="rotate(-0 915 3480.755938)">0/9</text>
    </g>
    <g id="text_154">
-    <text style="fill: #52606b; font: 23px 'DejaVu Serif'; text-anchor: start" x="116" y="3519.476406" transform="rotate(-0 116 3519.476406)">Per predictor/task: 4 training, 19 calibration, 3 test episodes.</text>
+    <text style="fill: #00274c; font: 700 26px 'DejaVu Sans'; text-anchor: middle" x="1110" y="3480.755938" transform="rotate(-0 1110 3480.755938)">9</text>
    </g>
    <g id="text_155">
-    <text style="fill: #16242e; font: 27px 'DejaVu Serif'; text-anchor: start" x="1280" y="3353.515781" transform="rotate(-0 1280 3353.515781)">Both calibrated controllers: 9/9 episodes covered; no lost valid continuation.</text>
+    <text style="fill: #52606b; font: 23px 'DejaVu Serif'; text-anchor: start" x="116" y="3519.476406" transform="rotate(-0 116 3519.476406)">Per predictor/task: 4 training, 19 calibration, 3 test episodes.</text>
    </g>
    <g id="text_156">
-    <text style="fill: #16242e; font: 27px 'DejaVu Serif'; text-anchor: start" x="1280" y="3387.515781" transform="rotate(-0 1280 3387.515781)">VLM failures: one lane-change deadlock; one overtaking timeout.</text>
+    <text style="fill: #16242e; font: 27px 'DejaVu Serif'; text-anchor: start" x="1280" y="3353.515781" transform="rotate(-0 1280 3353.515781)">Both calibrated controllers: 9/9 episodes covered; no lost valid continuation.</text>
    </g>
    <g id="text_157">
-    <text style="fill: #16242e; font: 27px 'DejaVu Serif'; text-anchor: start" x="1280" y="3421.515781" transform="rotate(-0 1280 3421.515781)">Traffic holds constant speed in these tests. The velocity baseline finishes more</text>
+    <text style="fill: #16242e; font: 27px 'DejaVu Serif'; text-anchor: start" x="1280" y="3387.515781" transform="rotate(-0 1280 3387.515781)">VLM failures: one lane-change deadlock; one overtaking timeout.</text>
    </g>
    <g id="text_158">
-    <text style="fill: #16242e; font: 27px 'DejaVu Serif'; text-anchor: start" x="1280" y="3455.515781" transform="rotate(-0 1280 3455.515781)">tasks; a VLM advantage is not demonstrated.</text>
+    <text style="fill: #16242e; font: 27px 'DejaVu Serif'; text-anchor: start" x="1280" y="3421.515781" transform="rotate(-0 1280 3421.515781)">Traffic holds constant speed in these tests. The velocity baseline finishes more</text>
    </g>
    <g id="text_159">
-    <text style="fill: #00274c; font: 700 29px 'DejaVu Serif'" transform="translate(59.002187 3802.892734) rotate(-90)">CARLA - planned</text>
+    <text style="fill: #16242e; font: 27px 'DejaVu Serif'; text-anchor: start" x="1280" y="3455.515781" transform="rotate(-0 1280 3455.515781)">tasks; a VLM advantage is not demonstrated.</text>
    </g>
    <g id="text_160">
-    <text style="fill: #00274c; font: 700 36px 'DejaVu Serif'; text-anchor: start" x="116" y="3597.354375" transform="rotate(-0 116 3597.354375)">CARLA integration and evaluation</text>
+    <text style="fill: #00274c; font: 700 29px 'DejaVu Serif'" transform="translate(59.002187 3802.892734) rotate(-90)">CARLA - planned</text>
    </g>
    <g id="text_161">
-    <text style="fill: #16242e; font: 27px 'DejaVu Serif'; text-anchor: start" x="116" y="3646.515781" transform="rotate(-0 116 3646.515781)">Connect camera and traffic measurements; recalibrate on CARLA episodes.</text>
+    <text style="fill: #00274c; font: 700 36px 'DejaVu Serif'; text-anchor: start" x="116" y="3597.354375" transform="rotate(-0 116 3597.354375)">CARLA integration and evaluation</text>
    </g>
    <g id="text_162">
-    <text style="fill: #16242e; font: 27px 'DejaVu Serif'; text-anchor: start" x="116" y="3680.515781" transform="rotate(-0 116 3680.515781)">Test braking and reactive traffic, with asynchronous prediction.</text>
+    <text style="fill: #16242e; font: 27px 'DejaVu Serif'; text-anchor: start" x="116" y="3646.515781" transform="rotate(-0 116 3646.515781)">Connect camera and traffic measurements; recalibrate on CARLA episodes.</text>
    </g>
    <g id="text_163">
-    <text style="fill: #16242e; font: 27px 'DejaVu Serif'; text-anchor: start" x="116" y="3714.515781" transform="rotate(-0 116 3714.515781)">Measure completion, collisions, coverage and latency.</text>
+    <text style="fill: #16242e; font: 27px 'DejaVu Serif'; text-anchor: start" x="116" y="3680.515781" transform="rotate(-0 116 3680.515781)">Test braking and reactive traffic, with asynchronous prediction.</text>
    </g>
    <g id="text_164">
-    <text style="fill: #00274c; font: 700 33px 'DejaVu Serif'; text-anchor: middle" x="1835" y="3615.074844" transform="rotate(-0 1835 3615.074844)">Reserved for CARLA results</text>
+    <text style="fill: #16242e; font: 27px 'DejaVu Serif'; text-anchor: start" x="116" y="3714.515781" transform="rotate(-0 116 3714.515781)">Measure completion, collisions, coverage and latency.</text>
    </g>
    <g id="text_165">
-    <text style="fill: #52606b; font: 25px 'DejaVu Serif'; text-anchor: middle" x="1835" y="3656.996094" transform="rotate(-0 1835 3656.996094)">Integration and evaluation are pending.</text>
+    <text style="fill: #00274c; font: 700 33px 'DejaVu Serif'; text-anchor: middle" x="1835" y="3615.074844" transform="rotate(-0 1835 3615.074844)">Reserved for CARLA results</text>
    </g>
    <g id="text_166">
-    <text style="fill: #16242e; font: 25px 'DejaVu Serif'; text-anchor: start" x="1280" y="3708.996094" transform="rotate(-0 1280 3708.996094)">MuJoCo timing: VLM 4.13 s/call (36 GPU calls, RTX 4060 Laptop); verification 0.20</text>
+    <text style="fill: #52606b; font: 25px 'DejaVu Serif'; text-anchor: middle" x="1835" y="3656.996094" transform="rotate(-0 1835 3656.996094)">Integration and evaluation are pending.</text>
    </g>
    <g id="text_167">
-    <text style="fill: #16242e; font: 25px 'DejaVu Serif'; text-anchor: start" x="1280" y="3737.996094" transform="rotate(-0 1280 3737.996094)">ms/candidate (CPU). Simulation pauses during VLM inference; operation is not real</text>
+    <text style="fill: #16242e; font: 25px 'DejaVu Serif'; text-anchor: start" x="1280" y="3708.996094" transform="rotate(-0 1280 3708.996094)">MuJoCo timing: VLM 4.13 s/call (36 GPU calls, RTX 4060 Laptop); verification 0.20</text>
    </g>
    <g id="text_168">
-    <text style="fill: #16242e; font: 25px 'DejaVu Serif'; text-anchor: start" x="1280" y="3766.996094" transform="rotate(-0 1280 3766.996094)">time.</text>
+    <text style="fill: #16242e; font: 25px 'DejaVu Serif'; text-anchor: start" x="1280" y="3737.996094" transform="rotate(-0 1280 3737.996094)">ms/candidate (CPU). Simulation pauses during VLM inference; operation is not real</text>
    </g>
    <g id="text_169">
+    <text style="fill: #16242e; font: 25px 'DejaVu Serif'; text-anchor: start" x="1280" y="3766.996094" transform="rotate(-0 1280 3766.996094)">time.</text>
+   </g>
+   <g id="text_170">
     <a xlink:href="https://arxiv.org/abs/2609.34356">
      <text style="fill: #16242e; font: 23px 'DejaVu Serif'; text-anchor: start" x="116" y="3850.476406" transform="rotate(-0 116 3850.476406)">[1] Kim et al. Predictive Semantic Safety: From Visual Physical Reasoning to Safety-Critical</text>
     </a>
    </g>
-   <g id="text_170">
+   <g id="text_171">
     <a xlink:href="https://arxiv.org/abs/2609.34356">
      <text style="fill: #16242e; font: 23px 'DejaVu Serif'; text-anchor: start" x="116" y="3879.476406" transform="rotate(-0 116 3879.476406)">Control. arXiv:2609.34356, 2026.</text>
     </a>
    </g>
-   <g id="text_171">
+   <g id="text_172">
     <a xlink:href="https://arxiv.org/abs/2211.14361">
      <text style="fill: #16242e; font: 23px 'DejaVu Serif'; text-anchor: start" x="116" y="3921.476406" transform="rotate(-0 116 3921.476406)">[2] Agrawal, Chen &amp; Panagou. Gatekeeper: Online Safety Verification and Control for</text>
     </a>
    </g>
-   <g id="text_172">
+   <g id="text_173">
     <a xlink:href="https://arxiv.org/abs/2211.14361">
      <text style="fill: #16242e; font: 23px 'DejaVu Serif'; text-anchor: start" x="116" y="3950.476406" transform="rotate(-0 116 3950.476406)">Nonlinear Systems in Dynamic Environments. IEEE T-RO, 2024.</text>
     </a>
    </g>
-   <g id="text_173">
+   <g id="text_174">
     <a xlink:href="https://arxiv.org/abs/2107.07511">
      <text style="fill: #16242e; font: 23px 'DejaVu Serif'; text-anchor: start" x="1280" y="3850.476406" transform="rotate(-0 1280 3850.476406)">[3] Angelopoulos &amp; Bates. A Gentle Introduction to Conformal Prediction and</text>
     </a>
    </g>
-   <g id="text_174">
+   <g id="text_175">
     <a xlink:href="https://arxiv.org/abs/2107.07511">
      <text style="fill: #16242e; font: 23px 'DejaVu Serif'; text-anchor: start" x="1280" y="3879.476406" transform="rotate(-0 1280 3879.476406)">Distribution-Free Uncertainty Quantification. arXiv:2107.07511, 2021.</text>
     </a>
    </g>
-   <g id="text_175">
+   <g id="text_176">
     <a xlink:href="https://arxiv.org/abs/2608.27549">
      <text style="fill: #16242e; font: 23px 'DejaVu Serif'; text-anchor: start" x="1280" y="3921.476406" transform="rotate(-0 1280 3921.476406)">[4] MirroS Team. Code as Worlds: Agentic Discovery of Executable World Representations for</text>
     </a>
    </g>
-   <g id="text_176">
+   <g id="text_177">
     <a xlink:href="https://arxiv.org/abs/2608.27549">
      <text style="fill: #16242e; font: 23px 'DejaVu Serif'; text-anchor: start" x="1280" y="3950.476406" transform="rotate(-0 1280 3950.476406)">Physical Reasoning. arXiv:2608.27549, 2026.</text>
     </a>
    </g>
-   <g id="text_177">
+   <g id="text_178">
     <a xlink:href="https://github.com/Vikia-Zhao/ROB535-proj/tree/kaleb/pred-safety-autdrive">
      <text style="fill: #00274c; font: 26px 'DejaVu Sans'; text-anchor: start" x="116" y="4009.755938" transform="rotate(-0 116 4009.755938)">Code and recorded results: github.com/Vikia-Zhao/ROB535-proj/tree/kaleb/pred-safety-autdrive</text>
     </a>
