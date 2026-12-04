@@ -74,16 +74,16 @@ label the rejected, committed, and earlier valid candidates. The description
 uses the paper's nominal construction (Definitions 5–8), without presenting its
 robust theorem. The schematic uses position and velocity,
 not a claim that an arbitrary stopped car is safe in moving traffic. Conformal
-prediction starts with its purpose: size an uncertainty region using past
-forecast errors. A labeled, illustrative one-coordinate example compares a
-10 m forecast with an 11.2 m observation and uses a 1 m training scale. It
-then defines R_i as one maximum scaled error for an entire calibration episode,
-selects q as the largest of 19 episode scores for the implemented 95% target,
-and adds q times the training scales around a new predicted center. The
-finite-sample rank is `ceil((19 + 1) * 0.95) = 19`; selecting the largest score
-is specific to this calibration size and target. The implemented error is the scaled 2D Euclidean norm over every car, issued
-forecast and future step. The numerical example is explanatory, not a recorded
-measurement. The rectangle is a center region, not the physical car footprint.
+prediction starts with its purpose: form prediction regions with a chosen
+coverage level. The preliminaries use a general calibration sample size n and
+miscoverage level alpha, without experiment-specific values or numerical toy
+examples. They compare a prediction and observation at the same future time,
+define R_i as the maximum scaled error across a complete driving episode, and
+select the finite-sample order statistic at rank ceil((n+1)(1-alpha)); q is
+infinite if that rank exceeds n. The predicted center is expanded by q times
+the training scales. The implemented error is the scaled 2D Euclidean norm over
+every car, issued forecast and future step. Calibration counts are reported in
+the results section. The rectangle is a center region, not the car footprint.
 The method has five illustrated steps with explicit observations, VLM outputs,
 motion forecasts, occupied regions and executed commands.
 
