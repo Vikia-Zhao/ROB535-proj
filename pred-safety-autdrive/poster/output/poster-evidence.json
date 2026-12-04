@@ -1,0 +1,37 @@
+{
+  "size_inches": [
+    34,
+    56
+  ],
+  "pdf_points": [
+    2448,
+    4032
+  ],
+  "reference": "Eclares_Poster_ICRA_2024_Final.pdf",
+  "results_source": "data/maneuvers/summary.json",
+  "counts": {
+    "code-as-world": {
+      "goals": 7,
+      "collisions": 0,
+      "lost": 0,
+      "covered": 9
+    },
+    "constant-velocity": {
+      "goals": 9,
+      "collisions": 0,
+      "lost": 0,
+      "covered": 9
+    },
+    "nominal": {
+      "goals": 0,
+      "collisions": 9,
+      "lost": 0,
+      "covered": 0
+    }
+  },
+  "fresh_vlm_calls": 36,
+  "mean_vlm_seconds": 4.126413908473397,
+  "mean_candidate_check_ms": 0.19928042943599322,
+  "carla_status": "planned; no CARLA results reported",
+  "scope": "PSS event-to-occupancy pipeline with Gatekeeper, not the PSS backup-CBF filter"
+}
