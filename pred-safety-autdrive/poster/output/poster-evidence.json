@@ -7,6 +7,7 @@
     2448,
     4032
   ],
+  "objective": "Leverage the predictive capabilities of VLMs for autonomous driving while ensuring safety under prediction uncertainty",
   "reference": "Eclares_Poster_ICRA_2024_Final.pdf",
   "results_source": "data/maneuvers/summary.json",
   "counts": {
@@ -33,5 +34,19 @@
   "mean_vlm_seconds": 4.126413908473397,
   "mean_candidate_check_ms": 0.19928042943599322,
   "carla_status": "planned; no CARLA results reported",
-  "scope": "PSS event-to-occupancy pipeline with Gatekeeper, not the PSS backup-CBF filter"
+  "scope": "PSS event-to-occupancy pipeline with Gatekeeper, not the PSS backup-CBF filter",
+  "method_example": {
+    "source": "data/maneuvers/lane_change/23000/code-as-world/model-responses.json",
+    "cache_key": "e8c05297743f379679b7be3ee0c950c0fb4d64c38037af7dab6468570c99fba1",
+    "actor": "approaching_car",
+    "action": "continue",
+    "target_speed_mps": 10.17,
+    "delay_seconds": 0.0
+  },
+  "illustrations": [
+    "motivation",
+    "Gatekeeper",
+    "sorted calibration scores",
+    "method panels 3-5"
+  ]
 }

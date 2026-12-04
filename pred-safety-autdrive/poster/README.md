@@ -29,18 +29,37 @@ spacing across SVG renderers.
 ## Evidence and scope
 
 - Outcome counts: `data/maneuvers/summary.json` (27 bicycle-model runs).
-- Images: first-test frames in `slides/assets/maneuvers/*-code-as-world.jpg`.
+- Results images: the **current MuJoCo scene** cropped from first-test frames in
+  `slides/assets/maneuvers/*-code-as-world-labeled.jpg`. These show physical cars,
+  with labels identifying our car and both traffic cars. The videos separately
+  show forecasts at +1, +2 and +3 seconds.
+- Method input image: `assets/vlm-input-lane-change.png`, copied unchanged from
+  the model cache for lane-change seed 23000 at simulation time 0. The example
+  output is the passing car's recorded `continue`, 10.17 m/s, 0 s response in
+  `data/maneuvers/lane_change/23000/code-as-world/model-responses.json`.
 - GPU timing: 36 unique non-cache-hit test responses under
   `data/maneuvers/*/23*/code-as-world/model-responses.json`.
 - CPU verification timing: `data/maneuvers/control-profile.json`.
 - Calibration and occupancy: `src/pred_safety_autdrive/maneuvers/calibration.py`.
 - VLM prompt and motion forecasts: `src/pred_safety_autdrive/maneuvers/prediction.py`.
 
+The objective uses the user's supplied wording exactly. The motivation contrasts
+a current observation with possible future traffic positions. Gatekeeper defines
+the nominal policy, backup policy, invariant backup set, candidate trajectory and
+committed trajectory before stating the acceptance conditions. Conformal
+prediction is organized as score, calibration threshold and prediction region.
+The method has five illustrated steps with explicit observations, VLM outputs,
+motion forecasts, occupied regions and executed commands.
+
 The poster presents the implemented PSS-style event-to-motion-to-occupancy
 pipeline with Gatekeeper as the safety filter. It does not claim to implement
-PSS's backup-CBF optimization. The Gatekeeper plot and the small occupancy
-construction diagram are explanatory illustrations, not recorded trajectories.
-The three MuJoCo scene images and outcome counts are recorded evidence.
+PSS's backup-CBF optimization. Motivation, Gatekeeper, sorted calibration scores
+and method panels 3-5 are explanatory illustrations, not measured trajectories
+or calibration values. The Gatekeeper backup-set condition is the nominal
+invariance requirement; empirical tracking margins do not establish the paper's
+robust theorem. Conformal coverage is joint over sampled positions in one new
+episode, marginal over exchangeable calibration/test episodes, not collision
+probability. The three MuJoCo scene images and outcome counts are recorded evidence.
 CARLA integration/evaluation is explicitly planned; its results panel is reserved.
 
 All modifications for this artifact belong to the `kaleb` branch. No runtime
