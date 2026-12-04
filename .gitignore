@@ -221,3 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- carla_safety pipeline: large regenerable artifacts ---
+data/recordings/
+data/closed_loop/**/video.mp4
+data/closed_loop_smoke/
+outputs/run_*/closed_loop/**/video.mp4
+*.mp4

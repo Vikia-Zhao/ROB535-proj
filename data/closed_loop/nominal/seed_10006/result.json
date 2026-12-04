@@ -1,0 +1,34 @@
+{
+ "seed": 10006,
+ "controller": "nominal",
+ "predictor": null,
+ "collision": true,
+ "collision_sensor": true,
+ "collision_box_overlap": false,
+ "sensor_events": [
+  {
+   "time": 5.65,
+   "with": [
+    "walker.pedestrian.0045"
+   ]
+  }
+ ],
+ "goal_reached": false,
+ "certificate_lost": false,
+ "min_clearance_m": 0.21662691535806433,
+ "time_to_goal": null,
+ "final_x_m": 46.14811887268293,
+ "statuses": {
+  "NOMINAL": 29
+ },
+ "labels": [
+  "proceed",
+  "yield",
+  "cross",
+  "stand",
+  "along",
+  "along"
+ ],
+ "wall_time_s": 7.639460563659668,
+ "ego_mode": "physics"
+}

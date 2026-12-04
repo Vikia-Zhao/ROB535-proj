@@ -1,0 +1,33 @@
+{
+ "seed": 10000,
+ "controller": "nominal",
+ "predictor": null,
+ "collision": true,
+ "collision_sensor": true,
+ "collision_box_overlap": true,
+ "sensor_events": [
+  {
+   "time": 4.25,
+   "with": [
+    "vehicle.dodge.charger"
+   ]
+  }
+ ],
+ "goal_reached": false,
+ "certificate_lost": false,
+ "min_clearance_m": -0.06565083782340775,
+ "time_to_goal": null,
+ "final_x_m": 34.01646582927955,
+ "statuses": {
+  "NOMINAL": 22
+ },
+ "labels": [
+  "yield",
+  "yield",
+  "cross",
+  "jaywalk",
+  "along"
+ ],
+ "wall_time_s": 7.110019207000732,
+ "ego_mode": "physics"
+}

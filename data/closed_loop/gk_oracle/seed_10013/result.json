@@ -1,0 +1,27 @@
+{
+ "seed": 10013,
+ "controller": "gatekeeper",
+ "predictor": "oracle",
+ "collision": false,
+ "collision_sensor": false,
+ "collision_box_overlap": false,
+ "sensor_events": [],
+ "goal_reached": true,
+ "certificate_lost": false,
+ "min_clearance_m": 1.4987297350191682,
+ "time_to_goal": 31.400000000000002,
+ "final_x_m": 95.13253510787054,
+ "statuses": {
+  "COMMIT": 81,
+  "RETAIN_BACKUP": 53,
+  "HOLD_TERMINAL": 23
+ },
+ "labels": [
+  "yield",
+  "yield",
+  "pause",
+  "jaywalk"
+ ],
+ "wall_time_s": 30.205804347991943,
+ "ego_mode": "physics"
+}

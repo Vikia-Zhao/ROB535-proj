@@ -1,0 +1,27 @@
+{
+ "seed": 10004,
+ "controller": "gatekeeper",
+ "predictor": "semantic",
+ "collision": false,
+ "collision_sensor": false,
+ "collision_box_overlap": false,
+ "sensor_events": [],
+ "goal_reached": true,
+ "certificate_lost": false,
+ "min_clearance_m": 1.499118001639463,
+ "time_to_goal": 18.1,
+ "final_x_m": 95.1806837924203,
+ "statuses": {
+  "COMMIT": 75,
+  "RETAIN_BACKUP": 16
+ },
+ "labels": [
+  "proceed",
+  "yield",
+  "cross",
+  "jaywalk",
+  "along"
+ ],
+ "wall_time_s": 18.669222831726074,
+ "ego_mode": "physics"
+}

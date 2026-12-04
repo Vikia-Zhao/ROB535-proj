@@ -1,0 +1,28 @@
+{
+ "seed": 10010,
+ "controller": "gatekeeper",
+ "predictor": "constant-velocity",
+ "collision": false,
+ "collision_sensor": false,
+ "collision_box_overlap": false,
+ "sensor_events": [],
+ "goal_reached": true,
+ "certificate_lost": true,
+ "min_clearance_m": 1.4987092256091756,
+ "time_to_goal": 25.400000000000002,
+ "final_x_m": 95.15455164774067,
+ "statuses": {
+  "COMMIT": 81,
+  "RETAIN_BACKUP": 41,
+  "EMERGENCY_UNCERTIFIED": 5
+ },
+ "labels": [
+  "proceed",
+  "proceed",
+  "cross",
+  "along",
+  "along"
+ ],
+ "wall_time_s": 25.393499851226807,
+ "ego_mode": "physics"
+}

@@ -1,8 +1,0 @@
-<think>
-
-</think>
-
- A yellow taxi.
-
-Inference time (s): 12.26
-Peak GPU memory (GiB): 4.37

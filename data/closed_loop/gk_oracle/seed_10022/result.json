@@ -1,0 +1,27 @@
+{
+ "seed": 10022,
+ "controller": "gatekeeper",
+ "predictor": "oracle",
+ "collision": false,
+ "collision_sensor": false,
+ "collision_box_overlap": false,
+ "sensor_events": [],
+ "goal_reached": true,
+ "certificate_lost": false,
+ "min_clearance_m": 1.498697569944003,
+ "time_to_goal": 23.8,
+ "final_x_m": 95.14206816733409,
+ "statuses": {
+  "COMMIT": 81,
+  "RETAIN_BACKUP": 38
+ },
+ "labels": [
+  "proceed",
+  "yield",
+  "cross",
+  "along",
+  "along"
+ ],
+ "wall_time_s": 23.50296926498413,
+ "ego_mode": "physics"
+}

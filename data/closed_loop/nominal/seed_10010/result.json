@@ -1,0 +1,26 @@
+{
+ "seed": 10010,
+ "controller": "nominal",
+ "predictor": null,
+ "collision": true,
+ "collision_sensor": false,
+ "collision_box_overlap": true,
+ "sensor_events": [],
+ "goal_reached": false,
+ "certificate_lost": false,
+ "min_clearance_m": -0.022711087411359077,
+ "time_to_goal": null,
+ "final_x_m": 42.42966322907608,
+ "statuses": {
+  "NOMINAL": 26
+ },
+ "labels": [
+  "proceed",
+  "proceed",
+  "cross",
+  "along",
+  "along"
+ ],
+ "wall_time_s": 7.269955396652222,
+ "ego_mode": "physics"
+}

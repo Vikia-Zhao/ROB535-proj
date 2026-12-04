@@ -1,0 +1,76 @@
+{
+  "vlm:json_annot": {
+    "q": 1.676073272484019,
+    "test_coverage": 0.9333333333333333,
+    "n_test": 30,
+    "cal_scores": [
+      1.1217652212977436,
+      1.676073272484019,
+      1.0780792907790786,
+      1.3291709049761342,
+      1.0977765810589286,
+      1.3306522397889726,
+      1.1779315167691764,
+      1.2551475558791503,
+      1.1173098047425578,
+      1.2174676507518571,
+      0.8755107966027823,
+      1.0330665140254172,
+      1.3954949478344203,
+      1.0182557997153932,
+      1.2136681517525167,
+      1.2899535037736154,
+      1.3591815475592857
+    ],
+    "displacement": {
+      "forecast_failures": 0,
+      "vehicle": {
+        "ADE": 0.7470319816489286,
+        "FDE@1s": 0.1260859334005413,
+        "FDE@3s": 0.814800948169056,
+        "FDE@5s": 1.973527205124433
+      },
+      "pedestrian": {
+        "ADE": 0.5872082123806217,
+        "FDE@1s": 0.23304749452983534,
+        "FDE@3s": 0.6844488750873371,
+        "FDE@5s": 1.1573752057647273
+      }
+    },
+    "behavior": {
+      "queries": 1080,
+      "invalid_rate": 0.0,
+      "accuracy": {
+        "crosswalk_ped": 0.4925925925925926,
+        "lead": 0.8685185185185185,
+        "oncoming": 0.775,
+        "other_ped": 0.6535947712418301,
+        "all": 0.6868846694796061
+      },
+      "confusion": {
+        "crosswalk_ped:along->along": 388,
+        "crosswalk_ped:along->cross": 8,
+        "crosswalk_ped:cross->along": 63,
+        "crosswalk_ped:cross->cross": 141,
+        "crosswalk_ped:stand->along": 438,
+        "crosswalk_ped:stand->cross": 39,
+        "crosswalk_ped:stand->stand": 3,
+        "lead:proceed->proceed": 894,
+        "lead:proceed->yield": 40,
+        "lead:yield->proceed": 102,
+        "lead:yield->yield": 44,
+        "oncoming:proceed->proceed": 826,
+        "oncoming:proceed->yield": 1,
+        "oncoming:yield->proceed": 242,
+        "oncoming:yield->yield": 11,
+        "other_ped:along->along": 1575,
+        "other_ped:along->cross": 9,
+        "other_ped:cross->along": 154,
+        "other_ped:cross->cross": 25,
+        "other_ped:stand->along": 680,
+        "other_ped:stand->cross": 5
+      }
+    },
+    "seconds": 5.186670541763306
+  }
+}
