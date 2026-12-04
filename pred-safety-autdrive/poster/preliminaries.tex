@@ -1,0 +1,50 @@
+\documentclass{article}
+\usepackage[paperwidth=2276bp,paperheight=748bp,margin=0bp]{geometry}
+\input{panel_style.tex}
+\begin{document}
+\null
+\begin{tikzpicture}[remember picture,overlay]
+\begin{scope}[shift={(current page.north west)},x=1bp,y=-1bp]
+\node[title] at (0,0) {Gatekeeper [2]};
+\node[anchor=north east] at (1100,5) {Unperturbed case};
+\node[prose] at (0,66) {$\pi_N$: tracks the planner's nominal (desired) trajectory.};
+\node[prose] at (0,110) {$\pi_B$: backup policy that drives toward a backup set.};
+\node[prose] at (0,169) {Backup set $\mathcal B(t)\subseteq\mathcal S(t)$: invariant under $\pi_B$.};
+\node[anchor=north] at (550,216) {$\displaystyle
+ x_B(t)\in\mathcal B(t)\;\Longrightarrow\;x_B(s)\in\mathcal B(s)\quad\forall s\ge t.
+$};
+\node[prose] at (0,263) {$x_B$: state evolving under $\pi_B$; $\mathcal S$: safe states.};
+\node[prose] at (0,323) {Candidate $x^\tau$: simulate from the current state ($s=0$).};
+\node[anchor=north] at (550,369) {$\displaystyle
+ u^\tau(s)=\begin{cases}
+ \pi_N(s,x^\tau(s)),&0\le s<\tau,\\
+ \pi_B(s,x^\tau(s)),&s\ge\tau.
+ \end{cases}
+$};
+\node[prose] at (0,478) {Check until $T=\tau+T_B$; $T_B$ is the backup duration:};
+\node[anchor=north] at (550,526) {$\displaystyle
+ x^\tau(s)\in\mathcal S(s),\quad u^\tau(s)\in\mathcal U\quad\forall s\in[0,T],
+$};
+\node[anchor=north] at (550,572) {$\displaystyle x^\tau(T)\in\mathcal B(T).$};
+\node[prose] at (0,619) {$\tau$: switch delay; $\mathcal U$: allowed controls; $u^\tau$: input.};
+\node[prose,text width=1100bp] at (0,671) {Commit the valid candidate with the latest tested $\tau$. If none passes, continue the previous committed trajectory.};
+
+\begin{scope}[shift={(1164,0)}]
+\node[title] at (0,0) {Conformal prediction [3]};
+\node[prose] at (0,66) {1. Score each held-out calibration episode $i$.};
+\node[anchor=north] at (556,116) {$\displaystyle
+ R_i=\max_a\left\|(p_{i,a}-\mu_{i,a})/\sigma_a\right\|_2.
+$};
+\node[prose,text width=1110bp] at (0,185) {$p$: true position; $\mu$: forecast mean; $\sigma$: positive coordinate scales fixed on training data. Divide coordinatewise. Index $a$ covers every car, forecast issue time and future step.};
+\node[prose] at (0,366) {2. Sort the $n$ scores; choose miscoverage level $\alpha$.};
+\node[anchor=north] at (556,416) {$\displaystyle
+ k=\left\lceil(n+1)(1-\alpha)\right\rceil,\qquad q=R_{(k)}.
+$};
+\node[prose] at (0,466) {Here $n=19$, $\alpha=0.05$: $q$ is the largest score.};
+\node[prose] at (0,524) {3. Place a region around each predicted car center.};
+\node[anchor=north] at (556,574) {$\displaystyle C_a=\mu_a+[-q\sigma_a,\,q\sigma_a].$};
+\node[prose,text width=1110bp] at (0,626) {Frozen predictor; independent episodes from one distribution: at least 95\% joint coverage of a new episode's sampled positions. This is not collision probability.};
+\end{scope}
+\end{scope}
+\end{tikzpicture}
+\end{document}

@@ -7,20 +7,23 @@ the archived bicycle-model experiment; no simulation or model inference runs.
 import base64
 import json
 from pathlib import Path
+import subprocess
+
+from latex_panels import compose_panels
 
 import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.font_manager import FontProperties, findfont
-from matplotlib.patches import Circle, FancyArrowPatch, PathPatch, Rectangle
-from matplotlib.path import Path as MplPath
+from matplotlib.patches import Circle, FancyArrowPatch, Rectangle
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "output"
 OUT.mkdir(exist_ok=True)
+(HERE / "review").mkdir(exist_ok=True)
 W, H = 2448, 4032  # PDF points: 34 x 56 in; reference has no rotation.
 NAVY = "#00274c"
 INK = "#16242e"
@@ -102,12 +105,6 @@ def arrow(x1, y1, x2, y2, color=NAVY, lw=3):
                                 mutation_scale=17, linewidth=lw, color=color))
 
 
-def curve(points, color, lw=4, style="-"):
-    codes = [MplPath.MOVETO] + [MplPath.CURVE4] * (len(points) - 1)
-    ax.add_patch(PathPatch(MplPath(points, codes), facecolor="none",
-                           edgecolor=color, linewidth=lw, linestyle=style))
-
-
 def section(y, bottom, name):
     rect(22, y, 58, bottom - y, YELLOW)
     label = text(51, (y + bottom) / 2, name, 29, NAVY, weight="bold", rotation=90, ha="center")
@@ -139,13 +136,6 @@ def car(x, y, color, length=76, width=35, outline=False):
     for wheel_x in (x + 10, x + length - 20):
         rect(wheel_x, y - 4, 13, 5, INK)
         rect(wheel_x, y + width - 1, 13, 5, INK)
-
-
-def road(x, y, w, h=150):
-    rect(x, y, w, h, "#f0f3f5")
-    line(x, y + h / 2, x + w, y + h / 2, "#b0bcc5", 2, "--")
-    line(x, y, x + w, y, "#b0bcc5", 1)
-    line(x, y + h, x + w, y + h, "#b0bcc5", 1)
 
 
 summary = json.loads((ROOT / "data/maneuvers/summary.json").read_text())
@@ -245,161 +235,9 @@ y = para(116, 840,
     "Control must account for errors in these predictions.", 2276, size=29, leading=36)
 check_bottom(y, 917, "motivation prediction requirement")
 
-# Gatekeeper definitions precede the illustration and the decision rule.
-section(940, 2080, "Preliminaries")
-heading(116, 966, "Gatekeeper [2]")
-text(116, 1025, r"$\dot{x}=f(x,u),\quad u\in\mathcal{U}$", 35, NAVY)
-para(116, 1076,
-     "x: our car's position, heading and speed; u: acceleration and steering. "
-     "f: bicycle dynamics; U: allowed inputs. S(t): road states whose car body "
-     "avoids predicted traffic occupancy at time t.",
-     1090, size=28, leading=35)
-text(116, 1190, r"Nominal policy $\pi_N$", 31, BLUE, "bold")
-text(116, 1234, "Tracks the intended driving maneuver; safety is not assumed.", 28)
-text(116, 1270, r"Backup policy $\pi_B$", 31, GREEN, "bold")
-text(116, 1314, "A prescribed recovery that reaches and remains in a backup set.", 28)
-text(116, 1354, r"Backup set $\mathcal{B}(t)$: states kept safe by $\pi_B$", 31, GREEN, "bold")
-text(665, 1397, r"$\mathcal{B}(t)\subseteq\mathcal{S}(t),\quad x(t)\in\mathcal{B}(t)$", 34, NAVY, ha="center")
-text(665, 1444, r"$\Longrightarrow\ x_B(s)\in\mathcal{B}(s),\ u_B(s)\in\mathcal{U}\quad\forall s\geq t$", 32, NAVY, ha="center")
-text(116, 1491, r"$x_B,u_B$: state and input when the backup policy is applied.", 26)
-text(116, 1527, "Example: zero speed in a lane region that stays clear of traffic.", 26)
-text(116, 1563, r"Candidate $x^\tau$: simulate nominal, then backup", 31, NAVY, "bold")
-text(130, 1610, r"$u^\tau(s)=\pi_N(s,x^\tau(s))\quad t\leq s<t+\tau$", 31, BLUE)
-text(130, 1655, r"$u^\tau(s)=\pi_B(s,x^\tau(s))\quad t+\tau\leq s\leq t+T$", 31, GREEN)
-text(116, 1702, r"$x^\tau(t)=x(t)$; $\tau$: switch delay; $T$: verification horizon.", 26)
-
-# Small time-position schematic; B is a set of terminal STATES, not a green area.
-gx, gy, gw = 175, 1747, 960
-arrow(gx, gy + 155, gx + gw, gy + 155, GRAY, 1.5)
-arrow(gx, gy + 155, gx, gy - 15, GRAY, 1.5)
-rect(gx + 645, gy, 290, 50, "#eadff0", PURPLE, 1.5, hatch="//")
-text(gx + 650, gy - 33, "Traffic occupancy", 23, PURPLE, family=SANS)
-line(gx + 15, gy + 142, gx + 885, gy - 5, BLUE, 3, "--")
-for px, py, target, color, label in (
-    (gx + 220, gy + 107, gy + 88, GRAY, r"$\tau_1$"),
-    (gx + 385, gy + 79, gy + 62, GREEN, r"$\tau_2$"),
-    (gx + 570, gy + 48, gy + 24, RED, r"$\tau_3$"),
-):
-    curve([(px, py), (px + 100, py - 20), (px + 130, target), (px + 195, target)], color, 3)
-    line(px + 195, target, gx + 925, target, color, 3)
-    ax.scatter([px], [py], s=32, color=color, zorder=5)
-    text(px - 12, py + 15, label, 25, color)
-text(gx + 940, gy + 14, "reject", 22, RED)
-text(gx + 940, gy + 53, "commit", 22, GREEN)
-text(gx + 940, gy + 89, "valid", 22, GRAY)
-text(gx - 32, gy + 4, "position", 21, GRAY, rotation=90)
-text(gx, gy + 163, "future time →", 22, GRAY)
-text(gx + 360, gy + 163, r"Flat valid tails: stopped states in $\mathcal{B}$ (schematic).", 22, GREEN)
-
-# Verification and commitment are distinct: a rejected candidate is never executed.
-text(116, 1950, r"Check $x^\tau(s)\in\mathcal{S}(s),\ u^\tau(s)\in\mathcal{U}\quad\forall s\in[t,t+T]$", 27)
-text(116, 1985, r"and terminal state $x^\tau(t+T)\in\mathcal{B}(t+T)$.", 27)
-text(116, 2018, r"Committed: $x^{\mathrm{com}}=x^{\tau^\star}$; $\tau^\star$ is the latest tested passing switch.", 27, GREEN, "bold")
-text(116, 2050, "If none passes, retain the previous commitment while valid.", 25)
-
-# Conformal: three actions and one coverage statement, no dense index paragraph.
-heading(1280, 966, "Conformal prediction [3]")
-text(1280, 1026, "Choose the prediction region from held-out errors.", 30, NAVY)
-heading(1280, 1090, "1. Measure prediction errors", PURPLE, 33)
-text(1835, 1144, r"$R_i=\max_{a\in\mathcal{I}}\left\|(p_{i,a}-\mu_{i,a})/\sigma_a\right\|_2$", 37, NAVY, ha="center")
-y = para(1280, 1210,
-    "One score R per calibration episode i. p is the observed position; μ is the "
-    "predicted position. The index set I covers cars, forecast issue times and future steps.",
-    1110, size=28, leading=35)
-y = para(1280, y + 5,
-    "σ: positive coordinate error scales fixed using training data. Divide each "
-    "coordinate by its scale; take Euclidean length, then the largest error.",
-    1110, size=27, leading=34)
-check_bottom(y, 1410, "conformal scores")
-heading(1280, 1422, "2. Select a calibration threshold", PURPLE, 33)
-text(1835, 1474, r"$q=R_{(k)},\qquad k=\lceil(n+1)(1-\alpha)\rceil$", 36, NAVY, ha="center")
-text(1280, 1525, "Sort n scores. α is the chosen miscoverage level.", 28)
-text(1280, 1564, "Here: n = 19, α = 0.05 → k = 19 (largest score).", 28)
-# Sorted-score graphic is schematic, not an invented calibration measurement.
-for i in range(19):
-    xx = 1330 + i * 47
-    height = 18 + i * 2 + (i / 18) ** 4 * 24
-    line(xx, 1680, xx, 1680 - height, PURPLE if i == 18 else "#aeb9c4", 9)
-line(1310, 1680, 2250, 1680, LIGHT, 2)
-text(1320, 1692, "smaller errors", 24, GRAY)
-text(1780, 1692, "(illustration)", 23, GRAY, ha="center")
-text(2190, 1597, "q", 30, PURPLE, "bold", ha="center")
-text(2250, 1692, "larger errors", 24, GRAY, ha="right")
-heading(1280, 1740, "3. Enlarge each predicted position", PURPLE, 33)
-text(1835, 1795, r"$C_{\alpha,a}=\mu_a+[-q\sigma_a,\ q\sigma_a]$", 37, NAVY, ha="center")
-text(1280, 1848, "C is a rectangle of possible car centers, not the car body.", 28)
-text(1835, 1898, r"$\Pr\{p_{\mathrm{new},a}\in C_{\alpha,a}\ \mathrm{for\ all}\ a\in\mathcal{I}\}\geq1-\alpha$", 32, NAVY, ha="center")
-y = para(1280, 1952,
-    "Requires a frozen predictor and exchangeable episodes: reordering "
-    "calibration/test episodes does not change their joint distribution. "
-    "The 95% bound covers sampled positions, not collision risk.",
-    1110, size=27, leading=34)
-check_bottom(y, 2070, "conformal coverage")
-
-# Five illustrated steps with explicit inputs and outputs; same reading order as arrows.
-section(2100, 2840, "Method")
-heading(116, 2125, "From observations to an executed driving command")
-text(116, 2182, "Traffic prediction follows Predictive Semantic Safety [1]; Gatekeeper verifies our car. Panels 3-5 are illustrations.", 28, NAVY)
-pxs = [116, 579, 1042, 1505, 1968]
-pw, py, ph = 424, 2240, 482
-for i, (x, title, fill) in enumerate(zip(pxs,
-    ["Observe", "Predict behavior", "Predict positions", "Build occupancy", "Verify and execute"],
-    ["#f3f5f7", "#eaf5fa", "#eaf5fa", "#f3edf7", "#eef5ee"], strict=True)):
-    rect(x, py, pw, ph, fill, "#b6c2cc", 1.4)
-    text(x + 16, py + 18, f"{i+1}. {title}", 29, NAVY, "bold", SANS)
-    if i < 4:
-        arrow(x + pw + 3, py + 235, pxs[i + 1] - 5, py + 235, NAVY, 2.5)
-# 1: the image actually passed to the model in the archived lane-change run.
-image(132, 2303, 392, 205, HERE / "assets/vlm-input-lane-change.png")
-text(132, 2519, "Recorded VLM input image", 23, GRAY)
-para(132, 2562, "Image + measured positions and velocities + recent history + known routes and speed bounds.",
-     390, size=26, leading=33)
-# 2: define both allowed actions before showing one actual response.
-text(595, 2303, "Code-as-World-VL-4B [4]", 25, BLUE, "bold")
-para(595, 2343, "continue: estimate continued speed.\nbrake: predict a slower speed.", 390, size=25, leading=33)
-text(595, 2463, "Output for each traffic car:", 25, NAVY, "bold")
-text(595, 2501, "action, target speed, delay", 25, INK)
-rect(595, 2553, 390, 111, "white", "#bdd3df", 1)
-text(610, 2565, "Recorded passing-car output:", 23, GRAY)
-text(610, 2607, "continue  |  10.17 m/s  |  0 s", 24, BLUE, family=SANS)
-text(595, 2682, "Delay = time until speed changes.", 22, GRAY)
-# 3: multiple forecasts, clearly separated by horizon labels.
-road(1058, 2320, 392, 160)
-for hx, label in ((1092, "+1 s"), (1212, "+2 s"), (1352, "+3 s")):
-    car(hx, 2390, "#c5dfec", 55, 27)
-    text(hx + 27, 2345, label, 24, NAVY, family=SANS, ha="center")
-text(1058, 2495, "Future positions, not controls", 24, BLUE, "bold")
-para(1058, 2538,
-     "Fixed motion code varies target speed and event delay to produce three forecasts along each route.",
-     390, size=24, leading=30)
-text(1058, 2658, r"$\mu$: mean position. $d$: maximum", 23, GRAY)
-text(1058, 2687, "deviation in each coordinate.", 23, GRAY)
-# 4: a single future time, physical body clearly inside a center-error expansion.
-road(1521, 2320, 392, 160)
-rect(1584, 2373, 265, 67, "#d6c2e4", PURPLE, 2)
-car(1675, 2390, "#b17bd3", 76, 32)
-text(1717, 2330, "At one future time", 23, PURPLE, ha="center")
-text(1521, 2495, r"$r=d+q\sigma,\quad C=\mu+[-r,r]$", 26, NAVY)
-text(1521, 2540, r"$O=(C\cap K)\oplus F$", 31, PURPLE)
-para(1521, 2585, "C: possible centers; r: half-widths. K: centers allowed by route/speed limits. F: car body. ⊕ adds F at each center. O: occupied area.",
-     390, size=23, leading=28)
-# 5: no VLM judgment of safety; Gatekeeper checks candidates against these sets.
-road(1984, 2320, 392, 160)
-rect(2257, 2373, 105, 67, "#d6c2e4", PURPLE, 2)
-car(2269, 2390, "#b17bd3", 70, 32)
-car(2005, 2390, BLUE, 60, 28)
-arrow(2075, 2405, 2290, 2405, RED, 2)
-curve([(2075, 2405), (2125, 2405), (2135, 2448), (2205, 2448)], GREEN, 4)
-text(2150, 2332, "reject", 24, RED)
-text(2135, 2452, "backup", 23, GREEN)
-para(1984, 2495, "Our car's state + policies + occupancy → test candidates and require entry into B.\nExecute the committed plan.",
-     390, size=25, leading=32)
-text(1984, 2675, "Output: acceleration, steering", 23, GREEN, "bold")
-# Supplementary inputs and closed-loop timing, kept outside the main information flow.
-text(1521, 2736, "↑ Calibration supplies q and σ", 23, PURPLE, family=SANS)
-arrow(2370, 2768, 148, 2768, NAVY, 2)
-text(1160, 2780, "Execute 0.2 s, observe again, and repeat. VLM events refresh every 8 s.", 26, NAVY, ha="center")
-text(116, 2815, "Gatekeeper uses bicycle dynamics. Backup continuation assumes known traffic routes/speed bounds and no new cars; tracking margins are empirical.", 23, GRAY)
+# Preliminaries and method are composed from genuine LaTeX vector panels below.
+section(940, 1740, "Preliminaries")
+section(1760, 2840, "Method")
 
 # Results: current actual MuJoCo scenes, with clearly labeled physical cars.
 section(2860, 3525, "MuJoCo results")
@@ -502,7 +340,14 @@ for family in (SERIF, SANS):
                             f"src:url(data:font/ttf;base64,{encoded}) format('truetype');}}")
 svg = svg.replace("<defs>", '<defs><style type="text/css">' + "".join(font_css) + "</style>", 1)
 svg_path.write_text("\n".join(line.rstrip() for line in svg.splitlines()) + "\n")
-fig.savefig(HERE / "review/poster-preview.png", dpi=46)
+compose_panels(stem, HERE, H, [
+    ("preliminaries", 116, 966, 2276, 748),
+    ("method", 116, 1790, 2276, 1040),
+])
+subprocess.run([
+    "pdftoppm", "-scale-to", "2600", "-singlefile", "-png",
+    str(stem.with_suffix(".pdf")), str(HERE / "review/poster-preview"),
+], check=True)
 manifest = {
     "size_inches": [34, 56], "pdf_points": [2448, 4032],
     "objective": "Leverage the predictive capabilities of VLMs for autonomous driving while ensuring safety under prediction uncertainty",
@@ -518,7 +363,8 @@ manifest = {
         "actor": "approaching_car", "action": "continue", "target_speed_mps": 10.17,
         "delay_seconds": 0.0,
     },
-    "illustrations": ["motivation", "Gatekeeper", "sorted calibration scores", "method panels 3-5"],
+    "latex_sources": ["panel_style.tex", "preliminaries.tex", "method.tex"],
+    "illustrations": ["motivation", "Gatekeeper", "method panels 3-5"],
 }
 (OUT / "poster-evidence.json").write_text(json.dumps(manifest, indent=2) + "\n")
 print(json.dumps(manifest, indent=2))

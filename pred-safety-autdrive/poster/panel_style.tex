@@ -1,0 +1,22 @@
+% Shared poster typography: all prose, labels, and equations use 32 bp.
+\usepackage{fontspec,unicode-math,amsmath,tikz,graphicx}
+\setmainfont{DejaVu Serif}
+\setmathfont{DejaVu Math TeX Gyre}
+\definecolor{navy}{HTML}{00274C}
+\definecolor{ink}{HTML}{16242E}
+\definecolor{blue}{HTML}{087FA6}
+\definecolor{green}{HTML}{18804E}
+\definecolor{purple}{HTML}{8653A2}
+\definecolor{red}{HTML}{BF443B}
+\definecolor{gray}{HTML}{52606B}
+\newcommand{\bodyfont}{\fontsize{32bp}{42bp}\selectfont}
+\newcommand{\titlefont}{\fontsize{40bp}{48bp}\selectfont\bfseries}
+\tikzset{every node/.style={font=\bodyfont,text=ink,inner sep=0,outer sep=0},
+  prose/.style={anchor=north west,align=left},
+  title/.style={prose,font=\titlefont,text=navy}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\hyphenpenalty=10000
+\exhyphenpenalty=10000

@@ -43,10 +43,14 @@
     "target_speed_mps": 10.17,
     "delay_seconds": 0.0
   },
+  "latex_sources": [
+    "panel_style.tex",
+    "preliminaries.tex",
+    "method.tex"
+  ],
   "illustrations": [
     "motivation",
     "Gatekeeper",
-    "sorted calibration scores",
     "method panels 3-5"
   ]
 }

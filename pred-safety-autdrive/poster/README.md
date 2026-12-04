@@ -19,16 +19,26 @@ from this project's recorded MuJoCo frames.
 Run from `pred-safety-autdrive`:
 
 ```sh
-MPLCONFIGDIR=/tmp/rob535-poster-mpl uv run --no-project --python 3.12 \
-  --with matplotlib==3.8.2 --with pillow==10.2.0 \
+MPLCONFIGDIR=/tmp/rob535-poster-mpl UV_CACHE_DIR=/tmp/uv-cache uv run --no-project --python 3.12 \
+  --with matplotlib==3.8.2 --with pillow==10.2.0 --with pypdf==6.21.4 \
   python poster/build_poster.py
 ```
 
+Install Tectonic, Poppler (`pdftocairo`, `pdftoppm`, `pdftotext`), and the DejaVu
+Serif / DejaVu Math TeX Gyre fonts. The first Tectonic run downloads its TeX
+packages; later runs use its cache. If the default cache is not writable, set
+`XDG_CACHE_HOME` to a writable directory.
+
 The builder requires a Python version supported by Matplotlib 3.8.2 (for example
 3.12). It reads archived results, not a new simulation. It also writes an evidence
-manifest and a PNG review image. The PDF embeds its fonts. The SVG embeds fonts
-and images, keeps prose editable, and outlines equations to preserve mathematical
-spacing across SVG renderers.
+manifest and a PNG review image. The preliminaries and method use `preliminaries.tex` and `method.tex`, with one
+shared typography definition in `panel_style.tex`: 32 bp regular body text and
+40 bp bold titles. Tectonic compiles the actual LaTeX; `latex_panels.py` merges
+those vector pages into the PDF and their Cairo vector exports into the SVG.
+Both formats preserve equation spacing. These panels remain editable through
+the TeX sources; their SVG glyphs are outlined. Other poster prose remains SVG
+text with embedded fonts. No panel is rasterized. The builder checks text bounds
+and rejects missing glyphs or overfull TeX boxes.
 
 ## Evidence and scope
 
@@ -53,19 +63,35 @@ road, prompting the lead vehicle to brake and reducing the following car's gap.
 It distinguishes constant-velocity time-to-collision from predicting the crossing
 and braking events. The figure is a motivating schematic, not a new measured
 result or a claim that only a VLM could predict these events. Gatekeeper defines
-the nominal policy, backup policy, invariant backup set, candidate trajectory and
-committed trajectory before stating the acceptance conditions. Conformal
+the nominal tracking policy, backup policy and invariant backup set. It gives the
+switched candidate input, checks safety through the nominal-plus-backup duration,
+and requires terminal entry into the backup set. It then chooses the latest
+passing switch or retains the old commitment. The statement is explicitly the
+paper's unperturbed case (Definitions 5–8); the method shows three switch times
+in a separate braking illustration. The schematic uses position and velocity,
+not a claim that an arbitrary stopped car is safe in moving traffic. Conformal
 prediction is organized as score, calibration threshold and prediction region.
 The method has five illustrated steps with explicit observations, VLM outputs,
 motion forecasts, occupied regions and executed commands.
 
 The poster presents the implemented PSS-style event-to-motion-to-occupancy
 pipeline with Gatekeeper as the safety filter. It does not claim to implement
-PSS's backup-CBF optimization. Motivation, Gatekeeper, sorted calibration scores
+PSS's backup-CBF optimization. Motivation, Gatekeeper
 and method panels 3-5 are explanatory illustrations, not measured trajectories
-or calibration values. The Gatekeeper backup-set condition is the nominal
-invariance requirement; empirical tracking margins do not establish the paper's
-robust theorem. Conformal coverage is joint over sampled positions in one new
+or calibration values. The preliminaries use simplified notation: the backup set is B (C_k in the
+paper), S denotes a safe-state set, and time zero is the current update. The
+candidate must evolve under vehicle dynamics from the current state; it is not
+the raw planner reference. The paper's nominal guarantee needs an initially
+valid commitment, conservative safe-set predictions that remain valid after
+updates, and exact tracking under its controller assumptions. Empirical tracking
+margins do not establish its robust theorem. The implementation uses a fixed
+8 s verification horizon with finitely many tested switch delays and checks
+retained commitments; the paper defines the terminal time as switch delay plus
+a fixed backup duration. These are not asserted to be identical constructions.
+Known traffic routes, bounded speeds and no new cars are assumed for the
+implemented backup continuation. VLM events update every 8 s; numerical
+forecasts and control updates occur every 0.2 s, with simulation paused during
+model inference. Conformal coverage is joint over sampled positions in one new
 episode, marginal over exchangeable calibration/test episodes, not collision
 probability. The three MuJoCo scene images and outcome counts are recorded evidence.
 CARLA integration/evaluation is explicitly planned; its results panel is reserved.
