@@ -13,16 +13,14 @@ The CARLA evidence comes from the [supplied contact sheet](sources/CARLA_CONTACT
 Its table reports 30 held-out seeds with a physics-controlled ego vehicle,
 replayed traffic, and cached VLM answers. The original frame PNGs are preserved
 at the resolution embedded in that PDF. The displayed views crop background
-and add vector pedestrian labels, arrows, and boxes. These are manually checked
-figure annotations, not detector output. Both CARLA scene content and MuJoCo
-geometry are displayed at exactly **120% of their scale in commit `70e339d`**,
-without stretching. This is scene magnification within the existing poster
-columns, not a change to the 34 × 56 inch page dimensions. The left-hand section
-titles, MuJoCo heading, and its scenario headings are also 20% larger.
+and add only yellow pedestrian bounding boxes, without leader lines or overlaid
+text labels. These are manually checked figure annotations, not detector output.
 
-The motivation's explanatory prose is 27% shorter and the conformal explanation
-29% shorter than that version, excluding equations and figure labels. Definitions,
-the three conformal steps, finite-sample threshold, and coverage assumptions remain.
+Body text and equations are **38.4 pt, up from 32 pt**. Captions, table text,
+and other ordinary text are also 20% larger; already-enlarged section and method
+titles retain their sizes. Wording and line breaks were tightened to fit the
+same **34 × 56 inch** page. The motivation, all three conformal steps, symbol
+definitions, coverage assumptions, and all result scenarios remain.
 Raw CARLA trajectories and
 episode logs were not supplied; the still sequences show motion over time,
 not reconstructed trajectory overlays. Table values are transcribed from the

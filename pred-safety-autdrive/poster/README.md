@@ -32,7 +32,7 @@ packages; later runs use its cache. If the default cache is not writable, set
 The builder requires a Python version supported by Matplotlib 3.8.2 (for example
 3.12). It reads archived results, not a new simulation. It also writes an evidence
 manifest and a PNG review image. The motivation, preliminaries and method use `motivation.tex`,
-`preliminaries.tex` and `method.tex`, with one shared typography definition in `panel_style.tex`: 32 bp regular body text and
+`preliminaries.tex` and `method.tex`, with one shared typography definition in `panel_style.tex`: 38.4 bp regular body text (previously 32 bp) and
 48 bp bold titles. The yellow left-side section titles are 34.8 pt (previously
 29 pt), and the MuJoCo scenario titles are 36 pt (previously 30 pt).
 All three panels select standard Computer Modern text and
@@ -42,11 +42,10 @@ those vector pages into the PDF and their Cairo vector exports into the SVG.
 Both formats preserve equation spacing. These panels remain editable through
 the TeX sources; their SVG glyphs are outlined. The motivation is a transparent LaTeX text overlay on the existing car/pedestrian
 drawing; its scene geometry is preserved and explanatory prose is compressed.
-Compared with commit `70e339d`, the motivation's explanatory prose has 45 words
-instead of 62 (27% fewer), and the conformal prose has 72 instead of 102
-(29% fewer), excluding math and figure labels. The maximum's scope is written
-directly in the score equation instead of repeated in a separate sentence.
-All symbol definitions, steps, equations, and coverage assumptions remain.
+Body text, equations, captions and table entries are 120% of their previous
+sizes. Already-enlarged section and method headings retain their sizes. Text
+was compressed and reflowed without changing the page dimensions. The three
+conformal steps, symbol definitions, equations and coverage assumptions remain.
 Other poster prose remains
 SVG text with embedded fonts. No panel is rasterized. The builder checks text bounds
 and rejects missing glyphs or overfull TeX boxes.
@@ -82,18 +81,15 @@ and rejects missing glyphs or overfull TeX boxes.
   starts with the Town15 scenario schematic, then shows three timestamped
   overview frames each for seeds 10006 and 10019, followed by the table.
   Original 420-pixel-wide PDF images are preserved without generative edits,
-  trajectory overlays, or inferred camera geometry. The display uses exactly
-  1.2 times the points per source pixel used in commit `70e339d`. Fractional
-  background crops are applied by vector clipping, without resampling or
-  stretching the source; all labeled people and the ego car remain visible.
-  Manually checked foreground pedestrian boxes,
-  leader arrows, and labels are vector overlays; their source-pixel coordinates
-  and the crop are recorded per frame in `assets/carla/results.json`. These are
-  figure annotations, not detector output. MuJoCo views likewise use exactly
-  1.2 times the previous points per metre, retain equal x/y scales, and include
-  the complete displayed trajectories and occupied regions. Display limits and
-  scale factors are included in the evidence manifest. The timestamps and table
-  are vector text. The source's 30 held-out seeds use physics ego, replayed
+  trajectory overlays, or inferred camera geometry. Fractional background
+  crops are applied by vector clipping, without resampling or stretching the
+  source; the ego car and all boxed people remain visible. Manually checked
+  pedestrian boxes are the only overlays on the stills: no leader lines or text
+  labels. Their source-pixel coordinates and crops are recorded in
+  `assets/carla/results.json`. These are figure annotations, not detector output.
+  MuJoCo views retain equal x/y scales and include the complete displayed
+  trajectories and occupied regions. Display limits and scale factors are
+  included in the evidence manifest. The timestamps and table are vector text. The source's 30 held-out seeds use physics ego, replayed
   exogenous traffic, and cached VLM answers. Raw CARLA episode logs were not
   provided, so these numbers are reported from the supplied evidence rather
   than independently recomputed. All four safety-filter variants report
@@ -110,8 +106,8 @@ road, prompting the lead vehicle to brake and reducing the following car's gap.
 It distinguishes constant-velocity time-to-collision from predicting the crossing
 and braking events. The figure is a motivating schematic, not a new measured
 result or a claim that only a VLM could predict these events. Gatekeeper defines
-the nominal tracking policy, backup policy and invariant backup set. It gives the
-switched candidate input, checks candidate state and input constraints over the verification horizon,
+the nominal tracking policy, backup policy and invariant backup set. It defines a candidate as nominal tracking followed by backup control,
+checks candidate state and input constraints over the verification horizon,
 and requires terminal entry into the backup set. It then chooses the latest
 passing switch or retains the old commitment. The preliminaries include a braking figure with three switching times and
 label the rejected, committed, and earlier valid candidates. The description
@@ -142,7 +138,7 @@ Choices, example prompt, JSON response and motion model form four columns with
 arrows aligned between their headings. The example holds the initial speed during
 the delay, then approaches the target at a bounded rate. Travel during each
 step is the average of its endpoint speeds times the step duration, matching
-the traffic forecast integrator. The method panel remains 950 pt high. The
+the traffic forecast integrator. The reflowed method panel is 900 pt high. The
 results section is split vertically: recorded MuJoCo evidence on the left and
 supplied CARLA scenarios, still sequences, and results on the right. The VLM label omits the
 checkpoint size. Forecast dots represent alternative car centers at one future time; the

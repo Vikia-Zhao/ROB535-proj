@@ -27,6 +27,7 @@ OUT = ROOT.parent / "poster"
 OUT.mkdir(exist_ok=True)
 (HERE / "review").mkdir(exist_ok=True)
 W, H = 2448, 4032  # PDF points: 34 x 56 in; reference has no rotation.
+TEXT_SCALE = 1.2
 NAVY = "#00274c"
 INK = "#16242e"
 GRAY = "#52606b"
@@ -55,8 +56,8 @@ texts = []
 
 
 def text(x, y, value, size=32, color=INK, weight="normal", family=SERIF,
-         ha="left", rotation=0, style="normal", url=None):
-    obj = ax.text(x, y, value, fontsize=size, color=color, fontweight=weight,
+         ha="left", rotation=0, style="normal", url=None, enlarge=True):
+    obj = ax.text(x, y, value, fontsize=size * (TEXT_SCALE if enlarge else 1), color=color, fontweight=weight,
                   fontfamily=family, ha=ha, va="top", rotation=rotation,
                   fontstyle=style, linespacing=1.18, url=url)
     if "$" in value:
@@ -74,7 +75,7 @@ def text(x, y, value, size=32, color=INK, weight="normal", family=SERIF,
 
 
 def para(x, y, value, width, size=32, leading=42, **kw):
-    prop = FontProperties(family=kw.get("family", SERIF), size=size,
+    prop = FontProperties(family=kw.get("family", SERIF), size=size * TEXT_SCALE,
                           weight=kw.get("weight", "normal"))
     lines = []
     for segment in value.split("\n"):
@@ -88,8 +89,8 @@ def para(x, y, value, width, size=32, leading=42, **kw):
                 current = candidate
         lines.append(current)
     for i, line in enumerate(lines):
-        text(x, y + leading * i, line, size, **kw)
-    return y + leading * len(lines)
+        text(x, y + leading * TEXT_SCALE * i, line, size, **kw)
+    return y + leading * TEXT_SCALE * len(lines)
 
 
 def rect(x, y, w, h, fill="none", stroke="none", lw=1.5, **kw):
@@ -109,13 +110,13 @@ def arrow(x1, y1, x2, y2, color=NAVY, lw=3):
 
 def section(y, bottom, name):
     rect(22, y, 58, bottom - y, YELLOW)
-    label = text(51, (y + bottom) / 2, name, 34.8, NAVY, weight="bold", rotation=90, ha="center")
+    label = text(51, (y + bottom) / 2, name, 34.8, NAVY, weight="bold", rotation=90, ha="center", enlarge=False)
     label.set_va("center")
     line(91, y, 2400, y, YELLOW, 4, (0, (5, 4)))
 
 
 def heading(x, y, title, color=NAVY, size=48):
-    text(x, y, title, size, color, "bold")
+    text(x, y, title, size, color, "bold", enlarge=False)
 
 
 def image(x, y, w, h, path, crop=None, interpolation=None):
@@ -165,17 +166,17 @@ carla_assets = HERE / "assets/carla"
 carla_results = json.loads((carla_assets / "results.json").read_text())
 
 # Header follows the supplied reference: large serif title, authors, wordmark.
-text(45, 43, "VLM-Guided Predictive Safety", 81, NAVY, "bold")
-text(45, 145, "for Autonomous Driving", 81, NAVY, "bold")
+text(45, 30, "VLM-Guided Predictive Safety", 81, NAVY, "bold")
+text(45, 150, "for Autonomous Driving", 81, NAVY, "bold")
 image(1805, 70, 590, 118.59, HERE / "assets/university-of-michigan.png",
       interpolation="none")
 text(2100, 215, "ROB 535  |  Team 13", 30, NAVY, family=SANS, ha="center")
-text(48, 274, "Kaleb Ben Naveed, Madhumita Singh, Phillip Zacharoudis, and Weijia Zhao", 32, GRAY)
-rect(116, 345, 2276, 113, "#fff6d5")
-text(145, 365, "Objective:", 40, NAVY, "bold")
-para(398, 361,
+text(48, 288, "Kaleb Ben Naveed, Madhumita Singh, Phillip Zacharoudis, and Weijia Zhao", 32, GRAY)
+rect(116, 345, 2276, 125, "#fff6d5")
+text(145, 359, "Objective:", 40, NAVY, "bold")
+para(445, 352,
      "Leverage the predictive capabilities of VLMs for autonomous driving while ensuring safety under prediction uncertainty",
-     1940, size=37, leading=47)
+     1900, size=37, leading=45)
 
 # Motivation: a pedestrian event changes the lead vehicle's motion. These are
 # possible event sequences, not measured outcomes from the vehicle-only tests.
@@ -221,72 +222,71 @@ arrow(828, 701, 882, 701, NAVY, 3)
 
 # Preliminaries and method are composed from genuine LaTeX vector panels below.
 section(940, 1740, "Preliminaries")
-section(1760, 2750, "Method")
+section(1760, 2700, "Method")
 
 # Results: recorded MuJoCo runs at left; supplied CARLA evidence at right.
-section(2770, 3785, "Results")
-line(1246, 2790, 1246, 3770, "#aab4ba", 2)
-heading(116, 2786, "MuJoCo")
-heading(1280, 2786, "CARLA")
-text(116, 2856, "Blue: ego motion. Purple dashes: traffic center forecast.", 23, INK)
-text(116, 2885, "Filled car: start. Outline / shaded occupancy: end.", 22, INK)
+section(2720, 3785, "Results")
+line(1246, 2736, 1246, 3770, "#aab4ba", 2)
+heading(116, 2736, "MuJoCo")
+heading(1280, 2736, "CARLA")
+text(116, 2806, "Blue: ego motion. Purple dashes: center forecast.", 23, INK)
+text(116, 2840, "Filled car: start; outline and occupancy: end.", 22, INK)
 trajectory_evidence = draw_recorded_predictions(fig, ROOT, W, H)
 for i, (kind, label, interval) in enumerate((
         ("intersection", "Intersection", "6.6 to 7.6 s"),
         ("lane_change", "Lane change", "4 to 6 s"),
         ("overtaking", "Overtaking", "6 to 12 s"))):
-    yy = (2918, 3148, 3368)[i]
+    yy = (2884, 3106, 3328)[i]
     goals = sum(r["goal"] for r in rows if r["kind"] == kind and r["controller"] == "code-as-world")
     heading(116, yy, label, size=36)
     text(1216, yy + 4, f"{interval}  |  {goals}/3 goals", 24, GRAY, ha="right")
-tx, ty = 116, 3588
-rect(tx, ty, 1100, 32, "#eef2f5")
+tx, ty = 116, 3560
+rect(tx, ty, 1100, 40, "#eef2f5")
 text(tx + 10, ty + 4, "Controller", 24, NAVY, "bold", SANS)
 for xx, label in ((915, "Goals"), (1110, "Collisions")):
     text(xx, ty + 4, label, 24, NAVY, "bold", SANS, ha="center")
 for i, (key, label) in enumerate((("code-as-world", "VLM + conformal + Gatekeeper"),
                                  ("nominal", "Nominal (no safety filter)"))):
-    yy = ty + 35 + i * 34
+    yy = ty + 46 + i * 42
     text(tx + 10, yy, label, 25, INK, family=SANS)
     text(915, yy, f"{counts[key]['goals']}/9", 26, NAVY, "bold", SANS, ha="center")
     text(1110, yy, str(counts[key]["collisions"]), 26, NAVY, "bold", SANS, ha="center")
-    line(tx, yy + 31, tx + 1100, yy + 31, LIGHT, 1)
-text(116, 3700, "Three runs per task: intersection, lane change, overtaking.", 23, GRAY)
-text(116, 3728, "Failures: one lane-change deadlock; one overtaking timeout.", 23, GRAY)
-text(116, 3756, "9/9 episodes covered; constant-speed traffic; paused inference.", 23, GRAY)
+    line(tx, yy + 39, tx + 1100, yy + 39, LIGHT, 1)
+text(116, 3703, "3 runs/task; 1 lane-change deadlock, 1 overtaking timeout.", 23, GRAY)
+text(116, 3743, "9/9 covered; constant-speed traffic; paused inference.", 23, GRAY)
 
 # CARLA scenario family, redrawn from the contact sheet's schematic (not a trace).
-text(1280, 2849, "Town15: pedestrian crossings and lead-car braking.", 27, INK)
-rect(1280, 2901, 1112, 75, "#f0f3f5", "#c6cdd3", 1)
-line(1280, 2938, 2392, 2938, "#cba83d", 1.5, (0, (7, 5)))
-for yy in range(2904, 2970, 13):
+text(1280, 2799, "Town15: crossing and lead-car braking.", 27, INK)
+rect(1280, 2880, 1112, 56, "#f0f3f5", "#c6cdd3", 1)
+line(1280, 2908, 2392, 2908, "#cba83d", 1.5, (0, (7, 5)))
+for yy in range(2883, 2933, 10):
     rect(1810, yy, 45, 7, "white")
-car(1334, 2943, RED, 67, 27)
-car(1580, 2943, "#ce942f", 67, 27)
-car(2205, 2907, PURPLE, 67, 27, facing_left=True)
-arrow(2195, 2920, 2158, 2920, PURPLE, 2)
-ax.add_patch(Circle((1832, 2971), 6, facecolor=PURPLE, edgecolor="none"))
-arrow(1832, 2965, 1832, 2905, PURPLE, 2)
-text(1280, 2878, "Red: our car", 21, RED)
-text(1530, 2878, "Lead car", 21, INK)
-text(1750, 2878, "Pedestrians", 21, PURPLE)
-text(2170, 2878, "Oncoming", 21, PURPLE)
+car(1334, 2912, RED, 58, 20)
+car(1580, 2912, "#ce942f", 58, 20)
+car(2205, 2884, PURPLE, 58, 20, facing_left=True)
+arrow(2195, 2894, 2158, 2894, PURPLE, 2)
+ax.add_patch(Circle((1832, 2931), 6, facecolor=PURPLE, edgecolor="none"))
+arrow(1832, 2925, 1832, 2884, PURPLE, 2)
+text(1280, 2843, "Red: our car", 21, RED)
+text(1530, 2843, "Lead car", 21, INK)
+text(1750, 2843, "Pedestrians", 21, PURPLE)
+text(2170, 2843, "Oncoming", 21, PURPLE)
 
-# Source frames stay unchanged; display crops and vector callouts aid visibility.
+# Source frames stay unchanged; only pedestrian boxes are overlaid on the crops.
 for row_index, example in enumerate(carla_results["examples"]):
-    yy = 2990 + 300 * row_index
-    heading(1280, yy, example["title"], size=29)
+    yy = (2948, 3237)[row_index]
+    heading(1280, yy, example["title"], size=34.8)
     text(2392, yy + 4, f"Seed {example['seed']}", 23, GRAY, ha="right")
     for col, frame in enumerate(example["frames"]):
         xx = 1280 + 376 * col
-        text(xx + 180, yy + 39, f"t = {frame['time_s']:g} s", 24, NAVY, ha="center")
+        text(xx + 180, yy + 48, f"t = {frame['time_s']:g} s", 24, NAVY, ha="center")
         if col < 2:
-            arrow(xx + 310, yy + 52, xx + 425, yy + 52, GRAY, 1.5)
+            arrow(xx + 310, yy + 64, xx + 425, yy + 64, GRAY, 1.5)
         path = carla_assets / frame["file"]
         left, top, right, bottom = frame["display_crop_px"]
         scale = 360 / (right - left)
         frame_height = (bottom - top) * scale
-        frame_y = yy + 62
+        frame_y = yy + 88
         # Keep fractional crop coordinates exact: display the original image
         # at uniform scale, then clip to the viewport without resampling it.
         with Image.open(path) as source:
@@ -297,15 +297,6 @@ for row_index, example in enumerate(carla_results["examples"]):
                                        frame_y + (source_image.height - top) * scale, frame_y - top * scale),
                                aspect="auto", zorder=1, interpolation="none")
         photograph.set_clip_path(viewport)
-        label = "Pedestrians" if len(frame["pedestrian_boxes_px"]) > 1 else "Pedestrian"
-        label_x, label_y = frame["pedestrian_label_px"]
-        label_x, label_y = xx + (label_x - left) * scale, frame_y + (label_y - top) * scale
-        tag = text(label_x, label_y, label, 20, "white", "bold", SANS)
-        tag.set_zorder(5)
-        tag.set_bbox(dict(facecolor=NAVY, edgecolor=YELLOW, linewidth=1,
-                          boxstyle="round,pad=0.2"))
-        label_width = renderer.get_text_width_height_descent(
-            label, FontProperties(family=SANS, weight="bold", size=20), False)[0]
         for x0, y0, x1, y1 in frame["pedestrian_boxes_px"]:
             assert left <= x0 < x1 <= right and top <= y0 < y1 <= bottom
             bx, by = xx + (x0 - left) * scale, frame_y + (y0 - top) * scale
@@ -313,41 +304,35 @@ for row_index, example in enumerate(carla_results["examples"]):
             box = rect(bx, by, bw, bh, "none", YELLOW, 1.8, zorder=4)
             box.set_path_effects([path_effects.Stroke(linewidth=3.6, foreground=NAVY),
                                   path_effects.Normal()])
-            leader = FancyArrowPatch((label_x + label_width + 5, label_y + 12),
-                                     (bx - 3, by + bh / 2), arrowstyle="->",
-                                     mutation_scale=12, linewidth=1.8, color=YELLOW,
-                                     zorder=3)
-            leader.set_path_effects([path_effects.Stroke(linewidth=3.6, foreground=NAVY),
-                                     path_effects.Normal()])
-            ax.add_patch(leader)
+
 
 # Preserve all comparisons in the supplied table, including the non-VLM filters.
-tx, ty = 1280, 3585
-rect(tx, ty, 1112, 32, "#eef2f5")
+tx, ty = 1280, 3528
+rect(tx, ty, 1112, 40, "#eef2f5")
 text(tx + 10, ty + 4, "Controller", 22, NAVY, "bold", SANS)
 for xx, label in ((1915, "Goals"), (2060, "Collisions"), (2285, "Time to goal")):
     text(xx, ty + 4, label, 22, NAVY, "bold", SANS, ha="center")
 for i, row in enumerate(carla_results["controllers"]):
-    yy = ty + 32 + i * 27
+    yy = ty + 43 + i * 34
     if i == 0:
-        rect(tx, yy - 2, 1112, 27, "#fff6d5")
+        rect(tx, yy - 2, 1112, 34, "#fff6d5")
     text(tx + 10, yy, row["label"], 22, INK, family=SANS)
     text(1915, yy, f"{row['goals']}/{carla_results['test_seeds']}", 22, NAVY, "bold", SANS, ha="center")
     text(2060, yy, str(row["collisions"]), 22, NAVY, "bold", SANS, ha="center")
     text(2285, yy, f"{row['time_to_goal_s']:.1f} s", 22, NAVY, "bold", SANS, ha="center")
-    line(tx, yy + 25, 2392, yy + 25, LIGHT, 1)
-text(1280, 3759, "30 held-out seeds; physics ego; replayed traffic; cached VLM answers.", 21, GRAY)
+    line(tx, yy + 32, 2392, yy + 32, LIGHT, 1)
+text(1280, 3750, "30 held-out seeds; physics ego; replayed traffic; cached VLM.", 21, GRAY)
 
 # Compact, readable references. Links are active in the PDF and SVG.
 line(116, 3810, 2392, 3810, YELLOW, 4)
 refs = [
-    (116, 3833, "[1] Kim et al. Predictive Semantic Safety: From Visual Physical Reasoning "
+    (116, 3828, "[1] Kim et al. Predictive Semantic Safety: From Visual Physical Reasoning "
      "to Safety-Critical Control. arXiv:2609.34356, 2026.", "https://arxiv.org/abs/2609.34356"),
-    (116, 3904, "[2] Agrawal, Chen & Panagou. Gatekeeper: Online Safety Verification and "
+    (116, 3920, "[2] Agrawal, Chen & Panagou. Gatekeeper: Online Safety Verification and "
      "Control for Nonlinear Systems in Dynamic Environments. IEEE T-RO, 2024.", "https://arxiv.org/abs/2211.14361"),
-    (1280, 3833, "[3] Angelopoulos & Bates. A Gentle Introduction to Conformal Prediction "
+    (1280, 3828, "[3] Angelopoulos & Bates. A Gentle Introduction to Conformal Prediction "
      "and Distribution-Free Uncertainty Quantification. arXiv:2107.07511, 2021.", "https://arxiv.org/abs/2107.07511"),
-    (1280, 3904, "[4] MirroS Team. Code as Worlds: Agentic Discovery of Executable World "
+    (1280, 3920, "[4] MirroS Team. Code as Worlds: Agentic Discovery of Executable World "
      "Representations for Physical Reasoning. arXiv:2608.27549, 2026.", "https://arxiv.org/abs/2608.27549"),
 ]
 for x, y, value, url in refs:
@@ -398,7 +383,7 @@ svg_path.write_text("\n".join(line.rstrip() for line in svg.splitlines()) + "\n"
 compose_panels(stem, HERE, H, [
     ("motivation", 116, 516, 2276, 400),
     ("preliminaries", 116, 966, 2276, 748),
-    ("method", 116, 1790, 2276, 950),
+    ("method", 116, 1790, 2276, 900),
 ])
 subprocess.run([
     "pdftoppm", "-scale-to", "2600", "-singlefile", "-png",
@@ -406,6 +391,12 @@ subprocess.run([
 ], check=True)
 manifest = {
     "size_inches": [34, 56], "pdf_points": [2448, 4032],
+    "typography": {
+        "ordinary_text_scale_vs_cbfabf4": TEXT_SCALE,
+        "latex_body_points": 38.4, "previous_latex_body_points": 32,
+        "latex_title_points": 48, "section_rail_title_points": 34.8,
+        "already_enlarged_titles_preserved": True,
+    },
     "objective": "Leverage the predictive capabilities of VLMs for autonomous driving while ensuring safety under prediction uncertainty",
     "reference": "Eclares_Poster_ICRA_2024_Final.pdf",
     "results_source": "data/maneuvers/summary.json", "counts": counts,

@@ -7,18 +7,18 @@
 \begin{tikzpicture}[remember picture,overlay]
 \begin{scope}[shift={(current page.north west)},x=1bp,y=-1bp]
 % Text overlay for the existing car-pedestrian drawing. The shared style is
-% identical to Gatekeeper: Computer Modern, 32 bp regular body text.
-\node[anchor=north,text=purple] at (596,0) {Waiting at the curb};
+% identical to Gatekeeper: Computer Modern, 38.4 bp regular body text.
+\node[anchor=north,text=purple] at (596,4) {Waiting at the curb};
 \node[anchor=north,text=blue] at (116,137) {Our car};
 \node[anchor=north] at (400,137) {Lead vehicle};
-\node[anchor=north] at (350,272) {Both vehicles travel at the same speed.};
-\node[anchor=north,text=purple] at (1374,0) {May enter the crosswalk};
+\node[anchor=north] at (350,264) {Both cars have equal speed.};
+\node[anchor=north,text=purple] at (1374,4) {May cross};
 \node[anchor=north,text=blue] at (1011,137) {Our car};
-\node[anchor=north,text=red] at (1211,137) {Lead vehicle brakes};
-\node[anchor=north] at (1128,272) {The gap closes if our car maintains speed.};
+\node[anchor=north,text=red] at (1211,137) {Lead brakes};
+\node[anchor=north] at (1128,264) {Holding speed closes the gap.};
 \node[prose,text width=718bp] at (1558,1) {Crossing pedestrians can trigger lead-vehicle braking.};
-\node[prose,text width=718bp] at (1558,123) {Constant-velocity time-to-collision predicts no conflict for equal-speed cars and a waiting pedestrian; it misses crossing and braking.};
-\node[prose,text width=2276bp] at (0,316) {Vision-language model (VLM): predict crossing, pauses, lead-vehicle response, and timing from scene context and recent behavior. Control must account for prediction errors.};
+\node[prose,text width=718bp] at (1558,108) {Constant-velocity time-to-collision predicts no conflict here; it misses future crossing and braking.};
+\node[prose,text width=2276bp] at (0,312) {A vision-language model (VLM) predicts crossing, pauses, braking and their timing from scene context and history. Control must account for prediction errors.};
 \end{scope}
 \end{tikzpicture}
 \end{document}

@@ -33,9 +33,9 @@ def draw_recorded_predictions(fig, root, width, height):
         states = [trace[np.argmin(abs(trace['time'] - t))] for t in times]
         assert all(abs(float(state['time']) - t) < 1e-8 for state, t in zip(states, times))
 
-        top = (2966, 3196, 3416)[row]
-        plot_height = 176 if kind == 'intersection' else 160
-        # 1.2 times the previous points per metre; retain equal x/y scales.
+        top = (2935, 3157, 3379)[row]
+        plot_height = 160
+        # Retain equal x/y scales while making room for larger text.
         road = fig.add_axes([116 / width, (height - top - plot_height) / height,
                              1100 / width, plot_height / height])
         road.set_xlim(*xlim)
@@ -82,7 +82,7 @@ def draw_recorded_predictions(fig, root, width, height):
         if kind == 'lane_change':
             car(centers[0, 0], 0, '#ce942f')
         road.text(states[0]['x'] - (2 if kind == 'intersection' else 0), -4.0,
-                  'Our car', fontsize=21, ha='center', va='center', color=blue,
+                  'Our car', fontsize=25.2, ha='center', va='center', color=blue,
                   bbox=dict(facecolor='white', edgecolor='none', alpha=.9, pad=1), zorder=7)
         evidence.append({
             'kind': kind, 'episode': str(folder.relative_to(root)),
@@ -96,6 +96,6 @@ def draw_recorded_predictions(fig, root, width, height):
             'display_limits_xy': [list(xlim), list(ylim)],
             'display_points_per_metre': min(1100 / (xlim[1] - xlim[0]),
                                             plot_height / (ylim[1] - ylim[0])),
-            'display_scale_vs_70e339d': 1.2,
+            'display_scale_vs_70e339d': (plot_height / (ylim[1] - ylim[0])) / (160 / (15 if kind == 'intersection' else 10.2)),
         })
     return evidence
