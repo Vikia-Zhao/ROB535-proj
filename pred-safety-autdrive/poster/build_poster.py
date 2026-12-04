@@ -13,7 +13,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.font_manager import FontProperties, findfont
-from matplotlib.patches import FancyArrowPatch, PathPatch, Rectangle
+from matplotlib.patches import Circle, FancyArrowPatch, PathPatch, Rectangle
 from matplotlib.path import Path as MplPath
 from PIL import Image
 
@@ -183,37 +183,67 @@ para(398, 361,
      "Leverage the predictive capabilities of VLMs for autonomous driving while ensuring safety under prediction uncertainty",
      1940, size=37, leading=47)
 
-# Motivation: one visual argument, independent of a particular driving task.
+# Motivation: a pedestrian event changes the lead vehicle's motion. These are
+# possible event sequences, not measured outcomes from the vehicle-only tests.
 section(490, 920, "Motivation")
-heading(116, 516, "A clear path now may be occupied when our car reaches it")
-text(116, 573, "Illustration: traffic can change speed after a driving decision.", 28, GRAY, style="italic")
-for x, title in ((116, "Now: observe traffic"), (894, "Later: several outcomes are possible")):
-    text(x, 624, title, 29, NAVY, "bold", SANS)
-    road(x, 675, 700, 130)
-car(174, 755, BLUE)
-car(500, 755, "#dc9c3e")
-text(212, 819, "Our car", 25, BLUE, family=SANS, ha="center")
-text(538, 819, "Traffic car", 25, INK, family=SANS, ha="center")
-arrow(594, 773, 720, 773, "#b9842f", 3)
-text(634, 701, "moving", 25, GRAY, family=SANS, ha="center")
-rect(1190, 737, 350, 65, "#eadff0", PURPLE, 2)
-car(1035, 754, BLUE, outline=True)
-car(1220, 754, "#dc9c3e", outline=True)
-car(1435, 754, "#dc9c3e", outline=True)
-arrow(1118, 771, 1210, 771, BLUE, 3)
-text(1220, 699, "brake", 25, INK, family=SANS)
-text(1410, 699, "continue", 25, INK, family=SANS)
-text(1244, 819, "Possible future occupancy", 26, PURPLE, family=SANS, ha="center")
-arrow(830, 749, 880, 749, NAVY, 3)
-heading(1674, 624, "What safe control needs", size=33)
-for yy, num, value, color in (
-    (687, "1", "Anticipate how traffic will move.", BLUE),
-    (749, "2", "Account for prediction error.", PURPLE),
-    (811, "3", "Preserve a safe continuation.", GREEN),
-):
-    text(1674, yy, num, 31, color, "bold", SANS)
-    text(1724, yy, value, 29, INK)
-text(116, 878, "VLM = vision-language model. Its traffic predictions inform control; they do not certify safety.", 29, NAVY)
+for xx in (116, 894):
+    # Sidewalk, curb, road and crosswalk retain identical geometry in both views.
+    rect(xx, 557, 700, 70, "#ece9e3")
+    rect(xx, 627, 700, 145, "#edf1f4")
+    line(xx, 627, xx + 700, 627, "#8896a0", 3)
+    line(xx, 772, xx + 700, 772, "#8896a0", 2)
+    for stripe_y in range(638, 761, 24):
+        rect(xx + 555, stripe_y, 82, 12, "white")
+
+
+def pedestrian(cx, head_y):
+    """A recognizable pedestrian symbol; the same person in the two scenes."""
+    ax.add_patch(Circle((cx, head_y), 10, facecolor=PURPLE, edgecolor=NAVY, linewidth=1))
+    line(cx, head_y + 12, cx, head_y + 34, PURPLE, 6)
+    line(cx, head_y + 19, cx - 15, head_y + 29, PURPLE, 5)
+    line(cx, head_y + 19, cx + 15, head_y + 29, PURPLE, 5)
+    line(cx, head_y + 34, cx - 12, head_y + 54, PURPLE, 5)
+    line(cx, head_y + 34, cx + 12, head_y + 54, PURPLE, 5)
+
+
+# Observed scene: no closing speed between the cars; pedestrian outside the road.
+car(185, 702, BLUE, 94, 42)
+car(469, 702, "#dc9c3e", 94, 42)
+pedestrian(712, 568)
+text(712, 516, "Waiting at the curb", 27, PURPLE, family=SANS, ha="center")
+text(232, 653, "Our car", 26, BLUE, family=SANS, ha="center")
+text(516, 653, "Lead vehicle", 26, INK, family=SANS, ha="center")
+arrow(290, 723, 382, 723, BLUE, 3)
+arrow(574, 723, 666, 723, "#b9842f", 3)
+text(466, 788, "Both vehicles travel at the same speed.", 27, INK, ha="center")
+
+# One possible future: entering pedestrian -> lead braking -> gap closes.
+car(1080, 702, BLUE, 94, 42)
+car(1280, 702, "#dc9c3e", 94, 42)
+rect(1278, 705, 6, 10, RED)
+rect(1278, 731, 6, 10, RED)
+pedestrian(1490, 680)
+arrow(1490, 584, 1490, 660, PURPLE, 3)
+text(1490, 516, "May enter the crosswalk", 27, PURPLE, family=SANS, ha="center")
+text(1127, 653, "Our car", 26, BLUE, family=SANS, ha="center")
+text(1327, 653, "Lead vehicle brakes", 26, RED, family=SANS, ha="center")
+arrow(1185, 723, 1277, 723, BLUE, 3)
+text(1244, 788, "The gap closes if our car maintains speed.", 27, INK, ha="center")
+arrow(828, 701, 882, 701, NAVY, 3)
+
+y = para(1674, 517,
+    "A pedestrian waiting at the curb may enter the crosswalk, causing the lead vehicle to brake.",
+    718, size=30, leading=39)
+y = para(1674, y + 24,
+    "With equal vehicle speeds and the pedestrian at the curb, constant-velocity "
+    "time-to-collision predicts no conflict; it does not anticipate crossing or braking.",
+    718, size=30, leading=39)
+check_bottom(y, 822, "pedestrian motivation")
+y = para(116, 840,
+    "The vision-language model (VLM) should use scene context and recent behavior to predict "
+    "whether and when the pedestrian crosses or pauses, and how the lead vehicle responds. "
+    "Control must account for errors in these predictions.", 2276, size=29, leading=36)
+check_bottom(y, 917, "motivation prediction requirement")
 
 # Gatekeeper definitions precede the illustration and the decision rule.
 section(940, 2080, "Preliminaries")

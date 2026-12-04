@@ -47,8 +47,12 @@ spacing across SVG renderers.
 - Calibration and occupancy: `src/pred_safety_autdrive/maneuvers/calibration.py`.
 - VLM prompt and motion forecasts: `src/pred_safety_autdrive/maneuvers/prediction.py`.
 
-The objective uses the user's supplied wording exactly. The motivation contrasts
-a current observation with possible future traffic positions. Gatekeeper defines
+The objective uses the user's supplied wording exactly. The motivation restores
+the original car-pedestrian interaction: a pedestrian at a crosswalk may enter the
+road, prompting the lead vehicle to brake and reducing the following car's gap.
+It distinguishes constant-velocity time-to-collision from predicting the crossing
+and braking events. The figure is a motivating schematic, not a new measured
+result or a claim that only a VLM could predict these events. Gatekeeper defines
 the nominal policy, backup policy, invariant backup set, candidate trajectory and
 committed trajectory before stating the acceptance conditions. Conformal
 prediction is organized as score, calibration threshold and prediction region.
