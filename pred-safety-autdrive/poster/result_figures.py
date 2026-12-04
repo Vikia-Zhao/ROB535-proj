@@ -34,7 +34,7 @@ def draw_recorded_predictions(fig, root, width, height):
         assert all(abs(float(state['time']) - t) < 1e-8 for state, t in zip(states, times))
 
         top = 2950 + row * 210
-        road = fig.add_axes([116 / width, (height - top - 150) / height, 1100 / width, 150 / height])
+        road = fig.add_axes([116 / width, (height - top - 160) / height, 1100 / width, 160 / height])
         road.set_xlim(*xlim)
         road.set_ylim(*ylim)
         road.set_aspect('equal', adjustable='box')

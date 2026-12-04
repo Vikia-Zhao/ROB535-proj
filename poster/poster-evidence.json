@@ -209,21 +209,93 @@
             "file": "seed10006_t04.0_overview.png",
             "page": 6,
             "image_index": 30,
-            "pdf_object": 63
+            "pdf_object": 63,
+            "display_crop_px": [
+              40,
+              0,
+              420,
+              237
+            ],
+            "pedestrian_boxes_px": [
+              [
+                194,
+                55,
+                208,
+                74
+              ],
+              [
+                230,
+                79,
+                244,
+                102
+              ]
+            ],
+            "pedestrian_label_px": [
+              70,
+              24
+            ]
           },
           {
             "time_s": 8.5,
             "file": "seed10006_t08.5_overview.png",
             "page": 7,
             "image_index": 38,
-            "pdf_object": 75
+            "pdf_object": 75,
+            "display_crop_px": [
+              40,
+              0,
+              420,
+              236
+            ],
+            "pedestrian_boxes_px": [
+              [
+                193,
+                56,
+                207,
+                74
+              ],
+              [
+                197,
+                102,
+                212,
+                125
+              ]
+            ],
+            "pedestrian_label_px": [
+              70,
+              24
+            ]
           },
           {
             "time_s": 27.5,
             "file": "seed10006_t27.5_overview.png",
             "page": 8,
             "image_index": 46,
-            "pdf_object": 87
+            "pdf_object": 87,
+            "display_crop_px": [
+              40,
+              0,
+              420,
+              236
+            ],
+            "pedestrian_boxes_px": [
+              [
+                390,
+                167,
+                407,
+                198
+              ],
+              [
+                405,
+                161,
+                419,
+                194
+              ]
+            ],
+            "pedestrian_label_px": [
+              180,
+              194
+            ]
           }
         ]
       },
@@ -237,26 +309,87 @@
             "file": "seed10019_t04.0_overview.png",
             "page": 12,
             "image_index": 70,
-            "pdf_object": 127
+            "pdf_object": 127,
+            "display_crop_px": [
+              40,
+              0,
+              420,
+              236
+            ],
+            "pedestrian_boxes_px": [
+              [
+                218,
+                82,
+                232,
+                103
+              ]
+            ],
+            "pedestrian_label_px": [
+              70,
+              24
+            ]
           },
           {
             "time_s": 6.0,
             "file": "seed10019_t06.0_overview.png",
             "page": 14,
             "image_index": 78,
-            "pdf_object": 143
+            "pdf_object": 143,
+            "display_crop_px": [
+              40,
+              0,
+              420,
+              237
+            ],
+            "pedestrian_boxes_px": [
+              [
+                197,
+                95,
+                211,
+                116
+              ]
+            ],
+            "pedestrian_label_px": [
+              70,
+              24
+            ]
           },
           {
             "time_s": 28.0,
             "file": "seed10019_t28.0_overview.png",
             "page": 15,
             "image_index": 86,
-            "pdf_object": 155
+            "pdf_object": 155,
+            "display_crop_px": [
+              40,
+              0,
+              420,
+              236
+            ],
+            "pedestrian_boxes_px": [
+              [
+                252,
+                80,
+                267,
+                103
+              ],
+              [
+                305,
+                111,
+                320,
+                140
+              ]
+            ],
+            "pedestrian_label_px": [
+              70,
+              24
+            ]
           }
         ]
       }
     ],
-    "limitations": "Only the contact sheet was supplied, not raw CARLA trajectories or episode logs. Frames are unchanged embedded PDF images (420 pixels wide). The sequence shows motion at labeled times; it does not reconstruct a metric trajectory or assume a fixed camera. Time-to-goal values retain the source table's definition. The table alone does not establish a VLM safety advantage over the other Gatekeeper predictors."
+    "limitations": "Only the contact sheet was supplied, not raw CARLA trajectories or episode logs. Frames are unchanged embedded PDF images (420 pixels wide). The sequence shows motion at labeled times; it does not reconstruct a metric trajectory or assume a fixed camera. Time-to-goal values retain the source table's definition. The table alone does not establish a VLM safety advantage over the other Gatekeeper predictors.",
+    "figure_annotations": "Manual callouts to the visible foreground pedestrians, checked against the supplied frames; not detector output. Coordinates are in the original image. The display crops 40 pixels of empty grass from the left, preserving the car and labeled people, and applies one uniform scale. Original PNGs are unchanged."
   },
   "scope": "PSS event-to-occupancy pipeline with Gatekeeper, not the PSS backup-CBF filter",
   "method_input": {

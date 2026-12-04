@@ -73,8 +73,14 @@ and rejects missing glyphs or overfull TeX boxes.
   and the full five-controller table transcribed from page 2. The CARLA panel
   starts with the Town15 scenario schematic, then shows three timestamped
   overview frames each for seeds 10006 and 10019, followed by the table.
-  Frames are the original 420-pixel-wide PDF images without generative edits,
-  trajectory overlays, or inferred camera geometry. The timestamps and table
+  Original 420-pixel-wide PDF images are preserved without generative edits,
+  trajectory overlays, or inferred camera geometry. The display crops 40 pixels
+  of empty grass from the left and uniformly scales the remaining view, making
+  scene content about 10% larger. Manually checked foreground pedestrian boxes,
+  leader arrows, and labels are vector overlays; their source-pixel coordinates
+  and the crop are recorded per frame in `assets/carla/results.json`. These are
+  figure annotations, not detector output. MuJoCo road views are 160 pt high
+  (about 7% larger) and retain equal x/y scales. The timestamps and table
   are vector text. The source's 30 held-out seeds use physics ego, replayed
   exogenous traffic, and cached VLM answers. Raw CARLA episode logs were not
   provided, so these numbers are reported from the supplied evidence rather

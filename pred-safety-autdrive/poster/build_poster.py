@@ -16,6 +16,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import matplotlib.patheffects as path_effects
 from matplotlib.font_manager import FontProperties, findfont
 from matplotlib.patches import Circle, FancyArrowPatch, Rectangle
 from PIL import Image
@@ -271,9 +272,9 @@ text(1530, 2878, "Lead car", 21, INK)
 text(1750, 2878, "Pedestrians", 21, PURPLE)
 text(2170, 2878, "Oncoming", 21, PURPLE)
 
-# Exact embedded frames from the supplied PDF, with external vector timestamps.
+# Source frames stay unchanged; display crops and vector callouts aid visibility.
 for row_index, example in enumerate(carla_results["examples"]):
-    yy = 2998 + 285 * row_index
+    yy = 2990 + 300 * row_index
     heading(1280, yy, example["title"], size=29)
     text(2392, yy + 4, f"Seed {example['seed']}", 23, GRAY, ha="right")
     for col, frame in enumerate(example["frames"]):
@@ -282,26 +283,52 @@ for row_index, example in enumerate(carla_results["examples"]):
         if col < 2:
             arrow(xx + 310, yy + 52, xx + 425, yy + 52, GRAY, 1.5)
         path = carla_assets / frame["file"]
-        with Image.open(path) as still:
-            frame_height = 360 * still.height / still.width
-        image(xx, yy + 66, 360, frame_height, path, interpolation="none")
+        left, top, right, bottom = frame["display_crop_px"]
+        scale = 360 / (right - left)
+        frame_height = (bottom - top) * scale
+        frame_y = yy + 62
+        image(xx, frame_y, 360, frame_height, path,
+              crop=frame["display_crop_px"], interpolation="none")
+        label = "Pedestrians" if len(frame["pedestrian_boxes_px"]) > 1 else "Pedestrian"
+        label_x, label_y = frame["pedestrian_label_px"]
+        label_x, label_y = xx + (label_x - left) * scale, frame_y + (label_y - top) * scale
+        tag = text(label_x, label_y, label, 20, "white", "bold", SANS)
+        tag.set_zorder(5)
+        tag.set_bbox(dict(facecolor=NAVY, edgecolor=YELLOW, linewidth=1,
+                          boxstyle="round,pad=0.2"))
+        label_width = renderer.get_text_width_height_descent(
+            label, FontProperties(family=SANS, weight="bold", size=20), False)[0]
+        for x0, y0, x1, y1 in frame["pedestrian_boxes_px"]:
+            assert left <= x0 < x1 <= right and top <= y0 < y1 <= bottom
+            bx, by = xx + (x0 - left) * scale, frame_y + (y0 - top) * scale
+            bw, bh = (x1 - x0) * scale, (y1 - y0) * scale
+            box = rect(bx, by, bw, bh, "none", YELLOW, 1.8, zorder=4)
+            box.set_path_effects([path_effects.Stroke(linewidth=3.6, foreground=NAVY),
+                                  path_effects.Normal()])
+            leader = FancyArrowPatch((label_x + label_width + 5, label_y + 12),
+                                     (bx - 3, by + bh / 2), arrowstyle="->",
+                                     mutation_scale=12, linewidth=1.8, color=YELLOW,
+                                     zorder=3)
+            leader.set_path_effects([path_effects.Stroke(linewidth=3.6, foreground=NAVY),
+                                     path_effects.Normal()])
+            ax.add_patch(leader)
 
 # Preserve all comparisons in the supplied table, including the non-VLM filters.
-tx, ty = 1280, 3565
+tx, ty = 1280, 3585
 rect(tx, ty, 1112, 32, "#eef2f5")
 text(tx + 10, ty + 4, "Controller", 22, NAVY, "bold", SANS)
 for xx, label in ((1915, "Goals"), (2060, "Collisions"), (2285, "Time to goal")):
     text(xx, ty + 4, label, 22, NAVY, "bold", SANS, ha="center")
 for i, row in enumerate(carla_results["controllers"]):
-    yy = ty + 35 + i * 29
+    yy = ty + 32 + i * 27
     if i == 0:
-        rect(tx, yy - 2, 1112, 29, "#fff6d5")
+        rect(tx, yy - 2, 1112, 27, "#fff6d5")
     text(tx + 10, yy, row["label"], 22, INK, family=SANS)
     text(1915, yy, f"{row['goals']}/{carla_results['test_seeds']}", 22, NAVY, "bold", SANS, ha="center")
     text(2060, yy, str(row["collisions"]), 22, NAVY, "bold", SANS, ha="center")
     text(2285, yy, f"{row['time_to_goal_s']:.1f} s", 22, NAVY, "bold", SANS, ha="center")
-    line(tx, yy + 26, 2392, yy + 26, LIGHT, 1)
-text(1280, 3754, "30 held-out seeds; physics ego; replayed traffic; cached VLM answers.", 22, GRAY)
+    line(tx, yy + 25, 2392, yy + 25, LIGHT, 1)
+text(1280, 3759, "30 held-out seeds; physics ego; replayed traffic; cached VLM answers.", 21, GRAY)
 
 # Compact, readable references. Links are active in the PDF and SVG.
 line(116, 3810, 2392, 3810, YELLOW, 4)
