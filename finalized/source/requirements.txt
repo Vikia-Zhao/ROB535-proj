@@ -1,0 +1,6 @@
+numpy<2
+matplotlib==3.8.2
+Pillow==10.2.0
+pypdf==6.21.4
+lxml
+reportlab
