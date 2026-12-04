@@ -72,21 +72,19 @@
 \draw[->,navy,line width=2bp] (2066,566) -- (2066,600) -- (210,600) -- (210,566);
 \node[anchor=north,fill=white,inner sep=7bp] at (1138,578) {Execute the first part of the committed plan; observe again and repeat.};
 
-% Field meanings apply to every prediction, independently of the worked example.
-\node[title] at (0,650) {VLM output fields};
-\node[prose] at (0,714) {continue: estimate speed if the observed motion continues.};
-\node[prose] at (0,770) {brake: predict a lower speed; zero means a stop.};
-\node[prose] at (0,826) {target\_speed: speed the traffic car is predicted to approach (m/s).};
-\node[prose] at (0,882) {delay: time before the speed change begins (s).};
-\node[prose] at (0,948) {These describe another car's motion, not our car's commands.};
+% The prompt supplies the discrete action vocabulary; speed/delay are numeric.
+\node[title] at (0,650) {Possible choices};
+\node[prose] at (0,714) {The prompt limits actions to those supported by the motion model.};
+\node[prose] at (0,782) {continue: continue observed motion.\\brake: slow down or stop.};
+\node[prose] at (0,892) {Target speed and delay remain numerical predictions.};
 
 % Deliberately illustrative, not a recorded VLM query or measured result.
 \begin{scope}[shift={(1164,0)}]
-\node[title] at (0,650) {Prompt and response example (illustrative)};
-\node[prose] at (0,714) {Prompt: Car ahead approaches stopped traffic at 8 m/s.\\Predict continue or brake; return action, target\_speed,\\and delay.};
-\filldraw[fill=blue!4,draw=blue!30,line width=1bp] (0,848) rectangle (1112,900);
-\node[prose] at (16,859) {Response: action = brake, target\_speed = 2, delay = 1};
-\node[prose] at (0,922) {Forecast: hold 8 m/s for 1 s, then slow toward 2 m/s.};
+\node[title] at (0,650) {Prompt and JSON response (example)};
+\node[prose] at (0,714) {Car ahead approaches stopped traffic at 8 m/s. Choose continue\\or brake; predict target speed (m/s) and delay before the change (s).};
+\filldraw[fill=blue!4,draw=blue!30,line width=1bp] (0,808) rectangle (1112,913);
+\node[prose] at (20,820) {\texttt{\{"action": "brake",}\\\texttt{\phantom{\{}\detokenize{"target_speed": 2, "delay": 1}\}}};
+\node[prose] at (0,938) {After 1 s, slow from 8 m/s toward 2 m/s.};
 \end{scope}
 \node[prose] at (0,1000) {Assumptions: known traffic routes and speed bounds; no new cars. Backup safety depends on these bounds remaining valid.};
 \end{scope}

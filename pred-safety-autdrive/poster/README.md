@@ -85,8 +85,10 @@ every car, issued forecast and future step. Calibration counts are reported in
 the results section. The rectangle is a center region, not the car footprint.
 The method uses one left-to-right row: Observe, Predict, Forecast, Occupancy,
 Gatekeeper. Each numbered stage has a visual, a brief description, and an output
-box. Below the row, concise definitions distinguish continue, brake, target_speed
-and delay. A small illustrative prompt/response example shows a traffic car
+box. Below the row, a compact "Possible choices" block explains that the prompt
+limits the action vocabulary to the motion model's supported behaviors:
+continue or brake. Speed and delay remain numerical predictions. A short prompt
+and a JSON response show a traffic car
 approaching stopped traffic at 8 m/s: brake, target_speed 2 m/s, delay 1 s.
 This means maintain the measured speed for the delay, then decelerate toward the
 target; it does not mean the target is reached at the end of the delay.
