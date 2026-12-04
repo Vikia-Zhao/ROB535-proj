@@ -460,6 +460,8 @@ fig.savefig(stem.with_suffix(".svg"))
 svg_path = stem.with_suffix(".svg")
 svg = svg_path.read_text()
 svg = svg.replace('width="2448pt" height="4032pt"', 'width="34in" height="56in"', 1)
+# Preserve the logo's source pixels while allowing smooth SVG zoom/display.
+svg = svg.replace("image-rendering:crisp-edges;image-rendering:pixelated", "image-rendering:auto")
 font_css = []
 for family in (SERIF, SANS):
     for weight in ("normal", "bold"):
