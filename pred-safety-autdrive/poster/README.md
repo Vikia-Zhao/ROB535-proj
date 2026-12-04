@@ -74,10 +74,16 @@ label the rejected, committed, and earlier valid candidates. The description
 uses the paper's nominal construction (Definitions 5–8), without presenting its
 robust theorem. The schematic uses position and velocity,
 not a claim that an arbitrary stopped car is safe in moving traffic. Conformal
-prediction now shows a predicted/observed position pair next to the episode
-maximum error, followed by the finite-sample calibration threshold and a
-rectangle of possible centers for a new forecast. The rectangle is a center
-region, not the physical car footprint.
+prediction starts with its purpose: size an uncertainty region using past
+forecast errors. A labeled, illustrative one-coordinate example compares a
+10 m forecast with an 11.2 m observation and uses a 1 m training scale. It
+then defines R_i as one maximum scaled error for an entire calibration episode,
+selects q as the largest of 19 episode scores for the implemented 95% target,
+and adds q times the training scales around a new predicted center. The
+finite-sample rank is `ceil((19 + 1) * 0.95) = 19`; selecting the largest score
+is specific to this calibration size and target. The implemented error is the scaled 2D Euclidean norm over every car, issued
+forecast and future step. The numerical example is explanatory, not a recorded
+measurement. The rectangle is a center region, not the physical car footprint.
 The method has five illustrated steps with explicit observations, VLM outputs,
 motion forecasts, occupied regions and executed commands.
 

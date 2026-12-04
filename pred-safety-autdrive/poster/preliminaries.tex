@@ -50,35 +50,28 @@ $};
 
 \begin{scope}[shift={(1164,0)}]
 \node[title] at (0,0) {Conformal prediction [3]};
-\node[prose] at (0,62) {1. Use held-out episodes to measure prediction errors.};
-% One forecast/observation pair illustrates the error entering calibration.
-\fill[gray!5] (20,110) rectangle (500,235);
-\node[anchor=north] at (126,116) {Predicted $\mu$};
-\node[anchor=north] at (386,116) {Observed $p$};
-\fill[blue] (126,181) circle (5bp);
-\draw[red,line width=3bp] (379,201) -- (393,215) (379,215) -- (393,201);
-\draw[->,red,line width=2bp] (134,182) -- (376,207);
-\node[anchor=south,text=red] at (263,183) {error};
-\node[anchor=north] at (810,153) {$\displaystyle
- R_i=\max_a\left\|(p_{i,a}-\mu_{i,a})/\sigma_a\right\|_2.
+\node[prose] at (0,62) {Purpose: use past errors to size uncertainty regions for new traffic forecasts.};
+\node[prose] at (0,110) {1. Offline: compare forecasts with recorded positions.};
+% Teaching example only: one coordinate of one car at one future time.
+% The implemented score below uses the scaled 2D Euclidean error.
+\fill[gray!5] (0,158) rectangle (1110,294);
+\node[prose] at (20,166) {Example: one car, one future time, one coordinate.};
+\node[prose] at (20,208) {Prediction $\mu=10\,\mathrm m$ $\longrightarrow$ observed $p=11.2\,\mathrm m$ $\longrightarrow$ error $1.2\,\mathrm m$.};
+\node[prose] at (20,250) {Training scale $\sigma=1\,\mathrm m$ $\longrightarrow$ scaled error $|11.2-10|/1=1.2$.};
+\node[prose] at (0,314) {$R_i$: the largest scaled prediction error in driving episode $i$ (one run).};
+\node[anchor=north] at (556,356) {$\displaystyle
+ R_i=\max_{\text{episode }i}\left\|(p-\mu)/\sigma\right\|_2.
 $};
-\node[anchor=north] at (810,204) {Worst scaled error in episode $i$};
-\node[prose,text width=1110bp] at (0,252) {$\sigma>0$: coordinate error scales fixed using training data; divide coordinatewise. Index $a$ covers every car, forecast issue time and future step.};
-\node[prose] at (0,344) {2. Choose target coverage $1-\alpha$; sort $n$ episode scores to select $q$.};
-\node[anchor=north] at (556,388) {$\displaystyle
- k=\left\lceil(n+1)(1-\alpha)\right\rceil,\qquad q=R_{(k)}.
-$};
-\node[prose] at (0,436) {For $n=19$ episodes and $\alpha=0.05$, $q$ is the largest score.};
-\node[prose] at (0,489) {3. New forecast: add the calibrated position margin.};
-% One future time: a predicted center, surrounded by its calibrated error box.
-% This diagram shows center uncertainty, not a vehicle footprint.
-\filldraw[fill=purple!14,draw=purple,line width=2bp] (40,544) rectangle (360,611);
-\fill[blue] (200,577.5) circle (5bp);
-\node[anchor=west] at (214,577.5) {$\mu_a$};
-\node[anchor=north] at (200,622) {Possible car centers};
-\node[anchor=north] at (790,545) {$\displaystyle C_a=\mu_a+[-q\sigma_a,\,q\sigma_a].$};
-\node[prose] at (470,600) {$q\sigma_a$ sets the rectangle's half-widths.};
-\node[prose,text width=1110bp] at (0,674) {Frozen predictor; independent calibration/test episodes from one distribution: at least 95\% joint coverage of a new episode's sampled positions. Not collision probability.};
+\node[prose] at (0,404) {All cars, issued forecasts and future steps; divide coordinates by their scales.};
+\node[prose] at (0,452) {2. Set an error threshold $q$ using 19 held-out driving runs.};
+\node[prose] at (0,494) {For our 95\% target: $q=\max\{R_1,\ldots,R_{19}\}$.};
+\node[prose] at (0,544) {3. Online: expand each new predicted center into a region $C$.};
+\filldraw[fill=purple!14,draw=purple,line width=2bp] (40,590) rectangle (360,641);
+\fill[blue] (200,615.5) circle (5bp);
+\node[anchor=west] at (214,615.5) {$\mu$};
+\node[anchor=north] at (790,584) {$\displaystyle C=\mu+[-q\sigma,\,q\sigma].$};
+\node[prose] at (500,630) {Half-widths: $q\sigma$.};
+\node[prose,text width=1110bp] at (0,674) {Frozen predictor; independent calibration/test episodes from one distribution: at least 95\% coverage of all sampled positions in a new episode. Not collision probability.};
 \end{scope}
 \end{scope}
 \end{tikzpicture}
