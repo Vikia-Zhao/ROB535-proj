@@ -83,10 +83,15 @@ infinite if that rank exceeds n. The predicted center is expanded by q times
 the training scales. The implemented error is the scaled 2D Euclidean norm over
 every car, issued forecast and future step. Calibration counts are reported in
 the results section. The rectangle is a center region, not the car footprint.
-The method uses one left-to-right row: Observe, Predict, Simulate, Occupancy,
+The method uses one left-to-right row: Observe, Predict, Forecast, Occupancy,
 Gatekeeper. Each numbered stage has a visual, a brief description, and an output
-box. The VLM action choices are defined beside its speed and delay outputs.
-Forecast dots represent alternative car centers at one future time; the
+box. Below the row, concise definitions distinguish continue, brake, target_speed
+and delay. A small illustrative prompt/response example shows a traffic car
+approaching stopped traffic at 8 m/s: brake, target_speed 2 m/s, delay 1 s.
+This means maintain the measured speed for the delay, then decelerate toward the
+target; it does not mean the target is reached at the end of the delay.
+The example is explanatory, not a recorded VLM call or an additional result.
+The pipeline remains the main diagram. Forecast dots represent alternative car centers at one future time; the
 occupancy graphic labels the possible-center boundary and the filled area that
 includes the car body. Descriptions explain the conformal margin, route/speed
 restriction and footprint expansion. Gatekeeper uses bicycle-model candidates,
@@ -96,7 +101,7 @@ Acceleration and steering close the loop through the next observation.
 The poster presents the implemented PSS-style event-to-motion-to-occupancy
 pipeline with Gatekeeper as the safety filter. It does not claim to implement
 PSS's backup-CBF optimization. Motivation, Gatekeeper, the conformal error/center-region diagrams
-and method panels 2-5 are explanatory illustrations, not measured trajectories
+and method panels 2-5 and the prompt/response example are explanatory illustrations, not measured trajectories
 or calibration values. The preliminaries use simplified notation: the backup set is B (C_k in the
 paper), S denotes a safe-state set, and time zero is the current update. The
 candidate must evolve under vehicle dynamics from the current state; it is not

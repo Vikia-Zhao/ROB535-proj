@@ -343,7 +343,13 @@ manifest = {
         "record": "data/maneuvers/lane_change/23000/code-as-world/model-responses.json",
         "cache_key": "e8c05297743f379679b7be3ee0c950c0fb4d64c38037af7dab6468570c99fba1",
     },
-    "method_flow": ["Observe", "Predict", "Simulate", "Occupancy", "Gatekeeper"],
+    "method_flow": ["Observe", "Predict", "Forecast", "Occupancy", "Gatekeeper"],
+    "method_worked_example": {
+        "kind": "illustrative; not a recorded model response",
+        "scene": "Traffic car approaches stopped traffic at 8 m/s",
+        "action": "brake", "target_speed_mps": 2, "delay_seconds": 1,
+        "meaning": "Hold current speed during the delay, then decelerate toward the target",
+    },
     "latex_sources": ["panel_style.tex", "motivation.tex", "preliminaries.tex", "method.tex"],
     "illustrations": ["motivation", "Gatekeeper", "conformal error and center region", "method panels 2-5"],
 }

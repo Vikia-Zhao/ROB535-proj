@@ -43,10 +43,18 @@
   "method_flow": [
     "Observe",
     "Predict",
-    "Simulate",
+    "Forecast",
     "Occupancy",
     "Gatekeeper"
   ],
+  "method_worked_example": {
+    "kind": "illustrative; not a recorded model response",
+    "scene": "Traffic car approaches stopped traffic at 8 m/s",
+    "action": "brake",
+    "target_speed_mps": 2,
+    "delay_seconds": 1,
+    "meaning": "Hold current speed during the delay, then decelerate toward the target"
+  },
   "latex_sources": [
     "panel_style.tex",
     "motivation.tex",
