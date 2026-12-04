@@ -71,7 +71,19 @@
         "trajectory.csv",
         "forecasts.json.gz",
         "metrics.json"
-      ]
+      ],
+      "display_limits_xy": [
+        [
+          5,
+          90
+        ],
+        [
+          -8.7,
+          5.05
+        ]
+      ],
+      "display_points_per_metre": 12.8,
+      "display_scale_vs_70e339d": 1.2
     },
     {
       "kind": "lane_change",
@@ -109,7 +121,19 @@
         "trajectory.csv",
         "forecasts.json.gz",
         "metrics.json"
-      ]
+      ],
+      "display_limits_xy": [
+        [
+          10,
+          60
+        ],
+        [
+          -4.25,
+          4.25
+        ]
+      ],
+      "display_points_per_metre": 18.823529411764707,
+      "display_scale_vs_70e339d": 1.2
     },
     {
       "kind": "overtaking",
@@ -147,7 +171,19 @@
         "trajectory.csv",
         "forecasts.json.gz",
         "metrics.json"
-      ]
+      ],
+      "display_limits_xy": [
+        [
+          24,
+          82
+        ],
+        [
+          -4.25,
+          4.25
+        ]
+      ],
+      "display_points_per_metre": 18.823529411764707,
+      "display_scale_vs_70e339d": 1.2
     }
   ],
   "fresh_vlm_calls": 36,
@@ -211,10 +247,10 @@
             "image_index": 30,
             "pdf_object": 63,
             "display_crop_px": [
-              40,
-              0,
+              103.33333333333331,
+              35,
               420,
-              237
+              232.5
             ],
             "pedestrian_boxes_px": [
               [
@@ -231,9 +267,12 @@
               ]
             ],
             "pedestrian_label_px": [
-              70,
-              24
-            ]
+              120,
+              195
+            ],
+            "display_scale_vs_70e339d": 1.2,
+            "previous_display_points_per_pixel": 0.9473684210526315,
+            "display_points_per_pixel": 1.1368421052631579
           },
           {
             "time_s": 8.5,
@@ -242,10 +281,10 @@
             "image_index": 38,
             "pdf_object": 75,
             "display_crop_px": [
-              40,
-              0,
+              103.33333333333331,
+              35,
               420,
-              236
+              231.66666666666669
             ],
             "pedestrian_boxes_px": [
               [
@@ -262,9 +301,12 @@
               ]
             ],
             "pedestrian_label_px": [
-              70,
-              24
-            ]
+              120,
+              195
+            ],
+            "display_scale_vs_70e339d": 1.2,
+            "previous_display_points_per_pixel": 0.9473684210526315,
+            "display_points_per_pixel": 1.1368421052631579
           },
           {
             "time_s": 27.5,
@@ -273,10 +315,10 @@
             "image_index": 46,
             "pdf_object": 87,
             "display_crop_px": [
-              40,
-              0,
+              103.33333333333331,
+              35,
               420,
-              236
+              231.66666666666669
             ],
             "pedestrian_boxes_px": [
               [
@@ -293,9 +335,12 @@
               ]
             ],
             "pedestrian_label_px": [
-              180,
-              194
-            ]
+              125,
+              198
+            ],
+            "display_scale_vs_70e339d": 1.2,
+            "previous_display_points_per_pixel": 0.9473684210526315,
+            "display_points_per_pixel": 1.1368421052631579
           }
         ]
       },
@@ -311,10 +356,10 @@
             "image_index": 70,
             "pdf_object": 127,
             "display_crop_px": [
-              40,
-              0,
+              103.33333333333331,
+              35,
               420,
-              236
+              231.66666666666669
             ],
             "pedestrian_boxes_px": [
               [
@@ -325,9 +370,12 @@
               ]
             ],
             "pedestrian_label_px": [
-              70,
-              24
-            ]
+              120,
+              195
+            ],
+            "display_scale_vs_70e339d": 1.2,
+            "previous_display_points_per_pixel": 0.9473684210526315,
+            "display_points_per_pixel": 1.1368421052631579
           },
           {
             "time_s": 6.0,
@@ -336,10 +384,10 @@
             "image_index": 78,
             "pdf_object": 143,
             "display_crop_px": [
-              40,
-              0,
+              103.33333333333331,
+              35,
               420,
-              237
+              232.5
             ],
             "pedestrian_boxes_px": [
               [
@@ -350,9 +398,12 @@
               ]
             ],
             "pedestrian_label_px": [
-              70,
-              24
-            ]
+              120,
+              195
+            ],
+            "display_scale_vs_70e339d": 1.2,
+            "previous_display_points_per_pixel": 0.9473684210526315,
+            "display_points_per_pixel": 1.1368421052631579
           },
           {
             "time_s": 28.0,
@@ -361,10 +412,10 @@
             "image_index": 86,
             "pdf_object": 155,
             "display_crop_px": [
-              40,
-              0,
+              103.33333333333331,
+              35,
               420,
-              236
+              231.66666666666669
             ],
             "pedestrian_boxes_px": [
               [
@@ -381,15 +432,18 @@
               ]
             ],
             "pedestrian_label_px": [
-              70,
-              24
-            ]
+              120,
+              195
+            ],
+            "display_scale_vs_70e339d": 1.2,
+            "previous_display_points_per_pixel": 0.9473684210526315,
+            "display_points_per_pixel": 1.1368421052631579
           }
         ]
       }
     ],
     "limitations": "Only the contact sheet was supplied, not raw CARLA trajectories or episode logs. Frames are unchanged embedded PDF images (420 pixels wide). The sequence shows motion at labeled times; it does not reconstruct a metric trajectory or assume a fixed camera. Time-to-goal values retain the source table's definition. The table alone does not establish a VLM safety advantage over the other Gatekeeper predictors.",
-    "figure_annotations": "Manual callouts to the visible foreground pedestrians, checked against the supplied frames; not detector output. Coordinates are in the original image. The display crops 40 pixels of empty grass from the left, preserving the car and labeled people, and applies one uniform scale. Original PNGs are unchanged."
+    "figure_annotations": "Manual callouts to visible foreground pedestrians, checked against supplied frames; not detector output. Coordinates refer to original images. An exact uniform 1.2x zoom relative to commit 70e339d crops only background, preserving the ego car and all labeled people. Original PNGs remain unchanged; fractional crop coordinates are implemented by vector clipping without resampling."
   },
   "scope": "PSS event-to-occupancy pipeline with Gatekeeper, not the PSS backup-CBF filter",
   "method_input": {

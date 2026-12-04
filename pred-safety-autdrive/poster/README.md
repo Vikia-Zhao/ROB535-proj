@@ -33,13 +33,21 @@ The builder requires a Python version supported by Matplotlib 3.8.2 (for example
 3.12). It reads archived results, not a new simulation. It also writes an evidence
 manifest and a PNG review image. The motivation, preliminaries and method use `motivation.tex`,
 `preliminaries.tex` and `method.tex`, with one shared typography definition in `panel_style.tex`: 32 bp regular body text and
-40 bp bold titles, enlarged to 48 bp in the method panel. All three panels select standard Computer Modern text and
+48 bp bold titles. The yellow left-side section titles are 34.8 pt (previously
+29 pt), and the MuJoCo scenario titles are 36 pt (previously 30 pt).
+All three panels select standard Computer Modern text and
 math through `standardlatexfonts`.
 Tectonic compiles the actual LaTeX; `latex_panels.py` merges
 those vector pages into the PDF and their Cairo vector exports into the SVG.
 Both formats preserve equation spacing. These panels remain editable through
 the TeX sources; their SVG glyphs are outlined. The motivation is a transparent LaTeX text overlay on the existing car/pedestrian
-drawing; its wording and scene geometry are preserved. Other poster prose remains
+drawing; its scene geometry is preserved and explanatory prose is compressed.
+Compared with commit `70e339d`, the motivation's explanatory prose has 45 words
+instead of 62 (27% fewer), and the conformal prose has 72 instead of 102
+(29% fewer), excluding math and figure labels. The maximum's scope is written
+directly in the score equation instead of repeated in a separate sentence.
+All symbol definitions, steps, equations, and coverage assumptions remain.
+Other poster prose remains
 SVG text with embedded fonts. No panel is rasterized. The builder checks text bounds
 and rejects missing glyphs or overfull TeX boxes.
 
@@ -74,13 +82,17 @@ and rejects missing glyphs or overfull TeX boxes.
   starts with the Town15 scenario schematic, then shows three timestamped
   overview frames each for seeds 10006 and 10019, followed by the table.
   Original 420-pixel-wide PDF images are preserved without generative edits,
-  trajectory overlays, or inferred camera geometry. The display crops 40 pixels
-  of empty grass from the left and uniformly scales the remaining view, making
-  scene content about 10% larger. Manually checked foreground pedestrian boxes,
+  trajectory overlays, or inferred camera geometry. The display uses exactly
+  1.2 times the points per source pixel used in commit `70e339d`. Fractional
+  background crops are applied by vector clipping, without resampling or
+  stretching the source; all labeled people and the ego car remain visible.
+  Manually checked foreground pedestrian boxes,
   leader arrows, and labels are vector overlays; their source-pixel coordinates
   and the crop are recorded per frame in `assets/carla/results.json`. These are
-  figure annotations, not detector output. MuJoCo road views are 160 pt high
-  (about 7% larger) and retain equal x/y scales. The timestamps and table
+  figure annotations, not detector output. MuJoCo views likewise use exactly
+  1.2 times the previous points per metre, retain equal x/y scales, and include
+  the complete displayed trajectories and occupied regions. Display limits and
+  scale factors are included in the evidence manifest. The timestamps and table
   are vector text. The source's 30 held-out seeds use physics ego, replayed
   exogenous traffic, and cached VLM answers. Raw CARLA episode logs were not
   provided, so these numbers are reported from the supplied evidence rather

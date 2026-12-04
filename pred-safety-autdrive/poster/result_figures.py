@@ -11,9 +11,9 @@ def draw_recorded_predictions(fig, root, width, height):
     # Each view shows a declared interval from a completed held-out episode.
     # Aggregate outcomes in the poster still include the two failed runs.
     examples = [
-        ('intersection', 23000, 6.6, 1.0, 1, (0, 95), (-9, 6)),
-        ('lane_change', 23000, 4.0, 2.0, 1, (10, 60), (-5.1, 5.1)),
-        ('overtaking', 23001, 6.0, 6.0, 0, (24, 82), (-5.1, 5.1)),
+        ('intersection', 23000, 6.6, 1.0, 1, (5, 90), (-8.7, 5.05)),
+        ('lane_change', 23000, 4.0, 2.0, 1, (10, 60), (-4.25, 4.25)),
+        ('overtaking', 23001, 6.0, 6.0, 0, (24, 82), (-4.25, 4.25)),
     ]
     blue, purple, ink = '#087fa6', '#8653a2', '#16242e'
     evidence = []
@@ -33,8 +33,11 @@ def draw_recorded_predictions(fig, root, width, height):
         states = [trace[np.argmin(abs(trace['time'] - t))] for t in times]
         assert all(abs(float(state['time']) - t) < 1e-8 for state, t in zip(states, times))
 
-        top = 2950 + row * 210
-        road = fig.add_axes([116 / width, (height - top - 160) / height, 1100 / width, 160 / height])
+        top = (2966, 3196, 3416)[row]
+        plot_height = 176 if kind == 'intersection' else 160
+        # 1.2 times the previous points per metre; retain equal x/y scales.
+        road = fig.add_axes([116 / width, (height - top - plot_height) / height,
+                             1100 / width, plot_height / height])
         road.set_xlim(*xlim)
         road.set_ylim(*ylim)
         road.set_aspect('equal', adjustable='box')
@@ -90,5 +93,9 @@ def draw_recorded_predictions(fig, root, width, height):
             'occupancy_center_xy': future.tolist(),
             'occupancy_half_sizes_xy': radius.tolist(),
             'source_files': ['trajectory.csv', 'forecasts.json.gz', 'metrics.json'],
+            'display_limits_xy': [list(xlim), list(ylim)],
+            'display_points_per_metre': min(1100 / (xlim[1] - xlim[0]),
+                                            plot_height / (ylim[1] - ylim[0])),
+            'display_scale_vs_70e339d': 1.2,
         })
     return evidence

@@ -50,29 +50,28 @@ $};
 
 \begin{scope}[shift={(1164,0)}]
 \node[title] at (0,0) {Conformal prediction [3]};
-\node[prose] at (0,62) {Purpose: position regions with joint coverage $1-\alpha$ for a driving run.};
-\node[prose] at (0,104) {$\alpha$: allowed probability that any sampled position falls outside its region.};
-\node[prose] at (0,152) {1. Offline: compare traffic forecasts with observations.};
+\node[prose] at (0,62) {Goal: jointly cover a new run's sampled positions with probability $\ge 1-\alpha$.};
+\node[prose] at (0,104) {$\alpha$: allowed probability of any position falling outside its region.};
+\node[prose] at (0,152) {1. Score traffic forecasts against observations.};
 \fill[gray!5] (0,197) rectangle (1110,284);
-\node[prose] at (20,205) {Same car and future time: forecast $\mu$, observation $p$; error $p-\mu$.};
-\node[prose] at (20,247) {Scale coordinate errors by $\sigma>0$, fixed from training data.};
-\node[prose] at (0,302) {Episode score $R_i$: largest scaled error in driving run $i$.};
+\node[prose] at (20,205) {Same car/time: forecast $\mu$, observed position $p$.};
+\node[prose] at (20,247) {$\sigma>0$: coordinate scales fixed from training data.};
+\node[prose] at (0,302) {Run score $R_i$: largest scaled error.};
 \node[anchor=north] at (556,344) {$\displaystyle
- R_i=\max_{\text{episode }i}\left\|(p-\mu)/\sigma\right\|_2.
+ R_i=\max_{\substack{\text{cars, issued forecasts,}\\\text{future steps in run }i}}\left\|(p-\mu)/\sigma\right\|_2.
 $};
-\node[prose] at (0,392) {Maximum over all cars, issued forecasts and future steps.};
-\node[prose] at (0,438) {2. Set threshold $q$ from $n$ held-out episode scores.};
+\node[prose] at (0,438) {2. Calibrate $q$ from $n$ held-out run scores.};
 \node[anchor=north] at (556,480) {$\displaystyle
  k=\left\lceil(n+1)(1-\alpha)\right\rceil,\qquad q=R_{(k)}.
 $};
-\node[prose] at (0,526) {$R_{(k)}$: the $k$th smallest score; take $q=\infty$ if $k>n$.};
-\node[prose] at (0,570) {3. Online: expand a new forecast $\mu$ by $q\sigma$ to form region $C$.};
+\node[prose] at (0,526) {$R_{(k)}$: $k$th smallest score; $q=\infty$ if $k>n$.};
+\node[prose] at (0,570) {3. Expand each new forecast by margin $q\sigma$.};
 \filldraw[fill=purple!14,draw=purple,line width=2bp] (40,613) rectangle (360,652);
 \fill[blue] (200,632.5) circle (5bp);
 \node[anchor=west] at (214,632.5) {$\mu$};
 \node[anchor=north] at (790,614) {$\displaystyle C=\mu+[-q\sigma,\,q\sigma].$};
-\node[prose] at (0,662) {Frozen predictor; independent calibration/test runs from the same distribution:};
-\node[prose] at (0,704) {coverage $\ge 1-\alpha$ for all sampled positions in a new run, not collision probability.};
+\node[prose] at (0,662) {Frozen predictor; independent calibration/test runs from one distribution.};
+\node[prose] at (0,704) {Coverage concerns sampled positions, not collision probability.};
 \end{scope}
 \end{scope}
 \end{tikzpicture}

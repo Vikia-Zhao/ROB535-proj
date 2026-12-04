@@ -109,12 +109,12 @@ def arrow(x1, y1, x2, y2, color=NAVY, lw=3):
 
 def section(y, bottom, name):
     rect(22, y, 58, bottom - y, YELLOW)
-    label = text(51, (y + bottom) / 2, name, 29, NAVY, weight="bold", rotation=90, ha="center")
+    label = text(51, (y + bottom) / 2, name, 34.8, NAVY, weight="bold", rotation=90, ha="center")
     label.set_va("center")
     line(91, y, 2400, y, YELLOW, 4, (0, (5, 4)))
 
 
-def heading(x, y, title, color=NAVY, size=40):
+def heading(x, y, title, color=NAVY, size=48):
     text(x, y, title, size, color, "bold")
 
 
@@ -226,31 +226,31 @@ section(1760, 2750, "Method")
 # Results: recorded MuJoCo runs at left; supplied CARLA evidence at right.
 section(2770, 3785, "Results")
 line(1246, 2790, 1246, 3770, "#aab4ba", 2)
-heading(116, 2794, "MuJoCo")
-heading(1280, 2794, "CARLA")
-text(116, 2849, "Blue: recorded motion. Purple dashed: predicted traffic center.", 24, INK)
-text(116, 2879, "Filled car: start. Outlined car / shaded occupancy: end time.", 24, INK)
+heading(116, 2786, "MuJoCo")
+heading(1280, 2786, "CARLA")
+text(116, 2856, "Blue: ego motion. Purple dashes: traffic center forecast.", 23, INK)
+text(116, 2885, "Filled car: start. Outline / shaded occupancy: end.", 22, INK)
 trajectory_evidence = draw_recorded_predictions(fig, ROOT, W, H)
 for i, (kind, label, interval) in enumerate((
         ("intersection", "Intersection", "6.6 to 7.6 s"),
         ("lane_change", "Lane change", "4 to 6 s"),
         ("overtaking", "Overtaking", "6 to 12 s"))):
-    yy = 2910 + 210 * i
+    yy = (2918, 3148, 3368)[i]
     goals = sum(r["goal"] for r in rows if r["kind"] == kind and r["controller"] == "code-as-world")
-    heading(116, yy, label, size=30)
+    heading(116, yy, label, size=36)
     text(1216, yy + 4, f"{interval}  |  {goals}/3 goals", 24, GRAY, ha="right")
-tx, ty = 116, 3565
-rect(tx, ty, 1100, 36, "#eef2f5")
+tx, ty = 116, 3588
+rect(tx, ty, 1100, 32, "#eef2f5")
 text(tx + 10, ty + 4, "Controller", 24, NAVY, "bold", SANS)
 for xx, label in ((915, "Goals"), (1110, "Collisions")):
     text(xx, ty + 4, label, 24, NAVY, "bold", SANS, ha="center")
 for i, (key, label) in enumerate((("code-as-world", "VLM + conformal + Gatekeeper"),
                                  ("nominal", "Nominal (no safety filter)"))):
-    yy = ty + 43 + i * 40
+    yy = ty + 35 + i * 34
     text(tx + 10, yy, label, 25, INK, family=SANS)
     text(915, yy, f"{counts[key]['goals']}/9", 26, NAVY, "bold", SANS, ha="center")
     text(1110, yy, str(counts[key]["collisions"]), 26, NAVY, "bold", SANS, ha="center")
-    line(tx, yy + 34, tx + 1100, yy + 34, LIGHT, 1)
+    line(tx, yy + 31, tx + 1100, yy + 31, LIGHT, 1)
 text(116, 3700, "Three runs per task: intersection, lane change, overtaking.", 23, GRAY)
 text(116, 3728, "Failures: one lane-change deadlock; one overtaking timeout.", 23, GRAY)
 text(116, 3756, "9/9 episodes covered; constant-speed traffic; paused inference.", 23, GRAY)
@@ -287,8 +287,16 @@ for row_index, example in enumerate(carla_results["examples"]):
         scale = 360 / (right - left)
         frame_height = (bottom - top) * scale
         frame_y = yy + 62
-        image(xx, frame_y, 360, frame_height, path,
-              crop=frame["display_crop_px"], interpolation="none")
+        # Keep fractional crop coordinates exact: display the original image
+        # at uniform scale, then clip to the viewport without resampling it.
+        with Image.open(path) as source:
+            source_image = source.convert("RGB")
+        viewport = Rectangle((xx, frame_y), 360, frame_height, transform=ax.transData)
+        photograph = ax.imshow(source_image,
+                               extent=(xx - left * scale, xx + (source_image.width - left) * scale,
+                                       frame_y + (source_image.height - top) * scale, frame_y - top * scale),
+                               aspect="auto", zorder=1, interpolation="none")
+        photograph.set_clip_path(viewport)
         label = "Pedestrians" if len(frame["pedestrian_boxes_px"]) > 1 else "Pedestrian"
         label_x, label_y = frame["pedestrian_label_px"]
         label_x, label_y = xx + (label_x - left) * scale, frame_y + (label_y - top) * scale
