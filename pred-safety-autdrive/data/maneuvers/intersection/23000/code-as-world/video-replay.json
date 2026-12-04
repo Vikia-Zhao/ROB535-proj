@@ -1,0 +1,10 @@
+{
+  "kind": "intersection",
+  "controller": "code-as-world",
+  "seed": 23000,
+  "frames": 277,
+  "source": "data/maneuvers/intersection/23000/code-as-world",
+  "max_state_error": 0.0,
+  "final_replayed_time": 13.859999999999793,
+  "mode": "Archived control replay in MuJoCo; no new VLM inference or outcome evaluation"
+}

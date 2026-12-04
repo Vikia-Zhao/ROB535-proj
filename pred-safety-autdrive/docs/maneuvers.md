@@ -47,9 +47,23 @@ Pure pursuit steers toward the requested lane. A stopping backup returns toward 
 
 ## Predictions and occupancy in the recordings
 
-The left view is the MuJoCo simulation. Amber and purple dots show mean traffic forecasts. Green and coral show our nominal and backup segments. The right view plots all traffic forecast variants and the **occupied rectangles two seconds ahead**, at equal metric scale. A cyan outline shows our planned footprint at that same future time. The filled regions include car size, conformal uncertainty, adjacent-knot union, and bounded movement between forecast knots. They are exactly the rectangles returned by the verifier's `occupancy_at` function, not probabilities or future ground truth.
+The current recording has four labeled panels. Top left shows the actual MuJoCo state now. The other panels show predictions one, two, and three seconds ahead. Each vehicle has the same name and color throughout: cyan is our car; amber and purple are the other two cars. Future traffic-car icons show the forecast mean and physical footprint. Their surrounding shaded rectangles include prediction error, car size, adjacent-knot union, and bounded travel between forecast samples. These are the exact rectangles returned by `occupancy_at`. The cyan future icon is our planned footprint. Neither the icons nor the shading uses future ground truth.
+
+All four panels share a metric scale. The intersection view rotates every panel together to make the northbound traffic easier to see; compass labels show the orientation. Zoom-out is limited so a departing vehicle cannot make our car disappear into a few pixels. An edge arrow and an explicit off-view label identify vehicles outside the window; this display crop does not change the controller's occupancy check. Forecast-center paths are no longer drawn across times. The car icon is a reference estimate inside an occupied region, not a claim that the position has no uncertainty. The full shaded rectangle, rather than just the icon, enters the collision check.
 
 A retained plan keeps its own forecast and absolute issue time. The display never shifts an old forecast to start at the present. If the saved forecast ends before the displayed future time, the map says it has no saved occupancy there. Each run saves `forecasts.json.gz` with the hypotheses and calibrated tube used at every decision. The recording labels the displayed future time and the original issue time.
+
+To regenerate the display without changing the experiment, replay the archived controls:
+
+```bash
+MUJOCO_GL=egl uv run python scripts/rerecord_maneuvers.py
+MUJOCO_GL=egl uv run python scripts/rerecord_maneuvers.py --controller constant-velocity
+uv run python scripts/build_maneuver_assets.py \
+  --input outputs/bicycle-final --profile outputs/bicycle-profile/profile.json \
+  --recordings outputs/clear-recordings
+```
+
+The replay reconstructs accepted and retained plans from the saved forecasts and checks every control and MuJoCo state against the archive at tolerance 1e-9. It performs no VLM generation. `video-replay.json` and `video-render-device.json` retain the verification and rendering-device evidence. The six updated recordings use NVIDIA EGL on the RTX 4060 Laptop GPU; selecting its vendor explicitly on this machine uses `__EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/10_nvidia.json`. Original result counts and latency measurements remain unchanged. Use `--preview-at 4.02` for one still instead of a full video.
 
 ## Calibration and evaluation
 
@@ -69,7 +83,7 @@ The first test seed in every family is recorded, regardless of its outcome. `dat
 - `calibration.py`: training scales, episode scores, fingerprints, occupied regions.
 - `control.py`: nominal motion, backup controllers, terminal sets, swept checks, retained commitments.
 - `experiment.py`: closed-loop execution, forecast archive, metrics and timing.
-- `recording.py`: MuJoCo view, traffic paths, and time-indexed occupancy map.
+- `recording.py`: labeled MuJoCo state and three time-indexed occupancy views.
 - `scripts/run_maneuvers.py`: separate calibration and matched evaluation for each family.
 - `scripts/build_maneuver_assets.py`: archive evidence and generate slide numbers and figures.
 

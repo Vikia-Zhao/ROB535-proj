@@ -1,0 +1,10 @@
+{
+  "kind": "overtaking",
+  "controller": "code-as-world",
+  "seed": 23000,
+  "frames": 480,
+  "source": "data/maneuvers/overtaking/23000/code-as-world",
+  "max_state_error": 7.511318990471655e-20,
+  "final_replayed_time": 23.999999999999577,
+  "mode": "Archived control replay in MuJoCo; no new VLM inference or outcome evaluation"
+}

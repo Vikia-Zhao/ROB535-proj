@@ -8,11 +8,25 @@ The road geometry, relative traffic direction, and required backup change betwee
 These are separate scenario generators with separate calibration. Results use three matched test seeds per family. Videos show the first test seed, 23000, chosen before evaluation. Previous crosswalk variants remain archived and are not the three scenarios shown here.
 :::
 
+## Read the cars and the uncertainty separately {#reading-simulation data-section="Results"}
+
+This is the lane-change forecast **2 seconds ahead**. Each traffic car is shown inside its occupied region.
+
+![Our planned car, the stopped car, and the passing car with its surrounding occupied region.](assets/maneuvers/occupancy-labeled.png){height=390px}
+
+**Solid car:** forecast position and physical size. **Shaded rectangle:** the area it could occupy, including prediction error and motion between forecast samples.
+
+The videos show **the actual MuJoCo scene now**, followed by separate **+1 s, +2 s, and +3 s** views. Open a video full screen to inspect its labels.
+
+::: {.notes}
+The car labels identify the same vehicles across all four panels. Every panel shares a metric scale; the intersection view is rotated consistently to fit its traffic direction, with compass labels. No center trajectory is drawn across different future times. Future shapes come from the saved forecasts and occupancy_at, never from future ground truth. These are MuJoCo replays of the original controls; every replayed state and reconstructed control agrees with the archive within 1e-9. Render-device records identify the NVIDIA GPU. Outcome counts and original inference timings have not been reevaluated or replaced.
+:::
+
 ## Intersection {#recorded-run .scenario-slide data-section="Results"}
 
 Yield to northbound traffic, then cross the junction.
 
-<video controls preload="metadata" poster="assets/maneuvers/intersection-code-as-world.jpg" src="assets/maneuvers/intersection-code-as-world.mp4" aria-label="Recorded VLM Gatekeeper intersection maneuver in MuJoCo"></video>
+<video controls preload="metadata" poster="assets/maneuvers/intersection-code-as-world-labeled.jpg" src="assets/maneuvers/intersection-code-as-world.mp4" aria-label="Recorded VLM Gatekeeper intersection maneuver in MuJoCo"></video>
 
 **Reached the goal in 13.86 s.** No collision or lost continuation.
 
@@ -24,7 +38,7 @@ Source: data/maneuvers/intersection/23000/code-as-world. These are measured outc
 
 Let the faster car pass, then merge around the stopped car.
 
-<video controls preload="metadata" poster="assets/maneuvers/lane_change-code-as-world.jpg" src="assets/maneuvers/lane_change-code-as-world.mp4" aria-label="Recorded VLM Gatekeeper lane change maneuver in MuJoCo"></video>
+<video controls preload="metadata" poster="assets/maneuvers/lane_change-code-as-world-labeled.jpg" src="assets/maneuvers/lane_change-code-as-world.mp4" aria-label="Recorded VLM Gatekeeper lane change maneuver in MuJoCo"></video>
 
 **Reached the goal in 11.82 s.** No collision or lost continuation.
 
@@ -36,7 +50,7 @@ Source: data/maneuvers/lane_change/23000/code-as-world. These are measured outco
 
 Wait for oncoming traffic, pass the slow car, and return to our lane.
 
-<video controls preload="metadata" poster="assets/maneuvers/overtaking-code-as-world.jpg" src="assets/maneuvers/overtaking-code-as-world.mp4" aria-label="Recorded VLM Gatekeeper overtaking maneuver in MuJoCo"></video>
+<video controls preload="metadata" poster="assets/maneuvers/overtaking-code-as-world-labeled.jpg" src="assets/maneuvers/overtaking-code-as-world.mp4" aria-label="Recorded VLM Gatekeeper overtaking maneuver in MuJoCo"></video>
 
 **Timed out at 24 s.** No collision or lost continuation.
 
@@ -48,7 +62,7 @@ Source: data/maneuvers/overtaking/23000/code-as-world. These are measured outcom
 
 Same traffic, bicycle model, and Gatekeeper. This controller uses constant-velocity traffic forecasts.
 
-<video controls preload="metadata" poster="assets/maneuvers/overtaking-constant-velocity.jpg" src="assets/maneuvers/overtaking-constant-velocity.mp4" aria-label="Constant velocity Gatekeeper overtaking comparison in MuJoCo"></video>
+<video controls preload="metadata" poster="assets/maneuvers/overtaking-constant-velocity-labeled.jpg" src="assets/maneuvers/overtaking-constant-velocity.mp4" aria-label="Constant velocity Gatekeeper overtaking comparison in MuJoCo"></video>
 
 **Completed the pass and returned in 19.12 s.**
 

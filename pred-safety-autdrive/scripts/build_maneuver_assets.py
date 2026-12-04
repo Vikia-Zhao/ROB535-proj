@@ -124,8 +124,12 @@ def main():
     parser.add_argument(
         "--profile", type=Path, default=Path("outputs/maneuver-profile/profile.json")
     )
+    parser.add_argument(
+        "--recordings", type=Path, help="Verified MuJoCo replays with the labeled four-panel view"
+    )
     args = parser.parse_args()
     source = args.input
+    poster_suffix = "-labeled" if args.recordings else ""
     assets = Path("slides/assets/maneuvers")
     evidence = Path("data/maneuvers")
     assets.mkdir(parents=True, exist_ok=True)
@@ -157,9 +161,26 @@ def main():
                     if (run / file).exists():
                         shutil.copy2(run / file, target / file)
         for controller in ("constant-velocity", "code-as-world"):
-            run = source / kind / "23000" / controller
+            run = (args.recordings or source) / kind / "23000" / controller
+            if args.recordings:
+                proof = json.loads((run / "replay.json").read_text())
+                result = next(
+                    r
+                    for r in rows
+                    if (r["kind"], r["seed"], r["controller"]) == (kind, 23000, controller)
+                )
+                if (proof["kind"], proof["seed"], proof["controller"]) != (kind, 23000, controller):
+                    raise ValueError("Recording identity does not match the results")
+                if (
+                    proof["max_state_error"] > 1e-9
+                    or abs(proof["final_replayed_time"] - result["simulated_seconds"]) > 1e-8
+                ):
+                    raise ValueError("Recording does not reproduce the complete measured run")
+                target = evidence / kind / "23000" / controller
+                shutil.copy2(run / "replay.json", target / "video-replay.json")
+                shutil.copy2(run / "render-device.json", target / "video-render-device.json")
             shutil.copy2(run / "simulation.mp4", assets / f"{kind}-{controller}.mp4")
-            shutil.copy2(run / "poster.jpg", assets / f"{kind}-{controller}.jpg")
+            shutil.copy2(run / "poster.jpg", assets / f"{kind}-{controller}{poster_suffix}.jpg")
     if (source / "render-device.json").exists():
         shutil.copy2(source / "render-device.json", evidence / "render-device.json")
     if (source / "replay-audit.json").exists():
@@ -203,6 +224,25 @@ These are separate scenario generators with separate calibration. Results use th
         "Let the faster car pass, then merge around the stopped car.",
         "Wait for oncoming traffic, pass the slow car, and return to our lane.",
     )
+    if args.recordings:
+        Image.open(args.recordings / "lane_change/23000/code-as-world/poster.jpg").crop(
+            (24, 634, 936, 994)
+        ).save(assets / "occupancy-labeled.png")
+        slide += """## Read the cars and the uncertainty separately {#reading-simulation data-section="Results"}
+
+This is the lane-change forecast **2 seconds ahead**. Each traffic car is shown inside its occupied region.
+
+![Our planned car, the stopped car, and the passing car with its surrounding occupied region.](assets/maneuvers/occupancy-labeled.png){height=390px}
+
+**Solid car:** forecast position and physical size. **Shaded rectangle:** the area it could occupy, including prediction error and motion between forecast samples.
+
+The videos show **the actual MuJoCo scene now**, followed by separate **+1 s, +2 s, and +3 s** views. Open a video full screen to inspect its labels.
+
+::: {.notes}
+The car labels identify the same vehicles across all four panels. Every panel shares a metric scale; the intersection view is rotated consistently to fit its traffic direction, with compass labels. No center trajectory is drawn across different future times. Future shapes come from the saved forecasts and occupancy_at, never from future ground truth. These are MuJoCo replays of the original controls; every replayed state and reconstructed control agrees with the archive within 1e-9. Render-device records identify the NVIDIA GPU. Outcome counts and original inference timings have not been reevaluated or replaced.
+:::
+
+"""
     anchors = ("recorded-run", "scenario-lane-change", "scenario-overtaking")
     for kind, label, description, anchor in zip(KINDS, LABELS, descriptions, anchors, strict=True):
         result = next(
@@ -224,7 +264,7 @@ These are separate scenario generators with separate calibration. Results use th
 
 {description}
 
-<video controls preload="metadata" poster="assets/maneuvers/{kind}-code-as-world.jpg" src="assets/maneuvers/{kind}-code-as-world.mp4" aria-label="Recorded VLM Gatekeeper {label.lower()} maneuver in MuJoCo"></video>
+<video controls preload="metadata" poster="assets/maneuvers/{kind}-code-as-world{poster_suffix}.jpg" src="assets/maneuvers/{kind}-code-as-world.mp4" aria-label="Recorded VLM Gatekeeper {label.lower()} maneuver in MuJoCo"></video>
 
 **{outcome}.** {state}
 
@@ -244,7 +284,7 @@ Source: data/maneuvers/{kind}/23000/code-as-world. These are measured outcomes f
 
 Same traffic, bicycle model, and Gatekeeper. This controller uses constant-velocity traffic forecasts.
 
-<video controls preload="metadata" poster="assets/maneuvers/overtaking-constant-velocity.jpg" src="assets/maneuvers/overtaking-constant-velocity.mp4" aria-label="Constant velocity Gatekeeper overtaking comparison in MuJoCo"></video>
+<video controls preload="metadata" poster="assets/maneuvers/overtaking-constant-velocity{poster_suffix}.jpg" src="assets/maneuvers/overtaking-constant-velocity.mp4" aria-label="Constant velocity Gatekeeper overtaking comparison in MuJoCo"></video>
 
 **{"Completed the pass and returned" if passing["goal"] else "Did not complete the maneuver"} in {passing["simulated_seconds"]:.2f} s.**
 
