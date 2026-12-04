@@ -21,6 +21,9 @@ and other ordinary text are also 20% larger; already-enlarged section and method
 titles retain their sizes. Wording and line breaks were tightened to fit the
 same **34 × 56 inch** page. The motivation, all three conformal steps, symbol
 definitions, coverage assumptions, and all result scenarios remain.
+The method uses one five-stage row with wider gutters, followed by a separately
+spaced prompt/JSON/motion example. Repeated output boxes were removed, and the
+example arrows sit beside the content rather than the headings.
 Raw CARLA trajectories and
 episode logs were not supplied; the still sequences show motion over time,
 not reconstructed trajectory overlays. Table values are transcribed from the

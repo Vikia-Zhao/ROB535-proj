@@ -125,8 +125,11 @@ the training scales. The implemented error is the scaled 2D Euclidean norm over
 every car, issued forecast and future step. Calibration counts remain in the
 saved experiment artifacts. The rectangle is a center region, not the car footprint.
 The method uses one left-to-right row: Observe, Predict, Forecast, Occupancy,
-Gatekeeper. Each numbered stage has a visual, a brief description, and an output
-box. Below the row, a compact "Possible choices" block explains that the prompt
+Gatekeeper. Each numbered stage has a visual and a brief description carrying
+its inputs and outputs. The stage columns have 69 pt gutters; the separate
+output-box row was removed because it repeated those descriptions. The return
+arrow names acceleration and steering and is separated from the example below.
+Below the row, a compact "Possible choices" block explains that the prompt
 limits the action vocabulary to the motion model's supported behaviors:
 continue or brake. Speed and delay remain numerical predictions. A short prompt
 and a JSON response show a traffic car
@@ -135,7 +138,8 @@ This means maintain the measured speed for the delay, then decelerate toward the
 target; it does not mean the target is reached at the end of the delay.
 The example is explanatory, not a recorded VLM call or an additional result.
 Choices, example prompt, JSON response and motion model form four columns with
-arrows aligned between their headings. The example holds the initial speed during
+90 pt gutters and arrows beside their contents, clear of the headings. The
+example holds the initial speed during
 the delay, then approaches the target at a bounded rate. Travel during each
 step is the average of its endpoint speeds times the step duration, matching
 the traffic forecast integrator. The reflowed method panel is 900 pt high. The
