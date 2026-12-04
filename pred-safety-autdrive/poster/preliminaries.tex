@@ -50,29 +50,29 @@ $};
 
 \begin{scope}[shift={(1164,0)}]
 \node[title] at (0,0) {Conformal prediction [3]};
-\node[prose] at (0,62) {Purpose: turn a position forecast into a region with chosen coverage $1-\alpha$.};
-\node[prose] at (0,104) {$\alpha$: chosen probability bound for any missed sampled position in a driving run.};
-\node[prose] at (0,152) {1. Offline: compare forecasts with where traffic actually moved.};
+\node[prose] at (0,62) {Purpose: position regions with joint coverage $1-\alpha$ for a driving run.};
+\node[prose] at (0,104) {$\alpha$: allowed probability that any sampled position falls outside its region.};
+\node[prose] at (0,152) {1. Offline: compare traffic forecasts with observations.};
 \fill[gray!5] (0,197) rectangle (1110,284);
-\node[prose] at (20,205) {Same car, same future time: predicted $\mu$, observed $p$; error $p-\mu$.};
-\node[prose] at (20,247) {Scale each coordinate error by $\sigma>0$, fixed using training data.};
-\node[prose] at (0,302) {$R_i$: the largest scaled error in one complete episode $i$ (one driving run).};
+\node[prose] at (20,205) {Same car and future time: forecast $\mu$, observation $p$; error $p-\mu$.};
+\node[prose] at (20,247) {Scale coordinate errors by $\sigma>0$, fixed from training data.};
+\node[prose] at (0,302) {Episode score $R_i$: largest scaled error in driving run $i$.};
 \node[anchor=north] at (556,344) {$\displaystyle
  R_i=\max_{\text{episode }i}\left\|(p-\mu)/\sigma\right\|_2.
 $};
-\node[prose] at (0,392) {Maximum across all cars, issued forecasts and future steps.};
-\node[prose] at (0,438) {2. Calibrate threshold $q$ using $n$ held-out episode scores.};
+\node[prose] at (0,392) {Maximum over all cars, issued forecasts and future steps.};
+\node[prose] at (0,438) {2. Set threshold $q$ from $n$ held-out episode scores.};
 \node[anchor=north] at (556,480) {$\displaystyle
  k=\left\lceil(n+1)(1-\alpha)\right\rceil,\qquad q=R_{(k)}.
 $};
 \node[prose] at (0,526) {$R_{(k)}$: the $k$th smallest score; take $q=\infty$ if $k>n$.};
-\node[prose] at (0,570) {3. Online: add margin $q\sigma$ around a new forecast $\mu$ to form region $C$.};
+\node[prose] at (0,570) {3. Online: expand a new forecast $\mu$ by $q\sigma$ to form region $C$.};
 \filldraw[fill=purple!14,draw=purple,line width=2bp] (40,613) rectangle (360,652);
 \fill[blue] (200,632.5) circle (5bp);
 \node[anchor=west] at (214,632.5) {$\mu$};
 \node[anchor=north] at (790,614) {$\displaystyle C=\mu+[-q\sigma,\,q\sigma].$};
-\node[prose] at (0,662) {Frozen predictor; independent calibration/test episodes from one distribution:};
-\node[prose] at (0,704) {joint coverage $\ge 1-\alpha$ for a new episode's sampled positions, not collision probability.};
+\node[prose] at (0,662) {Frozen predictor; independent calibration/test runs from the same distribution:};
+\node[prose] at (0,704) {coverage $\ge 1-\alpha$ for all sampled positions in a new run, not collision probability.};
 \end{scope}
 \end{scope}
 \end{tikzpicture}

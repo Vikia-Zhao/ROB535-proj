@@ -16,9 +16,9 @@
 \node[anchor=north,text=blue] at (1011,137) {Our car};
 \node[anchor=north,text=red] at (1211,137) {Lead vehicle brakes};
 \node[anchor=north] at (1128,272) {The gap closes if our car maintains speed.};
-\node[prose,text width=718bp] at (1558,1) {A pedestrian waiting at the curb may enter the crosswalk, causing the lead vehicle to brake.};
-\node[prose,text width=718bp] at (1558,123) {With equal vehicle speeds and the pedestrian at the curb, constant-velocity time-to-collision predicts no conflict; it does not anticipate crossing or braking.};
-\node[prose,text width=2276bp] at (0,316) {The vision-language model (VLM) should use scene context and recent behavior to predict whether and when the pedestrian crosses or pauses, and how the lead vehicle responds. Control must account for errors in these predictions.};
+\node[prose,text width=718bp] at (1558,1) {A pedestrian may enter the crosswalk, prompting the lead vehicle to brake.};
+\node[prose,text width=718bp] at (1558,123) {At equal vehicle speeds, constant-velocity time-to-collision sees no conflict while the pedestrian waits; it cannot anticipate crossing or braking.};
+\node[prose,text width=2276bp] at (0,316) {The vision-language model (VLM) should predict whether and when pedestrians cross or pause, and how the lead vehicle responds, using scene context and recent behavior. Control must account for prediction errors.};
 \end{scope}
 \end{tikzpicture}
 \end{document}

@@ -33,7 +33,7 @@ The builder requires a Python version supported by Matplotlib 3.8.2 (for example
 3.12). It reads archived results, not a new simulation. It also writes an evidence
 manifest and a PNG review image. The motivation, preliminaries and method use `motivation.tex`,
 `preliminaries.tex` and `method.tex`, with one shared typography definition in `panel_style.tex`: 32 bp regular body text and
-40 bp bold titles. All three panels select standard Computer Modern text and
+40 bp bold titles, enlarged to 48 bp in the method panel. All three panels select standard Computer Modern text and
 math through `standardlatexfonts`.
 Tectonic compiles the actual LaTeX; `latex_panels.py` merges
 those vector pages into the PDF and their Cairo vector exports into the SVG.
