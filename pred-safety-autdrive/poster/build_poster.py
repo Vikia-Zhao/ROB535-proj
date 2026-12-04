@@ -22,7 +22,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 HERE = Path(__file__).resolve().parent
-OUT = HERE / "output"
+OUT = ROOT.parent / "poster"
 OUT.mkdir(exist_ok=True)
 (HERE / "review").mkdir(exist_ok=True)
 W, H = 2448, 4032  # PDF points: 34 x 56 in; reference has no rotation.
@@ -266,8 +266,6 @@ refs = [
 ]
 for x, y, value, url in refs:
     para(x, y, value, 1110, size=23, leading=29, url=url)
-text(116, 3990, "Code and recorded results: github.com/Vikia-Zhao/ROB535-proj/tree/kaleb/pred-safety-autdrive",
-     26, NAVY, family=SANS, url="https://github.com/Vikia-Zhao/ROB535-proj/tree/kaleb/pred-safety-autdrive")
 
 # Check the actual rendered text extents against the physical page.
 fig.canvas.draw()

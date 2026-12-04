@@ -1,6 +1,6 @@
 # Driving poster
 
-`output/vlm-guided-predictive-safety-poster.pdf` and the adjacent SVG are the same
+[The exported PDF](../../poster/vlm-guided-predictive-safety-poster.pdf) and the adjacent SVG in the repository's top-level `poster/` folder are the same
 single-page poster at **34 × 56 inches, portrait**. This exactly matches the
 2448 × 4032 point page of the supplied `Eclares_Poster_ICRA_2024_Final.pdf`.
 There is no added bleed or automatic fit-to-page scaling. Print at 100%.
@@ -139,7 +139,7 @@ model inference. Conformal coverage is joint over sampled positions in one new
 episode, marginal over exchangeable calibration/test episodes, not collision
 probability. The MuJoCo trajectory/forecast plots and outcome counts are
 recorded evidence. Their source paths, timestamps and plotted coordinates are
-included in `output/poster-evidence.json`. CARLA results remain pending; its
+included in the top-level `poster/poster-evidence.json`. CARLA results remain pending; its
 column is intentionally blank. The table does not establish a VLM advantage
 over the velocity baseline that is omitted from the poster.
 

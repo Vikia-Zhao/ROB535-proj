@@ -23,6 +23,7 @@ are downloaded or generated locally and are excluded from Git.
 - [Method slides](pred-safety-autdrive/slides/method.html): self-contained HTML with the simulation video.
 - [Method diagram](pred-safety-autdrive/docs/figures/method_block_diagram.pdf): vector PDF.
 - [Proposal](pred-safety-autdrive/docs/ROB_535_Team_13_Revised_Proposal.docx): editable Word document.
+- [Poster](poster/): PDF and SVG at 34 × 56 inches, with recorded-result provenance.
 
 The existing root-level CARLA files remain the scenario, camera capture, and VLM
 experiments. The MuJoCo Gatekeeper pipeline is a separate prototype; connecting it
