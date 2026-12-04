@@ -338,14 +338,14 @@ manifest = {
     "mean_candidate_check_ms": verification_ms,
     "carla_status": "planned; no CARLA results reported",
     "scope": "PSS event-to-occupancy pipeline with Gatekeeper, not the PSS backup-CBF filter",
-    "method_example": {
-        "source": "data/maneuvers/lane_change/23000/code-as-world/model-responses.json",
+    "method_input": {
+        "image": "assets/vlm-input-lane-change.png",
+        "record": "data/maneuvers/lane_change/23000/code-as-world/model-responses.json",
         "cache_key": "e8c05297743f379679b7be3ee0c950c0fb4d64c38037af7dab6468570c99fba1",
-        "actor": "approaching_car", "action": "continue", "target_speed_mps": 10.17,
-        "delay_seconds": 0.0,
     },
+    "method_flow": ["Observe", "Predict", "Simulate", "Occupancy", "Gatekeeper"],
     "latex_sources": ["panel_style.tex", "motivation.tex", "preliminaries.tex", "method.tex"],
-    "illustrations": ["motivation", "Gatekeeper", "conformal error and center region", "method panels 3-5"],
+    "illustrations": ["motivation", "Gatekeeper", "conformal error and center region", "method panels 2-5"],
 }
 (OUT / "poster-evidence.json").write_text(json.dumps(manifest, indent=2) + "\n")
 print(json.dumps(manifest, indent=2))

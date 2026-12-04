@@ -33,8 +33,8 @@ The builder requires a Python version supported by Matplotlib 3.8.2 (for example
 3.12). It reads archived results, not a new simulation. It also writes an evidence
 manifest and a PNG review image. The motivation, preliminaries and method use `motivation.tex`,
 `preliminaries.tex` and `method.tex`, with one shared typography definition in `panel_style.tex`: 32 bp regular body text and
-40 bp bold titles. The motivation and preliminaries select standard Computer Modern text and
-math through `standardlatexfonts`; the method retains its previous typography.
+40 bp bold titles. All three panels select standard Computer Modern text and
+math through `standardlatexfonts`.
 Tectonic compiles the actual LaTeX; `latex_panels.py` merges
 those vector pages into the PDF and their Cairo vector exports into the SVG.
 Both formats preserve equation spacing. These panels remain editable through
@@ -51,9 +51,8 @@ and rejects missing glyphs or overfull TeX boxes.
   with labels identifying our car and both traffic cars. The videos separately
   show forecasts at +1, +2 and +3 seconds.
 - Method input image: `assets/vlm-input-lane-change.png`, copied unchanged from
-  the model cache for lane-change seed 23000 at simulation time 0. The example
-  output is the passing car's recorded `continue`, 10.17 m/s, 0 s response in
-  `data/maneuvers/lane_change/23000/code-as-world/model-responses.json`.
+  the model cache for lane-change seed 23000 at simulation time 0. The VLM panel
+  shows its output fields and the allowed actions, not a recorded response.
 - GPU timing: 36 unique non-cache-hit test responses under
   `data/maneuvers/*/23*/code-as-world/model-responses.json`.
 - CPU verification timing: `data/maneuvers/control-profile.json`.
@@ -84,13 +83,20 @@ infinite if that rank exceeds n. The predicted center is expanded by q times
 the training scales. The implemented error is the scaled 2D Euclidean norm over
 every car, issued forecast and future step. Calibration counts are reported in
 the results section. The rectangle is a center region, not the car footprint.
-The method has five illustrated steps with explicit observations, VLM outputs,
-motion forecasts, occupied regions and executed commands.
+The method uses one left-to-right row: Observe, Predict, Simulate, Occupancy,
+Gatekeeper. Each numbered stage has a visual, a brief description, and an output
+box. The VLM action choices are defined beside its speed and delay outputs.
+Forecast dots represent alternative car centers at one future time; the
+occupancy graphic labels the possible-center boundary and the filled area that
+includes the car body. Descriptions explain the conformal margin, route/speed
+restriction and footprint expansion. Gatekeeper uses bicycle-model candidates,
+checks occupancy and constraints, and requires entry into the backup set.
+Acceleration and steering close the loop through the next observation.
 
 The poster presents the implemented PSS-style event-to-motion-to-occupancy
 pipeline with Gatekeeper as the safety filter. It does not claim to implement
 PSS's backup-CBF optimization. Motivation, Gatekeeper, the conformal error/center-region diagrams
-and method panels 3-5 are explanatory illustrations, not measured trajectories
+and method panels 2-5 are explanatory illustrations, not measured trajectories
 or calibration values. The preliminaries use simplified notation: the backup set is B (C_k in the
 paper), S denotes a safe-state set, and time zero is the current update. The
 candidate must evolve under vehicle dynamics from the current state; it is not
