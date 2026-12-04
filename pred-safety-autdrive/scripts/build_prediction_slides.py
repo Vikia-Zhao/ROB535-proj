@@ -232,7 +232,53 @@ def occupancy():
         )
     parts.append('<text x="10" y="480">Position y (m)</text></g></svg>')
     (SLIDES / "assets/maneuvers/occupancy-build.svg").write_text("".join(parts))
+    occupancy_times(tube, world, config)
     print("Verified exact request data and occupancy against the saved COMMIT at 8 s.")
+
+
+def occupancy_times(tube, world, config):
+    """Show one actor's actual verification rectangles in separate time panels."""
+    times = tube.issued_at + np.array([1.0, 2.0, 3.0])
+    lower, upper = occupancy_at(tube, times, world, config)
+    j = 1
+    evidence = {
+        "episode": 23000,
+        "issued_at": tube.issued_at,
+        "actor": "following_car",
+        "interval_starts": times.tolist(),
+        "interval_ends": (times + config.forecast_dt).tolist(),
+        "lower_xy": lower[:, j].tolist(),
+        "upper_xy": upper[:, j].tolist(),
+    }
+    (DATA / "vlm-example/occupancy-times.json").write_text(json.dumps(evidence, indent=2) + "\n")
+    parts = [
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 580" role="img" aria-label="The same car’s occupied region at one, two, and three seconds ahead, with no trajectory lines">',
+        '<rect width="1400" height="580" fill="white"/>',
+        '<g font-family="Arial" fill="#17364d">',
+    ]
+    for i, time in enumerate(times):
+        left = 20 + 465 * i
+        center_x = left + 210
+        # Common world coordinates and equal metric scale in every panel.
+        scale = 10.0
+        top = 100.0
+        x = center_x + scale * (lower[i, j, 0] - 37.25)
+        y = top + scale * (39.0 - upper[i, j, 1])
+        width, height = scale * (upper[i, j] - lower[i, j])
+        assert top <= y and y + height <= top + 450
+        parts.extend(
+            [
+                f'<text x="{center_x}" y="34" font-size="32" font-weight="bold" text-anchor="middle">+{i + 1} s</text>',
+                f'<text x="{center_x}" y="70" font-size="23" text-anchor="middle">Interval {time:.1f}–{time + config.forecast_dt:.1f} s</text>',
+                f'<rect x="{left + 20}" y="{top}" width="380" height="450" fill="#f7f9fa"/>',
+                f'<rect x="{center_x - 67.5}" y="{top}" width="90" height="450" fill="#e2e8ed"/>',
+                f'<rect x="{left + 20}" y="{top + 345}" width="380" height="90" fill="#e2e8ed"/>',
+                f'<rect x="{x:.6f}" y="{y:.6f}" width="{width:.6f}" height="{height:.6f}" fill="#a968d2" fill-opacity=".4" stroke="#754291" stroke-width="3"/>',
+                f'<text x="{x + width + 14:.3f}" y="{y + height / 2:.3f}" font-size="23" fill="#754291">Car 2</text>',
+            ]
+        )
+    parts.append("</g></svg>")
+    (SLIDES / "assets/maneuvers/occupancy-times.svg").write_text("".join(parts))
 
 
 if __name__ == "__main__":

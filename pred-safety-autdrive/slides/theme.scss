@@ -103,3 +103,6 @@ $selection-bg: #fff1ac;
 #occupancy-calibration .katex-display, #occupancy-route .katex-display, #occupancy-body .katex-display { margin: 20px 0; }
 #legacy-fields table { font-size: .83em; }
 #legacy-fields table td { padding: 12px 15px; }
+.reveal .occupancy-times { width: 100%; height: 440px; display: block; margin: 0 auto; }
+#occupancy-map > p { font-size: 27px; }
+#model-checkpoint p { margin: 16px 0; }

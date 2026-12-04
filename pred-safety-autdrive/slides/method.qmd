@@ -232,25 +232,20 @@ Read the traffic branch from left to right: current measurements enter the VLM; 
 
 {{< include _prediction_method.qmd >}}
 
-## Read the prediction and occupancy map {#occupancy-map data-section="Method"}
+## Occupancy at three future times {#occupancy-map data-section="Method"}
 
-:::: {.columns}
-::: {.column width="49%"}
-![Recorded traffic predictions and occupied regions two seconds ahead.](assets/maneuvers/occupancy-map.png){height=560px}
+**The same car, the same forecast made at 8 s.** Each purple rectangle is space Gatekeeper treats as potentially occupied during the labeled interval.
+
+![Car 2 occupied rectangles at one, two, and three seconds ahead on the same road and metric scale](assets/maneuvers/occupancy-times.svg){.occupancy-times}
+
+Gatekeeper compares our car’s predicted footprint with the traffic rectangle for the **same time interval**, throughout the nominal motion and its backup.
+
+::: {.source}
+Recorded intersection episode 23000. Each box includes car size, uncertainty, and motion during a 0.2 s forecast interval. All panels use the same position scale.
 :::
-::: {.column width="47%"}
-**Amber and purple lines:** possible future paths of the other cars.
-
-**Filled boxes:** space each car could occupy **two seconds from now**, including prediction uncertainty.
-
-**Cyan outline:** where our accepted plan puts our car at the same future time.
-
-Gatekeeper checks separation throughout the full plan. This view shows one future time.
-:::
-::::
 
 ::: {.notes}
-This is a crop of the first intersection recording at 4 s. The map uses equal metric scale on both axes. The paths come from the saved numerical prediction hypotheses. Filled rectangles come from the same occupancy_at function as verification: union of adjacent calibrated forecast rectangles plus bounded movement between knots. They are sets, not occupancy probabilities. Green and coral show our nominal and backup segments. Current traffic measurements are unfilled outlines. The saved forecast retains its original absolute issue time during RETAIN. No future ground truth supplies these predictions. Source: maneuvers/recording.py and control.py.
+These are exactly the occupancy_at rectangles reconstructed from the saved commitment issued at 8 s, for the following car at 9, 10, and 11 s. They do not use future ground truth. Separate panels avoid overlaying different future times or confusing center trajectories with occupied areas. Source: scripts/build_prediction_slides.py, data/maneuvers/vlm-example/occupancy-times.json, maneuvers/calibration.py and control.py.
 :::
 
 ## Our car uses a bicycle model {#bicycle-model data-section="Method"}

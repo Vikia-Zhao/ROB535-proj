@@ -56,6 +56,28 @@ Simulator measurements supply positions and velocities, including actors outside
 
 {{< include _vlm_request.qmd >}}
 
+## The model used in these runs {#model-checkpoint data-section="Method"}
+
+**Checkpoint:** [MirroS-Lab/Code-as-World-VL-4B](https://huggingface.co/MirroS-Lab/Code-as-World-VL-4B), based on **Qwen3.5-4B**.
+
+We load its pretrained weights locally with 4-bit NF4 quantization. The **36 fresh test requests** record this checkpoint and the **NVIDIA RTX 4060 Laptop GPU**.
+
+### What we use it for
+
+Read the current scene image and measured history. Return each traffic car’s **action, target speed, and delay**.
+
+### What our own code does
+
+Generate the motion forecasts, construct calibrated occupancy, and run Gatekeeper. **We do not generate or execute model-written Python.**
+
+::: {.takeaway}
+This experiment uses the Code-as-World model as a traffic predictor. It does not reproduce the paper’s full program-generation method.
+:::
+
+::: {.source}
+Pinned checkpoint revision: `e40376ec0273abfee74132b7593ed6e39e650f3a`. Sources: model card, checkpoint provenance, and recorded inference responses.
+:::
+
 ## How does the VLM choose an answer? {#vlm-choice data-section="Method"}
 
 The frozen **Code-as-World-VL-4B** model generates text conditioned on the image and the complete prompt. We do not train it on these driving episodes.
