@@ -45,11 +45,20 @@ and rejects missing glyphs or overfull TeX boxes.
 
 ## Evidence and scope
 
-- Outcome counts: `data/maneuvers/summary.json` (27 bicycle-model runs).
-- Results images: the **current MuJoCo scene** cropped from first-test frames in
-  `slides/assets/maneuvers/*-code-as-world-labeled.jpg`. These show physical cars,
-  with labels identifying our car and both traffic cars. The videos separately
-  show forecasts at +1, +2 and +3 seconds.
+- Outcome counts: `data/maneuvers/summary.json` (27 bicycle-model runs). The
+  displayed table compares VLM + conformal + Gatekeeper with the nominal
+  controller, nine runs each. The archived velocity-baseline results are retained
+  in the data and evidence manifest but omitted from this poster at the user's request.
+- Results figures: `result_figures.py` plots saved `trajectory.csv` and
+  `forecasts.json.gz` from `data/maneuvers/lane_change/23000/code-as-world/`.
+  The road view shows the recorded ego path from 4 s to 6 s, its physical
+  footprints at both endpoints, traffic measured at 4 s, and passing-car
+  occupancy predicted for 6 s by the forecast issued at 4 s. The dashed line is
+  the predicted traffic center, not an occupied area. The second plot shows
+  predicted longitudinal position and the occupied interval over four future
+  seconds, including the car body. Both plots are vector graphics; no new run
+  or synthetic forecast is presented as a measured result. Physical vehicle
+  dimensions and equal road-axis scale preserve the footprint geometry.
 - Method input image: `assets/vlm-input-lane-change.png`, copied unchanged from
   the model cache for lane-change seed 23000 at simulation time 0. The VLM panel
   shows its output fields and the allowed actions, not a recorded response.
@@ -81,8 +90,8 @@ define R_i as the maximum scaled error across a complete driving episode, and
 select the finite-sample order statistic at rank ceil((n+1)(1-alpha)); q is
 infinite if that rank exceeds n. The predicted center is expanded by q times
 the training scales. The implemented error is the scaled 2D Euclidean norm over
-every car, issued forecast and future step. Calibration counts are reported in
-the results section. The rectangle is a center region, not the car footprint.
+every car, issued forecast and future step. Calibration counts remain in the
+saved experiment artifacts. The rectangle is a center region, not the car footprint.
 The method uses one left-to-right row: Observe, Predict, Forecast, Occupancy,
 Gatekeeper. Each numbered stage has a visual, a brief description, and an output
 box. Below the row, a compact "Possible choices" block explains that the prompt
@@ -93,10 +102,14 @@ approaching stopped traffic at 8 m/s: brake, target_speed 2 m/s, delay 1 s.
 This means maintain the measured speed for the delay, then decelerate toward the
 target; it does not mean the target is reached at the end of the delay.
 The example is explanatory, not a recorded VLM call or an additional result.
-Choices, example prompt and JSON response occupy three compact columns below
-the main diagram. The method panel is 950 pt high; results move up by 90 pt,
-with the recovered area reserved for planned CARLA results. The VLM label omits
-the checkpoint size. Forecast dots represent alternative car centers at one future time; the
+Choices, example prompt, JSON response and motion model form four linked
+columns below the main diagram. The example holds the initial speed during
+the delay, then approaches the target at a bounded rate. Travel during each
+step is the average of its endpoint speeds times the step duration, matching
+the traffic forecast integrator. The method panel remains 950 pt high. The
+results section is split vertically: recorded MuJoCo evidence on the left and
+an empty CARLA column under its heading on the right. The VLM label omits the
+checkpoint size. Forecast dots represent alternative car centers at one future time; the
 occupancy graphic labels the possible-center boundary and the filled area that
 includes the car body. Descriptions explain the conformal margin, route/speed
 restriction and footprint expansion. Gatekeeper uses bicycle-model candidates,
@@ -122,8 +135,11 @@ implemented backup continuation. VLM events update every 8 s; numerical
 forecasts and control updates occur every 0.2 s, with simulation paused during
 model inference. Conformal coverage is joint over sampled positions in one new
 episode, marginal over exchangeable calibration/test episodes, not collision
-probability. The three MuJoCo scene images and outcome counts are recorded evidence.
-CARLA integration/evaluation is explicitly planned; its results panel is reserved.
+probability. The MuJoCo trajectory/forecast plots and outcome counts are
+recorded evidence. Their source paths, timestamps and plotted coordinates are
+included in `output/poster-evidence.json`. CARLA results remain pending; its
+column is intentionally blank. The table does not establish a VLM advantage
+over the velocity baseline that is omitted from the poster.
 
 All modifications for this artifact belong to the `kaleb` branch. No runtime
 simulation, calibration, report, or slide files are changed by this builder.

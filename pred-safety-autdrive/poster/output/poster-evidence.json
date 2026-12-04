@@ -30,6 +30,49 @@
       "covered": 0
     }
   },
+  "displayed_controllers": [
+    "code-as-world",
+    "nominal"
+  ],
+  "trajectory_evidence": {
+    "episode": "data/maneuvers/lane_change/23000/code-as-world",
+    "forecast_issue_s": 4.0,
+    "occupancy_snapshot_s": 6.0,
+    "ego_trace_interval_s": [
+      4.0,
+      6.0
+    ],
+    "prediction_chart_offsets_s": [
+      0.0,
+      4.0
+    ],
+    "ego_states": [
+      {
+        "time": 4.000000000000003,
+        "x": 21.52720187438096,
+        "y": -0.9298739455333508,
+        "yaw": -0.2535150184787573
+      },
+      {
+        "time": 5.99999999999996,
+        "x": 31.750558814423144,
+        "y": 1.394516761150784,
+        "yaw": 0.2926024812428829
+      }
+    ],
+    "passing_car_occupancy_center_xy": [
+      43.811825190864454,
+      2.25
+    ],
+    "passing_car_occupancy_half_sizes_xy": [
+      3.8486134937256806,
+      0.86
+    ],
+    "source_files": [
+      "trajectory.csv",
+      "forecasts.json.gz"
+    ]
+  },
   "fresh_vlm_calls": 36,
   "mean_vlm_seconds": 4.126413908473397,
   "mean_candidate_check_ms": 0.19928042943599322,
@@ -53,7 +96,8 @@
     "action": "brake",
     "target_speed_mps": 2,
     "delay_seconds": 1,
-    "meaning": "Hold current speed during the delay, then decelerate toward the target"
+    "meaning": "Hold current speed during the delay, then decelerate toward the target",
+    "motion_model": "Bounded-rate speed update; distance = mean step speed times step duration"
   },
   "latex_sources": [
     "panel_style.tex",

@@ -10,6 +10,7 @@ from pathlib import Path
 import subprocess
 
 from latex_panels import compose_panels
+from result_figures import draw_recorded_predictions
 
 import matplotlib
 
@@ -219,58 +220,31 @@ arrow(828, 701, 882, 701, NAVY, 3)
 section(940, 1740, "Preliminaries")
 section(1760, 2750, "Method")
 
-# Results: current actual MuJoCo scenes, with clearly labeled physical cars.
-section(2770, 3435, "MuJoCo results")
-heading(116, 2794, "Three driving tasks; three held-out tests per task")
-text(116, 2849, "Recorded MuJoCo scenes. Cyan is our car; labels identify the other vehicles. Outcomes use the full runs.", 27, GRAY)
-labels = [("intersection", "Intersection", "Yield to crossing traffic"),
-          ("lane_change", "Lane change", "Merge around a stopped car"),
-          ("overtaking", "Overtaking", "Pass and return to our lane")]
-for i, (kind, name, task) in enumerate(labels):
-    xx = 116 + i * 776
-    text(xx + 360, 2896, name, 33, NAVY, "bold", ha="center")
-    image(xx, 2943, 720, 228, ROOT / f"slides/assets/maneuvers/{kind}-code-as-world-labeled.jpg",
-          crop=(24, 180, 936, 469))
-    reached = sum(r["goal"] for r in rows if r["kind"] == kind and r["controller"] == "code-as-world")
-    text(xx + 360, 3182, f"{task}  |  {reached}/3 goals", 26, NAVY, ha="center")
-tx, ty = 116, 3243
-rect(tx, ty, 1100, 40, "#eef2f5")
-text(tx + 10, ty + 5, "Controller", 24, NAVY, "bold", SANS)
+# Results: recorded MuJoCo evidence at left; CARLA deliberately empty at right.
+section(2770, 3785, "Results")
+line(1246, 2790, 1246, 3770, "#aab4ba", 2)
+heading(116, 2794, "MuJoCo")
+heading(1280, 2794, "CARLA")
+text(116, 2849, "Recorded lane change; traffic forecast issued at t = 4 s.", 27, GRAY)
+trajectory_evidence = draw_recorded_predictions(fig, ROOT, W, H)
+text(116, 3247, "Blue: recorded ego path. Dashed purple: predicted traffic center.", 24, INK)
+text(116, 3277, "Purple region: predicted occupancy at 6 s, including the car body.", 24, INK)
+heading(116, 3312, "Passing car: predicted position and occupied interval", size=29)
+tx, ty = 116, 3565
+rect(tx, ty, 1100, 36, "#eef2f5")
+text(tx + 10, ty + 4, "Controller", 24, NAVY, "bold", SANS)
 for xx, label in ((915, "Goals"), (1110, "Collisions")):
-    text(xx, ty + 5, label, 24, NAVY, "bold", SANS, ha="center")
+    text(xx, ty + 4, label, 24, NAVY, "bold", SANS, ha="center")
 for i, (key, label) in enumerate((("code-as-world", "VLM + conformal + Gatekeeper"),
-                                 ("constant-velocity", "Velocity + conformal + Gatekeeper"),
                                  ("nominal", "Nominal (no safety filter)"))):
-    yy = ty + 48 + i * 40
+    yy = ty + 43 + i * 40
     text(tx + 10, yy, label, 25, INK, family=SANS)
     text(915, yy, f"{counts[key]['goals']}/9", 26, NAVY, "bold", SANS, ha="center")
     text(1110, yy, str(counts[key]["collisions"]), 26, NAVY, "bold", SANS, ha="center")
     line(tx, yy + 34, tx + 1100, yy + 34, LIGHT, 1)
-text(116, 3412, "Per predictor/task: 4 training, 19 calibration, 3 test episodes.", 23, GRAY)
-y = para(1280, 3243,
-    "Both calibrated controllers: 9/9 episodes covered; no lost valid continuation. "
-    "VLM failures: one lane-change deadlock; one overtaking timeout.\n"
-    "Traffic holds constant speed in these tests. The velocity baseline finishes "
-    "more tasks; a VLM advantage is not demonstrated.", 1110, size=27, leading=34)
-check_bottom(y, 3430, "results interpretation")
-
-# Keep a real, explicitly empty space for CARLA rather than inventing evidence.
-section(3455, 3785, "CARLA - planned")
-heading(116, 3480, "CARLA integration and evaluation", size=36)
-y = para(116, 3536,
-    "Connect camera and traffic measurements; recalibrate on CARLA episodes. "
-    "Test braking and reactive traffic, with asynchronous prediction.\n"
-    "Measure completion, collisions, coverage and latency.", 1070, size=27, leading=34)
-check_bottom(y, 3775, "CARLA plan")
-rect(1280, 3481, 1110, 192, "#fafbfd", "#aebac3", 2, linestyle=(0, (6, 5)))
-text(1835, 3540, "Reserved for CARLA results", 33, NAVY, "bold", ha="center")
-text(1835, 3588, "Integration and evaluation are pending.", 25, GRAY, ha="center")
-y = para(1280, 3690,
-    f"MuJoCo timing: VLM {latency:.2f} s/call ({len(fresh)} GPU calls, RTX 4060 Laptop); "
-    f"verification {verification_ms:.2f} ms/candidate (CPU). "
-    "Simulation pauses during VLM inference; operation is not real time.",
-    1110, size=25, leading=29)
-check_bottom(y, 3780, "timing limitation")
+text(116, 3700, "Three runs per task: intersection, lane change, overtaking.", 23, GRAY)
+text(116, 3728, "Failures: one lane-change deadlock; one overtaking timeout.", 23, GRAY)
+text(116, 3756, "9/9 episodes covered; constant-speed traffic; paused inference.", 23, GRAY)
 
 # Compact, readable references. Links are active in the PDF and SVG.
 line(116, 3810, 2392, 3810, YELLOW, 4)
@@ -295,6 +269,17 @@ for obj in texts:
     bounds = obj.get_window_extent(renderer)
     if bounds.x0 < 5 or bounds.y0 < 5 or bounds.x1 > W - 5 or bounds.y1 > H - 5:
         raise ValueError(f"Text extends outside page: {obj.get_text()!r} {bounds}")
+
+# Scientific-plot labels must also stay inside the MuJoCo results column.
+for plot in fig.axes[1:]:
+    labels = [*plot.texts, *plot.get_xticklabels(), *plot.get_yticklabels(),
+              plot.xaxis.label, plot.yaxis.label]
+    for label in labels:
+        if label.get_visible() and label.get_text():
+            bounds = label.get_window_extent(renderer)
+            if (bounds.x0 < 116 or bounds.x1 > 1216
+                    or bounds.y0 < H - 3785 or bounds.y1 > H - 2770):
+                raise ValueError(f"Plot label outside MuJoCo column: {label.get_text()!r}")
 
 stem = OUT / "vlm-guided-predictive-safety-poster"
 fig.savefig(stem.with_suffix(".pdf"), metadata={
@@ -334,6 +319,8 @@ manifest = {
     "objective": "Leverage the predictive capabilities of VLMs for autonomous driving while ensuring safety under prediction uncertainty",
     "reference": "Eclares_Poster_ICRA_2024_Final.pdf",
     "results_source": "data/maneuvers/summary.json", "counts": counts,
+    "displayed_controllers": ["code-as-world", "nominal"],
+    "trajectory_evidence": trajectory_evidence,
     "fresh_vlm_calls": len(fresh), "mean_vlm_seconds": latency,
     "mean_candidate_check_ms": verification_ms,
     "carla_status": "planned; no CARLA results reported",
@@ -349,6 +336,7 @@ manifest = {
         "scene": "Traffic car approaches stopped traffic at 8 m/s",
         "action": "brake", "target_speed_mps": 2, "delay_seconds": 1,
         "meaning": "Hold current speed during the delay, then decelerate toward the target",
+        "motion_model": "Bounded-rate speed update; distance = mean step speed times step duration",
     },
     "latex_sources": ["panel_style.tex", "motivation.tex", "preliminaries.tex", "method.tex"],
     "illustrations": ["motivation", "Gatekeeper", "conformal error and center region", "method panels 2-5"],
