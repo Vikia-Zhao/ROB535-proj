@@ -217,23 +217,23 @@ arrow(828, 701, 882, 701, NAVY, 3)
 
 # Preliminaries and method are composed from genuine LaTeX vector panels below.
 section(940, 1740, "Preliminaries")
-section(1760, 2840, "Method")
+section(1760, 2750, "Method")
 
 # Results: current actual MuJoCo scenes, with clearly labeled physical cars.
-section(2860, 3525, "MuJoCo results")
-heading(116, 2884, "Three driving tasks; three held-out tests per task")
-text(116, 2939, "Recorded MuJoCo scenes. Cyan is our car; labels identify the other vehicles. Outcomes use the full runs.", 27, GRAY)
+section(2770, 3435, "MuJoCo results")
+heading(116, 2794, "Three driving tasks; three held-out tests per task")
+text(116, 2849, "Recorded MuJoCo scenes. Cyan is our car; labels identify the other vehicles. Outcomes use the full runs.", 27, GRAY)
 labels = [("intersection", "Intersection", "Yield to crossing traffic"),
           ("lane_change", "Lane change", "Merge around a stopped car"),
           ("overtaking", "Overtaking", "Pass and return to our lane")]
 for i, (kind, name, task) in enumerate(labels):
     xx = 116 + i * 776
-    text(xx + 360, 2986, name, 33, NAVY, "bold", ha="center")
-    image(xx, 3033, 720, 228, ROOT / f"slides/assets/maneuvers/{kind}-code-as-world-labeled.jpg",
+    text(xx + 360, 2896, name, 33, NAVY, "bold", ha="center")
+    image(xx, 2943, 720, 228, ROOT / f"slides/assets/maneuvers/{kind}-code-as-world-labeled.jpg",
           crop=(24, 180, 936, 469))
     reached = sum(r["goal"] for r in rows if r["kind"] == kind and r["controller"] == "code-as-world")
-    text(xx + 360, 3272, f"{task}  |  {reached}/3 goals", 26, NAVY, ha="center")
-tx, ty = 116, 3333
+    text(xx + 360, 3182, f"{task}  |  {reached}/3 goals", 26, NAVY, ha="center")
+tx, ty = 116, 3243
 rect(tx, ty, 1100, 40, "#eef2f5")
 text(tx + 10, ty + 5, "Controller", 24, NAVY, "bold", SANS)
 for xx, label in ((915, "Goals"), (1110, "Collisions")):
@@ -246,25 +246,25 @@ for i, (key, label) in enumerate((("code-as-world", "VLM + conformal + Gatekeepe
     text(915, yy, f"{counts[key]['goals']}/9", 26, NAVY, "bold", SANS, ha="center")
     text(1110, yy, str(counts[key]["collisions"]), 26, NAVY, "bold", SANS, ha="center")
     line(tx, yy + 34, tx + 1100, yy + 34, LIGHT, 1)
-text(116, 3502, "Per predictor/task: 4 training, 19 calibration, 3 test episodes.", 23, GRAY)
-y = para(1280, 3333,
+text(116, 3412, "Per predictor/task: 4 training, 19 calibration, 3 test episodes.", 23, GRAY)
+y = para(1280, 3243,
     "Both calibrated controllers: 9/9 episodes covered; no lost valid continuation. "
     "VLM failures: one lane-change deadlock; one overtaking timeout.\n"
     "Traffic holds constant speed in these tests. The velocity baseline finishes "
     "more tasks; a VLM advantage is not demonstrated.", 1110, size=27, leading=34)
-check_bottom(y, 3520, "results interpretation")
+check_bottom(y, 3430, "results interpretation")
 
 # Keep a real, explicitly empty space for CARLA rather than inventing evidence.
-section(3545, 3785, "CARLA - planned")
-heading(116, 3570, "CARLA integration and evaluation", size=36)
-y = para(116, 3626,
+section(3455, 3785, "CARLA - planned")
+heading(116, 3480, "CARLA integration and evaluation", size=36)
+y = para(116, 3536,
     "Connect camera and traffic measurements; recalibrate on CARLA episodes. "
     "Test braking and reactive traffic, with asynchronous prediction.\n"
     "Measure completion, collisions, coverage and latency.", 1070, size=27, leading=34)
 check_bottom(y, 3775, "CARLA plan")
-rect(1280, 3571, 1110, 102, "#fafbfd", "#aebac3", 2, linestyle=(0, (6, 5)))
-text(1835, 3590, "Reserved for CARLA results", 33, NAVY, "bold", ha="center")
-text(1835, 3638, "Integration and evaluation are pending.", 25, GRAY, ha="center")
+rect(1280, 3481, 1110, 192, "#fafbfd", "#aebac3", 2, linestyle=(0, (6, 5)))
+text(1835, 3540, "Reserved for CARLA results", 33, NAVY, "bold", ha="center")
+text(1835, 3588, "Integration and evaluation are pending.", 25, GRAY, ha="center")
 y = para(1280, 3690,
     f"MuJoCo timing: VLM {latency:.2f} s/call ({len(fresh)} GPU calls, RTX 4060 Laptop); "
     f"verification {verification_ms:.2f} ms/candidate (CPU). "
@@ -323,7 +323,7 @@ svg_path.write_text("\n".join(line.rstrip() for line in svg.splitlines()) + "\n"
 compose_panels(stem, HERE, H, [
     ("motivation", 116, 516, 2276, 400),
     ("preliminaries", 116, 966, 2276, 748),
-    ("method", 116, 1790, 2276, 1040),
+    ("method", 116, 1790, 2276, 950),
 ])
 subprocess.run([
     "pdftoppm", "-scale-to", "2600", "-singlefile", "-png",

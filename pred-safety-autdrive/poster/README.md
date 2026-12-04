@@ -93,7 +93,10 @@ approaching stopped traffic at 8 m/s: brake, target_speed 2 m/s, delay 1 s.
 This means maintain the measured speed for the delay, then decelerate toward the
 target; it does not mean the target is reached at the end of the delay.
 The example is explanatory, not a recorded VLM call or an additional result.
-The pipeline remains the main diagram. Forecast dots represent alternative car centers at one future time; the
+Choices, example prompt and JSON response occupy three compact columns below
+the main diagram. The method panel is 950 pt high; results move up by 90 pt,
+with the recovered area reserved for planned CARLA results. The VLM label omits
+the checkpoint size. Forecast dots represent alternative car centers at one future time; the
 occupancy graphic labels the possible-center boundary and the filled area that
 includes the car body. Descriptions explain the conformal margin, route/speed
 restriction and footprint expansion. Gatekeeper uses bicycle-model candidates,

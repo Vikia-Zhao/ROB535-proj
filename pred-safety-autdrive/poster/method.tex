@@ -1,5 +1,5 @@
 \documentclass{article}
-\usepackage[paperwidth=2276bp,paperheight=1040bp,margin=0bp]{geometry}
+\usepackage[paperwidth=2276bp,paperheight=950bp,margin=0bp]{geometry}
 \def\standardlatexfonts{}
 \input{panel_style.tex}
 % Top-view car: front faces right. Method graphics are schematic.
@@ -28,7 +28,7 @@
 
 \begin{scope}[shift={(464,0)}]
 \node[title] at (16,18) {2. Predict};
-\node[anchor=north] at (210,80) {Code-as-World-VL-4B [4]};
+\node[anchor=north] at (210,80) {Code-as-World VLM [4]};
 \filldraw[fill=white,draw=blue!40,line width=1.4bp] (16,125) rectangle (404,242);
 \node[anchor=north] at (210,139) {continue / brake};
 \node[anchor=north] at (210,187) {target\_speed + delay};
@@ -73,20 +73,22 @@
 \node[anchor=north,fill=white,inner sep=7bp] at (1138,578) {Execute the first part of the committed plan; observe again and repeat.};
 
 % The prompt supplies the discrete action vocabulary; speed/delay are numeric.
-\node[title] at (0,650) {Possible choices};
-\node[prose] at (0,714) {The prompt limits actions to those supported by the motion model.};
-\node[prose] at (0,782) {continue: continue observed motion.\\brake: slow down or stop.};
-\node[prose] at (0,892) {Target speed and delay remain numerical predictions.};
+\node[title] at (0,640) {Possible choices};
+\node[prose] at (0,694) {The prompt supplies actions\\supported by the motion model.};
+\node[prose] at (0,780) {continue: keep observed motion.\\brake: slow down or stop.};
 
 % Deliberately illustrative, not a recorded VLM query or measured result.
-\begin{scope}[shift={(1164,0)}]
-\node[title] at (0,650) {Prompt and JSON response (example)};
-\node[prose] at (0,714) {Car ahead approaches stopped traffic at 8 m/s. Choose continue\\or brake; predict target speed (m/s) and delay before the change (s).};
-\filldraw[fill=blue!4,draw=blue!30,line width=1bp] (0,808) rectangle (1112,913);
-\node[prose] at (20,820) {\texttt{\{"action": "brake",}\\\texttt{\phantom{\{}\detokenize{"target_speed": 2, "delay": 1}\}}};
-\node[prose] at (0,938) {After 1 s, slow from 8 m/s toward 2 m/s.};
+\begin{scope}[shift={(760,0)}]
+\node[title] at (0,640) {Example prompt};
+\node[prose] at (0,694) {Car ahead approaches stopped\\traffic at 8 m/s. Choose continue\\or brake; predict target speed\\(m/s) and delay before change (s).};
 \end{scope}
-\node[prose] at (0,1000) {Assumptions: known traffic routes and speed bounds; no new cars. Backup safety depends on these bounds remaining valid.};
+\begin{scope}[shift={(1540,0)}]
+\node[title] at (0,640) {JSON response};
+\filldraw[fill=blue!4,draw=blue!30,line width=1bp] (0,686) rectangle (736,790);
+\node[prose] at (16,698) {\texttt{\{"action": "brake",}\\\texttt{\phantom{\{}\detokenize{"target_speed": 2, "delay": 1}\}}};
+\node[prose] at (0,810) {After 1 s, slow from 8 m/s\\toward 2 m/s.};
+\end{scope}
+\node[prose] at (0,910) {Assumptions: known traffic routes and speed bounds; no new cars. Backup safety depends on these bounds remaining valid.};
 \end{scope}
 \end{tikzpicture}
 \end{document}
