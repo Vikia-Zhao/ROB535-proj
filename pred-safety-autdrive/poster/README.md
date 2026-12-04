@@ -11,8 +11,8 @@ matches the user's supplied reference; its vector source is archived in
 `assets/university-of-michigan.svg` from
 [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:University_of_Michigan_logo.svg).
 The adjacent PNG is a high-resolution rendering, embedded without downsampling.
-Other figures are newly drawn or cropped
-from this project's recorded MuJoCo frames.
+Other figures are newly drawn, taken from this project's recorded MuJoCo runs,
+or extracted from the user-supplied CARLA contact sheet.
 
 ## Rebuild with uv
 
@@ -67,6 +67,22 @@ and rejects missing glyphs or overfull TeX boxes.
 - GPU timing: 36 unique non-cache-hit test responses under
   `data/maneuvers/*/23*/code-as-world/model-responses.json`.
 - CPU verification timing: `data/maneuvers/control-profile.json`.
+- CARLA figures and results: the user-supplied contact sheet, archived at
+  `../../poster/sources/CARLA_CONTACT_SHEET.pdf`. `assets/carla/results.json`
+  records its SHA-256, source pages, embedded image indices, frame timestamps,
+  and the full five-controller table transcribed from page 2. The CARLA panel
+  starts with the Town15 scenario schematic, then shows three timestamped
+  overview frames each for seeds 10006 and 10019, followed by the table.
+  Frames are the original 420-pixel-wide PDF images without generative edits,
+  trajectory overlays, or inferred camera geometry. The timestamps and table
+  are vector text. The source's 30 held-out seeds use physics ego, replayed
+  exogenous traffic, and cached VLM answers. Raw CARLA episode logs were not
+  provided, so these numbers are reported from the supplied evidence rather
+  than independently recomputed. All four safety-filter variants report
+  30/30 goals and zero collisions; these results do not establish a VLM safety
+  advantage over the other Gatekeeper predictors. The method's detailed
+  prompt example continues to describe the local MuJoCo implementation;
+  the supplied CARLA figures do not establish identical predictor internals.
 - Calibration and occupancy: `src/pred_safety_autdrive/maneuvers/calibration.py`.
 - VLM prompt and motion forecasts: `src/pred_safety_autdrive/maneuvers/prediction.py`.
 
@@ -110,7 +126,7 @@ the delay, then approaches the target at a bounded rate. Travel during each
 step is the average of its endpoint speeds times the step duration, matching
 the traffic forecast integrator. The method panel remains 950 pt high. The
 results section is split vertically: recorded MuJoCo evidence on the left and
-an empty CARLA column under its heading on the right. The VLM label omits the
+supplied CARLA scenarios, still sequences, and results on the right. The VLM label omits the
 checkpoint size. Forecast dots represent alternative car centers at one future time; the
 occupancy graphic labels the possible-center boundary and the filled area that
 includes the car body. Descriptions explain the conformal margin, route/speed
@@ -139,9 +155,10 @@ model inference. Conformal coverage is joint over sampled positions in one new
 episode, marginal over exchangeable calibration/test episodes, not collision
 probability. The MuJoCo trajectory/forecast plots and outcome counts are
 recorded evidence. Their source paths, timestamps and plotted coordinates are
-included in the top-level `poster/poster-evidence.json`. CARLA results remain pending; its
-column is intentionally blank. The table does not establish a VLM advantage
-over the velocity baseline that is omitted from the poster.
+included in the top-level `poster/poster-evidence.json`. The CARLA evidence is
+recorded separately in that manifest, including its source and limitations.
+The MuJoCo table does not establish a VLM advantage over the velocity baseline
+that is omitted from that comparison.
 
 All modifications for this artifact belong to the `kaleb` branch. No runtime
 simulation, calibration, report, or slide files are changed by this builder.

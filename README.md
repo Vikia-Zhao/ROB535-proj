@@ -25,6 +25,8 @@ are downloaded or generated locally and are excluded from Git.
 - [Proposal](pred-safety-autdrive/docs/ROB_535_Team_13_Revised_Proposal.docx): editable Word document.
 - [Poster](poster/): PDF and SVG at 34 × 56 inches, with recorded-result provenance.
 
-The existing root-level CARLA files remain the scenario, camera capture, and VLM
-experiments. The MuJoCo Gatekeeper pipeline is a separate prototype; connecting it
-to CARLA is still integration work.
+The root-level CARLA files contain scenario, camera-capture, and VLM experiments.
+The poster also includes separately supplied CARLA results; their contact-sheet
+source and limitations are documented in [poster/](poster/). Raw CARLA episode
+logs were not supplied with those results. The MuJoCo pipeline remains a separate
+prototype in this checkout.

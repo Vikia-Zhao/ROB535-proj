@@ -1,0 +1,39 @@
+{
+  "source": "poster/sources/CARLA_CONTACT_SHEET.pdf",
+  "source_sha256": "29524207169f141968216ea07bc1349fd12a6404971faa761a6d3a8ca949cd3e",
+  "source_type": "User-supplied contact sheet; values transcribed from table_B_all_controllers.png on page 2",
+  "scenario_source": "schematic_K_scenario_family.png on page 1",
+  "town": "Town15",
+  "test_seeds": 30,
+  "conditions": ["physics ego", "replayed exogenous traffic", "cached VLM answers"],
+  "controllers": [
+    {"label": "VLM + conformal + Gatekeeper", "goals": 30, "collisions": 0, "time_to_goal_s": 30.1},
+    {"label": "Constant velocity + Gatekeeper", "goals": 30, "collisions": 0, "time_to_goal_s": 27.3},
+    {"label": "Hand-written rules + Gatekeeper", "goals": 30, "collisions": 0, "time_to_goal_s": 26.5},
+    {"label": "True behaviors + Gatekeeper", "goals": 30, "collisions": 0, "time_to_goal_s": 25.4},
+    {"label": "Nominal (no safety filter)", "goals": 2, "collisions": 28, "time_to_goal_s": 11.9}
+  ],
+  "examples": [
+    {
+      "title": "Pedestrian crosses ahead",
+      "seed": 10006,
+      "controller": "gk_vlm_json_annot",
+      "frames": [
+        {"time_s": 4.0, "file": "seed10006_t04.0_overview.png", "page": 6, "image_index": 30, "pdf_object": 63},
+        {"time_s": 8.5, "file": "seed10006_t08.5_overview.png", "page": 7, "image_index": 38, "pdf_object": 75},
+        {"time_s": 27.5, "file": "seed10006_t27.5_overview.png", "page": 8, "image_index": 46, "pdf_object": 87}
+      ]
+    },
+    {
+      "title": "Lead car brakes for a pedestrian",
+      "seed": 10019,
+      "controller": "gk_vlm_json_annot",
+      "frames": [
+        {"time_s": 4.0, "file": "seed10019_t04.0_overview.png", "page": 12, "image_index": 70, "pdf_object": 127},
+        {"time_s": 6.0, "file": "seed10019_t06.0_overview.png", "page": 14, "image_index": 78, "pdf_object": 143},
+        {"time_s": 28.0, "file": "seed10019_t28.0_overview.png", "page": 15, "image_index": 86, "pdf_object": 155}
+      ]
+    }
+  ],
+  "limitations": "Only the contact sheet was supplied, not raw CARLA trajectories or episode logs. Frames are unchanged embedded PDF images (420 pixels wide). The sequence shows motion at labeled times; it does not reconstruct a metric trajectory or assume a fixed camera. Time-to-goal values retain the source table's definition. The table alone does not establish a VLM safety advantage over the other Gatekeeper predictors."
+}

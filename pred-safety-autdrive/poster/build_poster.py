@@ -130,10 +130,10 @@ def check_bottom(actual, limit, name):
         raise ValueError(f"{name} overflows by {actual-limit:.1f} points")
 
 
-def car(x, y, color, length=76, width=35, outline=False):
-    """Top-view car, front facing right; schematic dimensions only."""
+def car(x, y, color, length=76, width=35, outline=False, facing_left=False):
+    """Top-view car; schematic dimensions only."""
     rect(x, y, length, width, "white" if outline else color, color if outline else NAVY, 2)
-    rect(x + length * .66, y + 4, length * .12, width - 8, "#def1fa", NAVY, 1)
+    rect(x + length * (.22 if facing_left else .66), y + 4, length * .12, width - 8, "#def1fa", NAVY, 1)
     for wheel_x in (x + 10, x + length - 20):
         rect(wheel_x, y - 4, 13, 5, INK)
         rect(wheel_x, y + width - 1, 13, 5, INK)
@@ -160,6 +160,8 @@ for file in (ROOT / "data/maneuvers").glob("*/23*/code-as-world/model-responses.
 latency = sum(r["latency_s"] for r in fresh.values()) / len(fresh)
 cpu = json.loads((ROOT / "data/maneuvers/control-profile.json").read_text())
 verification_ms = cpu["timings"]["candidate_verification"]["mean_ms"]
+carla_assets = HERE / "assets/carla"
+carla_results = json.loads((carla_assets / "results.json").read_text())
 
 # Header follows the supplied reference: large serif title, authors, wordmark.
 text(45, 43, "VLM-Guided Predictive Safety", 81, NAVY, "bold")
@@ -220,7 +222,7 @@ arrow(828, 701, 882, 701, NAVY, 3)
 section(940, 1740, "Preliminaries")
 section(1760, 2750, "Method")
 
-# Results: recorded MuJoCo evidence at left; CARLA deliberately empty at right.
+# Results: recorded MuJoCo runs at left; supplied CARLA evidence at right.
 section(2770, 3785, "Results")
 line(1246, 2790, 1246, 3770, "#aab4ba", 2)
 heading(116, 2794, "MuJoCo")
@@ -251,6 +253,55 @@ for i, (key, label) in enumerate((("code-as-world", "VLM + conformal + Gatekeepe
 text(116, 3700, "Three runs per task: intersection, lane change, overtaking.", 23, GRAY)
 text(116, 3728, "Failures: one lane-change deadlock; one overtaking timeout.", 23, GRAY)
 text(116, 3756, "9/9 episodes covered; constant-speed traffic; paused inference.", 23, GRAY)
+
+# CARLA scenario family, redrawn from the contact sheet's schematic (not a trace).
+text(1280, 2849, "Town15: pedestrian crossings and lead-car braking.", 27, INK)
+rect(1280, 2901, 1112, 75, "#f0f3f5", "#c6cdd3", 1)
+line(1280, 2938, 2392, 2938, "#cba83d", 1.5, (0, (7, 5)))
+for yy in range(2904, 2970, 13):
+    rect(1810, yy, 45, 7, "white")
+car(1334, 2943, RED, 67, 27)
+car(1580, 2943, "#ce942f", 67, 27)
+car(2205, 2907, PURPLE, 67, 27, facing_left=True)
+arrow(2195, 2920, 2158, 2920, PURPLE, 2)
+ax.add_patch(Circle((1832, 2971), 6, facecolor=PURPLE, edgecolor="none"))
+arrow(1832, 2965, 1832, 2905, PURPLE, 2)
+text(1280, 2878, "Red: our car", 21, RED)
+text(1530, 2878, "Lead car", 21, INK)
+text(1750, 2878, "Pedestrians", 21, PURPLE)
+text(2170, 2878, "Oncoming", 21, PURPLE)
+
+# Exact embedded frames from the supplied PDF, with external vector timestamps.
+for row_index, example in enumerate(carla_results["examples"]):
+    yy = 2998 + 285 * row_index
+    heading(1280, yy, example["title"], size=29)
+    text(2392, yy + 4, f"Seed {example['seed']}", 23, GRAY, ha="right")
+    for col, frame in enumerate(example["frames"]):
+        xx = 1280 + 376 * col
+        text(xx + 180, yy + 39, f"t = {frame['time_s']:g} s", 24, NAVY, ha="center")
+        if col < 2:
+            arrow(xx + 310, yy + 52, xx + 425, yy + 52, GRAY, 1.5)
+        path = carla_assets / frame["file"]
+        with Image.open(path) as still:
+            frame_height = 360 * still.height / still.width
+        image(xx, yy + 66, 360, frame_height, path, interpolation="none")
+
+# Preserve all comparisons in the supplied table, including the non-VLM filters.
+tx, ty = 1280, 3565
+rect(tx, ty, 1112, 32, "#eef2f5")
+text(tx + 10, ty + 4, "Controller", 22, NAVY, "bold", SANS)
+for xx, label in ((1915, "Goals"), (2060, "Collisions"), (2285, "Time to goal")):
+    text(xx, ty + 4, label, 22, NAVY, "bold", SANS, ha="center")
+for i, row in enumerate(carla_results["controllers"]):
+    yy = ty + 35 + i * 29
+    if i == 0:
+        rect(tx, yy - 2, 1112, 29, "#fff6d5")
+    text(tx + 10, yy, row["label"], 22, INK, family=SANS)
+    text(1915, yy, f"{row['goals']}/{carla_results['test_seeds']}", 22, NAVY, "bold", SANS, ha="center")
+    text(2060, yy, str(row["collisions"]), 22, NAVY, "bold", SANS, ha="center")
+    text(2285, yy, f"{row['time_to_goal_s']:.1f} s", 22, NAVY, "bold", SANS, ha="center")
+    line(tx, yy + 26, 2392, yy + 26, LIGHT, 1)
+text(1280, 3754, "30 held-out seeds; physics ego; replayed traffic; cached VLM answers.", 22, GRAY)
 
 # Compact, readable references. Links are active in the PDF and SVG.
 line(116, 3810, 2392, 3810, YELLOW, 4)
@@ -289,7 +340,7 @@ stem = OUT / "vlm-guided-predictive-safety-poster"
 fig.savefig(stem.with_suffix(".pdf"), metadata={
     "Title": "VLM-Guided Predictive Safety for Autonomous Driving",
     "Author": "Kaleb Ben Naveed; Madhumita Singh; Phillip Zacharoudis; Weijia Zhao",
-    "Subject": "34 x 56 inch research poster; measured MuJoCo results and planned CARLA evaluation",
+    "Subject": "34 x 56 inch research poster; MuJoCo results and supplied CARLA evaluation",
 })
 fig.savefig(stem.with_suffix(".svg"))
 
@@ -327,7 +378,8 @@ manifest = {
     "trajectory_evidence": trajectory_evidence,
     "fresh_vlm_calls": len(fresh), "mean_vlm_seconds": latency,
     "mean_candidate_check_ms": verification_ms,
-    "carla_status": "planned; no CARLA results reported",
+    "carla_status": "supplied CARLA contact-sheet results; raw episode logs not supplied",
+    "carla_evidence": carla_results,
     "scope": "PSS event-to-occupancy pipeline with Gatekeeper, not the PSS backup-CBF filter",
     "method_input": {
         "image": "assets/vlm-input-lane-change.png",
