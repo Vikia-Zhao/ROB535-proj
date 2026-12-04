@@ -119,11 +119,12 @@ def heading(x, y, title, color=NAVY, size=40):
     text(x, y, title, size, color, "bold")
 
 
-def image(x, y, w, h, path, crop=None):
+def image(x, y, w, h, path, crop=None, interpolation=None):
     im = Image.open(path).convert("RGB")
     if crop:
         im = im.crop(crop)
-    ax.imshow(im, extent=(x, x + w, y + h, y), aspect="auto", zorder=1)
+    ax.imshow(im, extent=(x, x + w, y + h, y), aspect="auto", zorder=1,
+              interpolation=interpolation)
 
 
 def check_bottom(actual, limit, name):
@@ -172,7 +173,8 @@ verification_ms = cpu["timings"]["candidate_verification"]["mean_ms"]
 # Header follows the supplied reference: large serif title, authors, wordmark.
 text(45, 43, "VLM-Guided Predictive Safety", 81, NAVY, "bold")
 text(45, 145, "for Autonomous Driving", 81, NAVY, "bold")
-image(1805, 67, 590, 124, HERE / "assets/michigan-robotics.png")
+image(1805, 70, 590, 118.59, HERE / "assets/university-of-michigan.png",
+      interpolation="none")
 text(2100, 215, "ROB 535  |  Team 13", 30, NAVY, family=SANS, ha="center")
 text(48, 274, "Kaleb Ben Naveed, Madhumita Singh, Phillip Zacharoudis, and Weijia Zhao", 32, GRAY)
 rect(116, 345, 2276, 113, "#fff6d5")

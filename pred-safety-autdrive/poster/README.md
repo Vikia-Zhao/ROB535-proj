@@ -6,8 +6,12 @@ single-page poster at **34 × 56 inches, portrait**. This exactly matches the
 There is no added bleed or automatic fit-to-page scaling. Print at 100%.
 
 The layout follows the reference's serif typography, yellow section rail,
-horizontal sections, and Michigan Robotics wordmark. The wordmark image was
-cropped from the supplied reference. Other figures are newly drawn or cropped
+horizontal sections, and University of Michigan wordmark. The two-line wordmark
+matches the user's supplied reference; its vector source is archived in
+`assets/university-of-michigan.svg` from
+[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:University_of_Michigan_logo.svg).
+The adjacent PNG is a high-resolution rendering, embedded without downsampling.
+Other figures are newly drawn or cropped
 from this project's recorded MuJoCo frames.
 
 ## Rebuild with uv
