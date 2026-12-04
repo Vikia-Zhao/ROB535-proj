@@ -1,0 +1,24 @@
+\documentclass{article}
+\usepackage[paperwidth=2276bp,paperheight=400bp,margin=0bp]{geometry}
+\def\standardlatexfonts{}
+\input{panel_style.tex}
+\begin{document}
+\null
+\begin{tikzpicture}[remember picture,overlay]
+\begin{scope}[shift={(current page.north west)},x=1bp,y=-1bp]
+% Text overlay for the existing car-pedestrian drawing. The shared style is
+% identical to Gatekeeper: Computer Modern, 32 bp regular body text.
+\node[anchor=north,text=purple] at (596,0) {Waiting at the curb};
+\node[anchor=north,text=blue] at (116,137) {Our car};
+\node[anchor=north] at (400,137) {Lead vehicle};
+\node[anchor=north] at (350,272) {Both vehicles travel at the same speed.};
+\node[anchor=north,text=purple] at (1374,0) {May enter the crosswalk};
+\node[anchor=north,text=blue] at (1011,137) {Our car};
+\node[anchor=north,text=red] at (1211,137) {Lead vehicle brakes};
+\node[anchor=north] at (1128,272) {The gap closes if our car maintains speed.};
+\node[prose,text width=718bp] at (1558,1) {A pedestrian waiting at the curb may enter the crosswalk, causing the lead vehicle to brake.};
+\node[prose,text width=718bp] at (1558,123) {With equal vehicle speeds and the pedestrian at the curb, constant-velocity time-to-collision predicts no conflict; it does not anticipate crossing or braking.};
+\node[prose,text width=2276bp] at (0,316) {The vision-language model (VLM) should use scene context and recent behavior to predict whether and when the pedestrian crosses or pauses, and how the lead vehicle responds. Control must account for errors in these predictions.};
+\end{scope}
+\end{tikzpicture}
+\end{document}

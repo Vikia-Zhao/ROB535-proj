@@ -45,13 +45,14 @@
   },
   "latex_sources": [
     "panel_style.tex",
+    "motivation.tex",
     "preliminaries.tex",
     "method.tex"
   ],
   "illustrations": [
     "motivation",
     "Gatekeeper",
-    "sorted calibration scores",
+    "conformal error and center region",
     "method panels 3-5"
   ]
 }

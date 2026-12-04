@@ -31,15 +31,16 @@ packages; later runs use its cache. If the default cache is not writable, set
 
 The builder requires a Python version supported by Matplotlib 3.8.2 (for example
 3.12). It reads archived results, not a new simulation. It also writes an evidence
-manifest and a PNG review image. The preliminaries and method use `preliminaries.tex` and `method.tex`, with one
-shared typography definition in `panel_style.tex`: 32 bp regular body text and
-40 bp bold titles. The preliminaries select standard Computer Modern text and
+manifest and a PNG review image. The motivation, preliminaries and method use `motivation.tex`,
+`preliminaries.tex` and `method.tex`, with one shared typography definition in `panel_style.tex`: 32 bp regular body text and
+40 bp bold titles. The motivation and preliminaries select standard Computer Modern text and
 math through `standardlatexfonts`; the method retains its previous typography.
 Tectonic compiles the actual LaTeX; `latex_panels.py` merges
 those vector pages into the PDF and their Cairo vector exports into the SVG.
 Both formats preserve equation spacing. These panels remain editable through
-the TeX sources; their SVG glyphs are outlined. Other poster prose remains SVG
-text with embedded fonts. No panel is rasterized. The builder checks text bounds
+the TeX sources; their SVG glyphs are outlined. The motivation is a transparent LaTeX text overlay on the existing car/pedestrian
+drawing; its wording and scene geometry are preserved. Other poster prose remains
+SVG text with embedded fonts. No panel is rasterized. The builder checks text bounds
 and rejects missing glyphs or overfull TeX boxes.
 
 ## Evidence and scope
@@ -73,13 +74,16 @@ label the rejected, committed, and earlier valid candidates. The description
 uses the paper's nominal construction (Definitions 5–8), without presenting its
 robust theorem. The schematic uses position and velocity,
 not a claim that an arbitrary stopped car is safe in moving traffic. Conformal
-prediction is organized as score, calibration threshold and prediction region.
+prediction now shows a predicted/observed position pair next to the episode
+maximum error, followed by the finite-sample calibration threshold and a
+rectangle of possible centers for a new forecast. The rectangle is a center
+region, not the physical car footprint.
 The method has five illustrated steps with explicit observations, VLM outputs,
 motion forecasts, occupied regions and executed commands.
 
 The poster presents the implemented PSS-style event-to-motion-to-occupancy
 pipeline with Gatekeeper as the safety filter. It does not claim to implement
-PSS's backup-CBF optimization. Motivation, Gatekeeper, the sorted calibration scores
+PSS's backup-CBF optimization. Motivation, Gatekeeper, the conformal error/center-region diagrams
 and method panels 3-5 are explanatory illustrations, not measured trajectories
 or calibration values. The preliminaries use simplified notation: the backup set is B (C_k in the
 paper), S denotes a safe-state set, and time zero is the current update. The

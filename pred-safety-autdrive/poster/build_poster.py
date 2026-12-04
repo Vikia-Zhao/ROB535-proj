@@ -200,12 +200,8 @@ def pedestrian(cx, head_y):
 car(185, 702, BLUE, 94, 42)
 car(469, 702, "#dc9c3e", 94, 42)
 pedestrian(712, 568)
-text(712, 516, "Waiting at the curb", 27, PURPLE, family=SANS, ha="center")
-text(232, 653, "Our car", 26, BLUE, family=SANS, ha="center")
-text(516, 653, "Lead vehicle", 26, INK, family=SANS, ha="center")
 arrow(290, 723, 382, 723, BLUE, 3)
 arrow(574, 723, 666, 723, "#b9842f", 3)
-text(466, 788, "Both vehicles travel at the same speed.", 27, INK, ha="center")
 
 # One possible future: entering pedestrian -> lead braking -> gap closes.
 car(1080, 702, BLUE, 94, 42)
@@ -214,26 +210,10 @@ rect(1278, 705, 6, 10, RED)
 rect(1278, 731, 6, 10, RED)
 pedestrian(1490, 680)
 arrow(1490, 584, 1490, 660, PURPLE, 3)
-text(1490, 516, "May enter the crosswalk", 27, PURPLE, family=SANS, ha="center")
-text(1127, 653, "Our car", 26, BLUE, family=SANS, ha="center")
-text(1327, 653, "Lead vehicle brakes", 26, RED, family=SANS, ha="center")
 arrow(1185, 723, 1277, 723, BLUE, 3)
-text(1244, 788, "The gap closes if our car maintains speed.", 27, INK, ha="center")
 arrow(828, 701, 882, 701, NAVY, 3)
 
-y = para(1674, 517,
-    "A pedestrian waiting at the curb may enter the crosswalk, causing the lead vehicle to brake.",
-    718, size=30, leading=39)
-y = para(1674, y + 24,
-    "With equal vehicle speeds and the pedestrian at the curb, constant-velocity "
-    "time-to-collision predicts no conflict; it does not anticipate crossing or braking.",
-    718, size=30, leading=39)
-check_bottom(y, 822, "pedestrian motivation")
-y = para(116, 840,
-    "The vision-language model (VLM) should use scene context and recent behavior to predict "
-    "whether and when the pedestrian crosses or pauses, and how the lead vehicle responds. "
-    "Control must account for errors in these predictions.", 2276, size=29, leading=36)
-check_bottom(y, 917, "motivation prediction requirement")
+# Motivation text uses the same LaTeX style as Gatekeeper.
 
 # Preliminaries and method are composed from genuine LaTeX vector panels below.
 section(940, 1740, "Preliminaries")
@@ -341,6 +321,7 @@ for family in (SERIF, SANS):
 svg = svg.replace("<defs>", '<defs><style type="text/css">' + "".join(font_css) + "</style>", 1)
 svg_path.write_text("\n".join(line.rstrip() for line in svg.splitlines()) + "\n")
 compose_panels(stem, HERE, H, [
+    ("motivation", 116, 516, 2276, 400),
     ("preliminaries", 116, 966, 2276, 748),
     ("method", 116, 1790, 2276, 1040),
 ])
@@ -363,8 +344,8 @@ manifest = {
         "actor": "approaching_car", "action": "continue", "target_speed_mps": 10.17,
         "delay_seconds": 0.0,
     },
-    "latex_sources": ["panel_style.tex", "preliminaries.tex", "method.tex"],
-    "illustrations": ["motivation", "Gatekeeper", "sorted calibration scores", "method panels 3-5"],
+    "latex_sources": ["panel_style.tex", "motivation.tex", "preliminaries.tex", "method.tex"],
+    "illustrations": ["motivation", "Gatekeeper", "conformal error and center region", "method panels 3-5"],
 }
 (OUT / "poster-evidence.json").write_text(json.dumps(manifest, indent=2) + "\n")
 print(json.dumps(manifest, indent=2))

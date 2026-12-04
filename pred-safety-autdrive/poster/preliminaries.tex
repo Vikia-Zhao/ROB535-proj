@@ -7,7 +7,7 @@
 \null
 \begin{tikzpicture}[remember picture,overlay]
 \begin{scope}[shift={(current page.north west)},x=1bp,y=-1bp]
-\node[title] at (0,0) {Gatekeeper [2]};
+\node[title] at (0,0) {Gatekeeper as safety filter [2]};
 \node[prose] at (0,62) {Nominal trajectory: the planned motion for the driving task.};
 \node[prose] at (0,104) {Backup controller: reaches a backup set and keeps the car there.};
 \node[prose] at (0,146) {Backup set $\mathcal B(t)\subseteq\mathcal S(t)$: invariant under backup control.};
@@ -50,27 +50,35 @@ $};
 
 \begin{scope}[shift={(1164,0)}]
 \node[title] at (0,0) {Conformal prediction [3]};
-\node[prose] at (0,62) {1. Measure the largest error in each calibration episode $i$.};
-\node[anchor=north] at (556,110) {$\displaystyle
+\node[prose] at (0,62) {1. Use held-out episodes to measure prediction errors.};
+% One forecast/observation pair illustrates the error entering calibration.
+\fill[gray!5] (20,110) rectangle (500,235);
+\node[anchor=north] at (126,116) {Predicted $\mu$};
+\node[anchor=north] at (386,116) {Observed $p$};
+\fill[blue] (126,181) circle (5bp);
+\draw[red,line width=3bp] (379,201) -- (393,215) (379,215) -- (393,201);
+\draw[->,red,line width=2bp] (134,182) -- (376,207);
+\node[anchor=south,text=red] at (263,183) {error};
+\node[anchor=north] at (810,153) {$\displaystyle
  R_i=\max_a\left\|(p_{i,a}-\mu_{i,a})/\sigma_a\right\|_2.
 $};
-\node[prose,text width=1110bp] at (0,176) {$p$: true position; $\mu$: prediction; $\sigma>0$: training error scale. Divide coordinatewise. Index $a$ covers every car, observation time and future step.};
-\node[prose] at (0,304) {2. Sort the $n$ episode scores and choose threshold $q$.};
-\node[anchor=north] at (556,352) {$\displaystyle
+\node[anchor=north] at (810,204) {Worst scaled error in episode $i$};
+\node[prose,text width=1110bp] at (0,252) {$\sigma>0$: coordinate error scales fixed using training data; divide coordinatewise. Index $a$ covers every car, forecast issue time and future step.};
+\node[prose] at (0,344) {2. Choose target coverage $1-\alpha$; sort $n$ episode scores to select $q$.};
+\node[anchor=north] at (556,388) {$\displaystyle
  k=\left\lceil(n+1)(1-\alpha)\right\rceil,\qquad q=R_{(k)}.
 $};
-\node[prose] at (0,402) {$\alpha$: allowed miscoverage. Here $n=19$, $\alpha=0.05$: $q=\max_i R_i$.};
-% Sorted scores are illustrative, not measured calibration values.
-\foreach \i in {0,...,18}{
- \pgfmathsetmacro{\hh}{12+1.6*\i}
- \draw[gray!50,line width=6bp] ({70+38*\i},490) -- ({70+38*\i},{490-\hh});
-}
-\draw[purple,line width=6bp] (754,490) -- (754,449.2);
-\node[anchor=west] at (784,469) {$q$};
-\node[anchor=north] at (423,495) {Sorted scores (illustration)};
-\node[prose] at (0,550) {3. Expand each predicted center into a region $C_a$.};
-\node[anchor=north] at (556,594) {$\displaystyle C_a=\mu_a+[-q\sigma_a,\,q\sigma_a].$};
-\node[prose,text width=1110bp] at (0,650) {Frozen predictor; independent calibration/test episodes from one distribution: at least 95\% joint coverage of a new episode's sampled positions. Not a collision guarantee.};
+\node[prose] at (0,436) {For $n=19$ episodes and $\alpha=0.05$, $q$ is the largest score.};
+\node[prose] at (0,489) {3. New forecast: add the calibrated position margin.};
+% One future time: a predicted center, surrounded by its calibrated error box.
+% This diagram shows center uncertainty, not a vehicle footprint.
+\filldraw[fill=purple!14,draw=purple,line width=2bp] (40,544) rectangle (360,611);
+\fill[blue] (200,577.5) circle (5bp);
+\node[anchor=west] at (214,577.5) {$\mu_a$};
+\node[anchor=north] at (200,622) {Possible car centers};
+\node[anchor=north] at (790,545) {$\displaystyle C_a=\mu_a+[-q\sigma_a,\,q\sigma_a].$};
+\node[prose] at (470,600) {$q\sigma_a$ sets the rectangle's half-widths.};
+\node[prose,text width=1110bp] at (0,674) {Frozen predictor; independent calibration/test episodes from one distribution: at least 95\% joint coverage of a new episode's sampled positions. Not collision probability.};
 \end{scope}
 \end{scope}
 \end{tikzpicture}
