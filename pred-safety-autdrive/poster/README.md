@@ -49,16 +49,18 @@ and rejects missing glyphs or overfull TeX boxes.
   displayed table compares VLM + conformal + Gatekeeper with the nominal
   controller, nine runs each. The archived velocity-baseline results are retained
   in the data and evidence manifest but omitted from this poster at the user's request.
-- Results figures: `result_figures.py` plots saved `trajectory.csv` and
-  `forecasts.json.gz` from `data/maneuvers/lane_change/23000/code-as-world/`.
-  The road view shows the recorded ego path from 4 s to 6 s, its physical
-  footprints at both endpoints, traffic measured at 4 s, and passing-car
-  occupancy predicted for 6 s by the forecast issued at 4 s. The dashed line is
-  the predicted traffic center, not an occupied area. The second plot shows
-  predicted longitudinal position and the occupied interval over four future
-  seconds, including the car body. Both plots are vector graphics; no new run
-  or synthetic forecast is presented as a measured result. Physical vehicle
-  dimensions and equal road-axis scale preserve the footprint geometry.
+- Results figures: `result_figures.py` draws three spatial views from saved
+  `trajectory.csv` and `forecasts.json.gz`: intersection seed 23000 at 6.6-7.6 s,
+  lane-change seed 23000 at 4-6 s, and overtaking seed 23001 at 6-12 s. Each view
+  shows recorded ego motion, its physical footprints at the interval endpoints,
+  and a traffic forecast issued at the interval start. The shaded occupancy
+  belongs to the interval end and includes the traffic car body; the dashed
+  line is its center forecast. Distant cars outside each view are omitted.
+  The views are from completed runs; displayed per-task and overall counts
+  include all test runs, including both failures. These are vector graphics,
+  with no position-versus-time graph. Physical vehicle dimensions and equal
+  road-axis scales preserve footprint geometry. Source paths, times and plotted
+  coordinates are stored separately for each scenario in the evidence manifest.
 - Method input image: `assets/vlm-input-lane-change.png`, copied unchanged from
   the model cache for lane-change seed 23000 at simulation time 0. The VLM panel
   shows its output fields and the allowed actions, not a recorded response.
@@ -102,8 +104,8 @@ approaching stopped traffic at 8 m/s: brake, target_speed 2 m/s, delay 1 s.
 This means maintain the measured speed for the delay, then decelerate toward the
 target; it does not mean the target is reached at the end of the delay.
 The example is explanatory, not a recorded VLM call or an additional result.
-Choices, example prompt, JSON response and motion model form four linked
-columns below the main diagram. The example holds the initial speed during
+Choices, example prompt, JSON response and motion model form four columns with
+arrows aligned between their headings. The example holds the initial speed during
 the delay, then approaches the target at a bounded rate. Travel during each
 step is the average of its endpoint speeds times the step duration, matching
 the traffic forecast integrator. The method panel remains 950 pt high. The

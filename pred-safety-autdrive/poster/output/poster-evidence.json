@@ -34,45 +34,122 @@
     "code-as-world",
     "nominal"
   ],
-  "trajectory_evidence": {
-    "episode": "data/maneuvers/lane_change/23000/code-as-world",
-    "forecast_issue_s": 4.0,
-    "occupancy_snapshot_s": 6.0,
-    "ego_trace_interval_s": [
-      4.0,
-      6.0
-    ],
-    "prediction_chart_offsets_s": [
-      0.0,
-      4.0
-    ],
-    "ego_states": [
-      {
-        "time": 4.000000000000003,
-        "x": 21.52720187438096,
-        "y": -0.9298739455333508,
-        "yaw": -0.2535150184787573
-      },
-      {
-        "time": 5.99999999999996,
-        "x": 31.750558814423144,
-        "y": 1.394516761150784,
-        "yaw": 0.2926024812428829
-      }
-    ],
-    "passing_car_occupancy_center_xy": [
-      43.811825190864454,
-      2.25
-    ],
-    "passing_car_occupancy_half_sizes_xy": [
-      3.8486134937256806,
-      0.86
-    ],
-    "source_files": [
-      "trajectory.csv",
-      "forecasts.json.gz"
-    ]
-  },
+  "trajectory_evidence": [
+    {
+      "kind": "intersection",
+      "episode": "data/maneuvers/intersection/23000/code-as-world",
+      "forecast_issue_s": 6.6,
+      "occupancy_snapshot_s": 7.6,
+      "ego_trace_interval_s": [
+        6.6,
+        7.6
+      ],
+      "traffic_actor_index": 1,
+      "ego_states": [
+        {
+          "time": 6.599999999999947,
+          "x": 28.91651139503024,
+          "y": -2.25,
+          "yaw": 0.0
+        },
+        {
+          "time": 7.599999999999926,
+          "x": 31.936511395030237,
+          "y": -2.25,
+          "yaw": 0.0
+        }
+      ],
+      "occupancy_center_xy": [
+        37.25,
+        1.5503773007786552
+      ],
+      "occupancy_half_sizes_xy": [
+        0.86,
+        3.2497516566758
+      ],
+      "source_files": [
+        "trajectory.csv",
+        "forecasts.json.gz",
+        "metrics.json"
+      ]
+    },
+    {
+      "kind": "lane_change",
+      "episode": "data/maneuvers/lane_change/23000/code-as-world",
+      "forecast_issue_s": 4.0,
+      "occupancy_snapshot_s": 6.0,
+      "ego_trace_interval_s": [
+        4.0,
+        6.0
+      ],
+      "traffic_actor_index": 1,
+      "ego_states": [
+        {
+          "time": 4.000000000000003,
+          "x": 21.52720187438096,
+          "y": -0.9298739455333508,
+          "yaw": -0.2535150184787573
+        },
+        {
+          "time": 5.99999999999996,
+          "x": 31.750558814423144,
+          "y": 1.394516761150784,
+          "yaw": 0.2926024812428829
+        }
+      ],
+      "occupancy_center_xy": [
+        43.811825190864454,
+        2.25
+      ],
+      "occupancy_half_sizes_xy": [
+        3.8486134937256806,
+        0.86
+      ],
+      "source_files": [
+        "trajectory.csv",
+        "forecasts.json.gz",
+        "metrics.json"
+      ]
+    },
+    {
+      "kind": "overtaking",
+      "episode": "data/maneuvers/overtaking/23001/code-as-world",
+      "forecast_issue_s": 6.0,
+      "occupancy_snapshot_s": 12.0,
+      "ego_trace_interval_s": [
+        6.0,
+        12.0
+      ],
+      "traffic_actor_index": 0,
+      "ego_states": [
+        {
+          "time": 5.99999999999996,
+          "x": 30.385813353821064,
+          "y": 1.4443484830886977,
+          "yaw": 0.303239229420306
+        },
+        {
+          "time": 11.999999999999833,
+          "x": 77.45790367026217,
+          "y": -2.3413083567307624,
+          "yaw": -0.08144459870692494
+        }
+      ],
+      "occupancy_center_xy": [
+        52.35386168163873,
+        -2.25
+      ],
+      "occupancy_half_sizes_xy": [
+        8.498993816244107,
+        0.86
+      ],
+      "source_files": [
+        "trajectory.csv",
+        "forecasts.json.gz",
+        "metrics.json"
+      ]
+    }
+  ],
   "fresh_vlm_calls": 36,
   "mean_vlm_seconds": 4.126413908473397,
   "mean_candidate_check_ms": 0.19928042943599322,

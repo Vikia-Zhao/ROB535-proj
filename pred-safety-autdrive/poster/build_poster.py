@@ -225,11 +225,17 @@ section(2770, 3785, "Results")
 line(1246, 2790, 1246, 3770, "#aab4ba", 2)
 heading(116, 2794, "MuJoCo")
 heading(1280, 2794, "CARLA")
-text(116, 2849, "Recorded lane change; traffic forecast issued at t = 4 s.", 27, GRAY)
+text(116, 2849, "Blue: recorded motion. Purple dashed: predicted traffic center.", 24, INK)
+text(116, 2879, "Filled car: start. Outlined car / shaded occupancy: end time.", 24, INK)
 trajectory_evidence = draw_recorded_predictions(fig, ROOT, W, H)
-text(116, 3247, "Blue: recorded ego path. Dashed purple: predicted traffic center.", 24, INK)
-text(116, 3277, "Purple region: predicted occupancy at 6 s, including the car body.", 24, INK)
-heading(116, 3312, "Passing car: predicted position and occupied interval", size=29)
+for i, (kind, label, interval) in enumerate((
+        ("intersection", "Intersection", "6.6 to 7.6 s"),
+        ("lane_change", "Lane change", "4 to 6 s"),
+        ("overtaking", "Overtaking", "6 to 12 s"))):
+    yy = 2910 + 210 * i
+    goals = sum(r["goal"] for r in rows if r["kind"] == kind and r["controller"] == "code-as-world")
+    heading(116, yy, label, size=30)
+    text(1216, yy + 4, f"{interval}  |  {goals}/3 goals", 24, GRAY, ha="right")
 tx, ty = 116, 3565
 rect(tx, ty, 1100, 36, "#eef2f5")
 text(tx + 10, ty + 4, "Controller", 24, NAVY, "bold", SANS)
