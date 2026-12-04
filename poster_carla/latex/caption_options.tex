@@ -1,0 +1,9 @@
+% Caption / footnote options for the CARLA column (pick one)
+% (a) short, mirrors the MuJoCo footnote
+30 held-out seeds: lead car, oncoming car, crosswalk pedestrian, 1--3 random pedestrians.\\
+Failures: none; VLM waits longer than true-behavior bound (30.1 vs 25.4\,s).\\
+Physics ego; replayed traffic; cached VLM answers (staged GPU use).
+% (b) one-liner
+CARLA Town15, 30 held-out seeds, physics ego: 0 collisions with the Gatekeeper vs 28/30 without.
+% (c) coverage note
+Conformal coverage 0.93 on test episodes (target 0.90) for the VLM predictor.

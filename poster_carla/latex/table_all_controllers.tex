@@ -1,0 +1,9 @@
+% CARLA closed loop, 30 held-out seeds
+\begin{tabular}{lccc}
+\rowcolor{gray!12} \textbf{Controller} & \textbf{Goals} & \textbf{Collisions} & \textbf{Time to goal} \\
+VLM + conformal + Gatekeeper & \textbf{30/30} & \textbf{0} & 30.1\,s \\
+Constant velocity + Gatekeeper & \textbf{30/30} & \textbf{0} & 27.3\,s \\
+Hand-written rules + Gatekeeper & \textbf{30/30} & \textbf{0} & 26.5\,s \\
+True behaviors + Gatekeeper & \textbf{30/30} & \textbf{0} & 25.4\,s \\
+Nominal (no safety filter) & \textbf{2/30} & \textbf{28} & 11.9\,s \\
+\end{tabular}
