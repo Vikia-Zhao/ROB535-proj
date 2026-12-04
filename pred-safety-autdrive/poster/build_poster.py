@@ -364,7 +364,7 @@ manifest = {
         "delay_seconds": 0.0,
     },
     "latex_sources": ["panel_style.tex", "preliminaries.tex", "method.tex"],
-    "illustrations": ["motivation", "Gatekeeper", "method panels 3-5"],
+    "illustrations": ["motivation", "Gatekeeper", "sorted calibration scores", "method panels 3-5"],
 }
 (OUT / "poster-evidence.json").write_text(json.dumps(manifest, indent=2) + "\n")
 print(json.dumps(manifest, indent=2))

@@ -1,7 +1,16 @@
 % Shared poster typography: all prose, labels, and equations use 32 bp.
-\usepackage{fontspec,unicode-math,amsmath,tikz,graphicx}
+\ifdefined\standardlatexfonts
+\usepackage{fix-cm}
+\usepackage[OT1]{fontenc}
+\renewcommand{\rmdefault}{cmr}
+\renewcommand{\sfdefault}{cmss}
+\renewcommand{\ttdefault}{cmtt}
+\else
+\usepackage{fontspec,unicode-math}
 \setmainfont{DejaVu Serif}
 \setmathfont{DejaVu Math TeX Gyre}
+\fi
+\usepackage{amsmath,tikz,graphicx}
 \definecolor{navy}{HTML}{00274C}
 \definecolor{ink}{HTML}{16242E}
 \definecolor{blue}{HTML}{087FA6}
