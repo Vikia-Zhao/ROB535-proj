@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version='1.0' encoding='UTF-8'?>
 <svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="34in" height="56in" viewBox="0 0 2448 4032" version="1.1">
   <defs>
     <g id="kaleb-artwork">
@@ -59,100 +59,100 @@
     <text x="1280" y="3266" style="font-family:Times New Roman,serif;font-size:38px;font-weight:bold;text-anchor:start;fill:#00274c">Lead car brakes for a pedestrian</text>
     <text x="2392" y="3265" style="font-family:Times New Roman,serif;font-size:30px;font-weight:normal;text-anchor:end;fill:#52606b">Seed 10019</text>
     <rect x="0" y="3784" width="2448" height="248" fill="#ffffff"/>
-    <rect x="22" y="3783" width="58" height="111" fill="#ffcb05"/>
-    <rect x="1245" y="3769" width="2" height="122" fill="#aab4ba"/>
+    <rect x="22" y="3783" width="58" height="83.0" fill="#ffcb05"/>
+    <rect x="1245" y="3769" width="2" height="94.0" fill="#aab4ba"/>
     <rect x="102" y="3436" width="1130" height="459" fill="#ffffff"/>
     <rect x="1273" y="3527" width="1128" height="368" fill="#ffffff"/>
-    <text x="116" y="3469" style="font-family:Arial,Helvetica,sans-serif;font-size:38px;font-weight:bold;text-anchor:start;fill:#00274c">Controller performance across three maneuvers</text>
-    <rect x="116" y="3480" width="1100" height="42" fill="#eef2f5"/>
-    <text x="128" y="3512" style="font-family:Arial,Helvetica,sans-serif;font-size:32px;font-weight:bold;text-anchor:start;fill:#00274c">Controller</text>
-    <text x="740" y="3512" style="font-family:Arial,Helvetica,sans-serif;font-size:32px;font-weight:bold;text-anchor:middle;fill:#00274c">Goals</text>
-    <text x="1045" y="3512" style="font-family:Arial,Helvetica,sans-serif;font-size:32px;font-weight:bold;text-anchor:middle;fill:#00274c">Collisions</text>
-    <text x="128" y="3554" style="font-family:Arial,Helvetica,sans-serif;font-size:32px;font-weight:normal;text-anchor:start;fill:#16242e">VLM + conformal + Gatekeeper</text>
-    <text x="740" y="3554" style="font-family:Arial,Helvetica,sans-serif;font-size:32px;font-weight:bold;text-anchor:middle;fill:#00274c">7/9</text>
-    <text x="1045" y="3554" style="font-family:Arial,Helvetica,sans-serif;font-size:32px;font-weight:bold;text-anchor:middle;fill:#00274c">0</text>
-    <rect x="116" y="3563" width="1100" height="1" fill="#cbd5dc"/>
-    <text x="128" y="3596" style="font-family:Arial,Helvetica,sans-serif;font-size:32px;font-weight:normal;text-anchor:start;fill:#16242e">Nominal (no safety filter)</text>
-    <text x="740" y="3596" style="font-family:Arial,Helvetica,sans-serif;font-size:32px;font-weight:bold;text-anchor:middle;fill:#00274c">0/9</text>
-    <text x="1045" y="3596" style="font-family:Arial,Helvetica,sans-serif;font-size:32px;font-weight:bold;text-anchor:middle;fill:#00274c">9</text>
-    <rect x="116" y="3605" width="1100" height="1" fill="#cbd5dc"/>
-    <text x="116" y="3635" style="font-family:Arial,Helvetica,sans-serif;font-size:28px;font-weight:normal;text-anchor:start;fill:#52606b">3 runs per maneuver; 1 lane-change deadlock, 1 overtaking timeout.</text>
-    <text x="116" y="3667" style="font-family:Arial,Helvetica,sans-serif;font-size:28px;font-weight:normal;text-anchor:start;fill:#52606b">9/9 covered; constant-speed traffic; paused inference.</text>
-    <text x="116" y="3710" style="font-family:Arial,Helvetica,sans-serif;font-size:38px;font-weight:bold;text-anchor:start;fill:#00274c">Conformal methods in overtaking</text>
-    <rect x="116" y="3721" width="1100" height="42" fill="#eef2f5"/>
-    <text x="128" y="3753" style="font-family:Arial,Helvetica,sans-serif;font-size:32px;font-weight:bold;text-anchor:start;fill:#00274c">Method</text>
-    <text x="740" y="3753" style="font-family:Arial,Helvetica,sans-serif;font-size:32px;font-weight:bold;text-anchor:middle;fill:#00274c">Mean goal time</text>
-    <text x="1045" y="3753" style="font-family:Arial,Helvetica,sans-serif;font-size:32px;font-weight:bold;text-anchor:middle;fill:#00274c">Area change</text>
-    <text x="128" y="3795" style="font-family:Arial,Helvetica,sans-serif;font-size:32px;font-weight:normal;text-anchor:start;fill:#16242e">Normalized L2 split CP</text>
-    <text x="740" y="3795" style="font-family:Arial,Helvetica,sans-serif;font-size:32px;font-weight:bold;text-anchor:middle;fill:#00274c">16.00 s</text>
-    <text x="1045" y="3795" style="font-family:Arial,Helvetica,sans-serif;font-size:32px;font-weight:bold;text-anchor:middle;fill:#00274c">Reference</text>
-    <rect x="116" y="3804" width="1100" height="1" fill="#cbd5dc"/>
-    <text x="128" y="3837" style="font-family:Arial,Helvetica,sans-serif;font-size:32px;font-weight:normal;text-anchor:start;fill:#16242e">Multimodal CP</text>
-    <text x="740" y="3837" style="font-family:Arial,Helvetica,sans-serif;font-size:32px;font-weight:bold;text-anchor:middle;fill:#00274c">14.28 s</text>
-    <text x="1045" y="3837" style="font-family:Arial,Helvetica,sans-serif;font-size:32px;font-weight:bold;text-anchor:middle;fill:#00274c">-29.8%</text>
-    <rect x="116" y="3846" width="1100" height="1" fill="#cbd5dc"/>
-    <text x="116" y="3876" style="font-family:Arial,Helvetica,sans-serif;font-size:28px;font-weight:normal;text-anchor:start;fill:#52606b">Occupancy area relative to L2. Three paired seeds, same Code-as-World</text>
-    <text x="116" y="3908" style="font-family:Arial,Helvetica,sans-serif;font-size:28px;font-weight:normal;text-anchor:start;fill:#52606b">predictor and Gatekeeper (planar model).</text>
-    <text x="1280" y="3559" style="font-family:Arial,Helvetica,sans-serif;font-size:38px;font-weight:bold;text-anchor:start;fill:#00274c">Controller performance in CARLA</text>
-    <rect x="1280" y="3570" width="1112" height="42" fill="#eef2f5"/>
-    <text x="1292" y="3602" style="font-family:Arial,Helvetica,sans-serif;font-size:32px;font-weight:bold;text-anchor:start;fill:#00274c">Controller</text>
-    <text x="1868" y="3602" style="font-family:Arial,Helvetica,sans-serif;font-size:32px;font-weight:bold;text-anchor:middle;fill:#00274c">Goals</text>
-    <text x="2033" y="3602" style="font-family:Arial,Helvetica,sans-serif;font-size:32px;font-weight:bold;text-anchor:middle;fill:#00274c">Collisions</text>
-    <text x="2265" y="3602" style="font-family:Arial,Helvetica,sans-serif;font-size:32px;font-weight:bold;text-anchor:middle;fill:#00274c">Time to goal</text>
-    <rect x="1280" y="3612" width="1112" height="42" fill="#fff6d5"/>
-    <text x="1292" y="3644" style="font-family:Arial,Helvetica,sans-serif;font-size:32px;font-weight:normal;text-anchor:start;fill:#16242e">VLM + conformal + Gatekeeper</text>
-    <text x="1868" y="3644" style="font-family:Arial,Helvetica,sans-serif;font-size:32px;font-weight:bold;text-anchor:middle;fill:#00274c">30/30</text>
-    <text x="2033" y="3644" style="font-family:Arial,Helvetica,sans-serif;font-size:32px;font-weight:bold;text-anchor:middle;fill:#00274c">0</text>
-    <text x="2265" y="3644" style="font-family:Arial,Helvetica,sans-serif;font-size:32px;font-weight:bold;text-anchor:middle;fill:#00274c">30.1 s</text>
-    <rect x="1280" y="3653" width="1112" height="1" fill="#cbd5dc"/>
-    <text x="1292" y="3686" style="font-family:Arial,Helvetica,sans-serif;font-size:32px;font-weight:normal;text-anchor:start;fill:#16242e">Constant velocity + Gatekeeper</text>
-    <text x="1868" y="3686" style="font-family:Arial,Helvetica,sans-serif;font-size:32px;font-weight:bold;text-anchor:middle;fill:#00274c">30/30</text>
-    <text x="2033" y="3686" style="font-family:Arial,Helvetica,sans-serif;font-size:32px;font-weight:bold;text-anchor:middle;fill:#00274c">0</text>
-    <text x="2265" y="3686" style="font-family:Arial,Helvetica,sans-serif;font-size:32px;font-weight:bold;text-anchor:middle;fill:#00274c">27.3 s</text>
-    <rect x="1280" y="3695" width="1112" height="1" fill="#cbd5dc"/>
-    <text x="1292" y="3728" style="font-family:Arial,Helvetica,sans-serif;font-size:32px;font-weight:normal;text-anchor:start;fill:#16242e">Hand-written rules + Gatekeeper</text>
-    <text x="1868" y="3728" style="font-family:Arial,Helvetica,sans-serif;font-size:32px;font-weight:bold;text-anchor:middle;fill:#00274c">30/30</text>
-    <text x="2033" y="3728" style="font-family:Arial,Helvetica,sans-serif;font-size:32px;font-weight:bold;text-anchor:middle;fill:#00274c">0</text>
-    <text x="2265" y="3728" style="font-family:Arial,Helvetica,sans-serif;font-size:32px;font-weight:bold;text-anchor:middle;fill:#00274c">26.5 s</text>
-    <rect x="1280" y="3737" width="1112" height="1" fill="#cbd5dc"/>
-    <text x="1292" y="3770" style="font-family:Arial,Helvetica,sans-serif;font-size:32px;font-weight:normal;text-anchor:start;fill:#16242e">True behaviors + Gatekeeper</text>
-    <text x="1868" y="3770" style="font-family:Arial,Helvetica,sans-serif;font-size:32px;font-weight:bold;text-anchor:middle;fill:#00274c">30/30</text>
-    <text x="2033" y="3770" style="font-family:Arial,Helvetica,sans-serif;font-size:32px;font-weight:bold;text-anchor:middle;fill:#00274c">0</text>
-    <text x="2265" y="3770" style="font-family:Arial,Helvetica,sans-serif;font-size:32px;font-weight:bold;text-anchor:middle;fill:#00274c">25.4 s</text>
-    <rect x="1280" y="3779" width="1112" height="1" fill="#cbd5dc"/>
-    <text x="1292" y="3812" style="font-family:Arial,Helvetica,sans-serif;font-size:32px;font-weight:normal;text-anchor:start;fill:#16242e">Nominal (no safety filter)</text>
-    <text x="1868" y="3812" style="font-family:Arial,Helvetica,sans-serif;font-size:32px;font-weight:bold;text-anchor:middle;fill:#00274c">2/30</text>
-    <text x="2033" y="3812" style="font-family:Arial,Helvetica,sans-serif;font-size:32px;font-weight:bold;text-anchor:middle;fill:#00274c">28</text>
-    <text x="2265" y="3812" style="font-family:Arial,Helvetica,sans-serif;font-size:32px;font-weight:bold;text-anchor:middle;fill:#00274c">11.9 s</text>
-    <rect x="1280" y="3821" width="1112" height="1" fill="#cbd5dc"/>
-    <text x="1280" y="3854" style="font-family:Arial,Helvetica,sans-serif;font-size:28px;font-weight:normal;text-anchor:start;fill:#52606b">30 held-out seeds; physics ego; replayed traffic; cached VLM.</text>
-    <rect x="116" y="3916" width="2276" height="3" fill="#ffcb05"/>
+    <text x="116" y="3466.68" style="font-family:Arial,Helvetica,sans-serif;font-size:36px;font-weight:bold;text-anchor:start;fill:#00274c">Controller performance across three maneuvers</text>
+    <rect x="116" y="3476.85" width="1100" height="38.85" fill="#eef2f5"/>
+    <text x="128" y="3506.45" style="font-family:Arial,Helvetica,sans-serif;font-size:30px;font-weight:bold;text-anchor:start;fill:#00274c">Controller</text>
+    <text x="740" y="3506.45" style="font-family:Arial,Helvetica,sans-serif;font-size:30px;font-weight:bold;text-anchor:middle;fill:#00274c">Goals</text>
+    <text x="1045" y="3506.45" style="font-family:Arial,Helvetica,sans-serif;font-size:30px;font-weight:bold;text-anchor:middle;fill:#00274c">Collisions</text>
+    <text x="128" y="3545.3" style="font-family:Arial,Helvetica,sans-serif;font-size:30px;font-weight:normal;text-anchor:start;fill:#16242e">VLM + conformal + Gatekeeper</text>
+    <text x="740" y="3545.3" style="font-family:Arial,Helvetica,sans-serif;font-size:30px;font-weight:bold;text-anchor:middle;fill:#00274c">7/9</text>
+    <text x="1045" y="3545.3" style="font-family:Arial,Helvetica,sans-serif;font-size:30px;font-weight:bold;text-anchor:middle;fill:#00274c">0</text>
+    <rect x="116" y="3553.62" width="1100" height="1" fill="#cbd5dc"/>
+    <text x="128" y="3584.15" style="font-family:Arial,Helvetica,sans-serif;font-size:30px;font-weight:normal;text-anchor:start;fill:#16242e">Nominal (no safety filter)</text>
+    <text x="740" y="3584.15" style="font-family:Arial,Helvetica,sans-serif;font-size:30px;font-weight:bold;text-anchor:middle;fill:#00274c">0/9</text>
+    <text x="1045" y="3584.15" style="font-family:Arial,Helvetica,sans-serif;font-size:30px;font-weight:bold;text-anchor:middle;fill:#00274c">9</text>
+    <rect x="116" y="3592.47" width="1100" height="1" fill="#cbd5dc"/>
+    <text x="116" y="3620.22" style="font-family:Arial,Helvetica,sans-serif;font-size:26px;font-weight:normal;text-anchor:start;fill:#52606b">3 runs per maneuver; 1 lane-change deadlock, 1 overtaking timeout.</text>
+    <text x="116" y="3649.82" style="font-family:Arial,Helvetica,sans-serif;font-size:26px;font-weight:normal;text-anchor:start;fill:#52606b">9/9 covered; constant-speed traffic; paused inference.</text>
+    <text x="116" y="3689.6" style="font-family:Arial,Helvetica,sans-serif;font-size:36px;font-weight:bold;text-anchor:start;fill:#00274c">Conformal methods in overtaking</text>
+    <rect x="116" y="3699.78" width="1100" height="38.85" fill="#eef2f5"/>
+    <text x="128" y="3729.38" style="font-family:Arial,Helvetica,sans-serif;font-size:30px;font-weight:bold;text-anchor:start;fill:#00274c">Method</text>
+    <text x="740" y="3729.38" style="font-family:Arial,Helvetica,sans-serif;font-size:30px;font-weight:bold;text-anchor:middle;fill:#00274c">Mean goal time</text>
+    <text x="1045" y="3729.38" style="font-family:Arial,Helvetica,sans-serif;font-size:30px;font-weight:bold;text-anchor:middle;fill:#00274c">Area change</text>
+    <text x="128" y="3768.22" style="font-family:Arial,Helvetica,sans-serif;font-size:30px;font-weight:normal;text-anchor:start;fill:#16242e">Normalized L2 split CP</text>
+    <text x="740" y="3768.22" style="font-family:Arial,Helvetica,sans-serif;font-size:30px;font-weight:bold;text-anchor:middle;fill:#00274c">16.00 s</text>
+    <text x="1045" y="3768.22" style="font-family:Arial,Helvetica,sans-serif;font-size:30px;font-weight:bold;text-anchor:middle;fill:#00274c">Reference</text>
+    <rect x="116" y="3776.55" width="1100" height="1" fill="#cbd5dc"/>
+    <text x="128" y="3807.07" style="font-family:Arial,Helvetica,sans-serif;font-size:30px;font-weight:normal;text-anchor:start;fill:#16242e">Multimodal CP</text>
+    <text x="740" y="3807.07" style="font-family:Arial,Helvetica,sans-serif;font-size:30px;font-weight:bold;text-anchor:middle;fill:#00274c">14.28 s</text>
+    <text x="1045" y="3807.07" style="font-family:Arial,Helvetica,sans-serif;font-size:30px;font-weight:bold;text-anchor:middle;fill:#00274c">-29.8%</text>
+    <rect x="116" y="3815.4" width="1100" height="1" fill="#cbd5dc"/>
+    <text x="116" y="3843.15" style="font-family:Arial,Helvetica,sans-serif;font-size:26px;font-weight:normal;text-anchor:start;fill:#52606b">Occupancy area relative to L2. Three paired seeds, same Code-as-World</text>
+    <text x="116" y="3872.75" style="font-family:Arial,Helvetica,sans-serif;font-size:26px;font-weight:normal;text-anchor:start;fill:#52606b">predictor and Gatekeeper (planar model).</text>
+    <text x="1280" y="3556.68" style="font-family:Arial,Helvetica,sans-serif;font-size:36px;font-weight:bold;text-anchor:start;fill:#00274c">Controller performance in CARLA</text>
+    <rect x="1280" y="3566.85" width="1112" height="38.85" fill="#eef2f5"/>
+    <text x="1292" y="3596.45" style="font-family:Arial,Helvetica,sans-serif;font-size:30px;font-weight:bold;text-anchor:start;fill:#00274c">Controller</text>
+    <text x="1868" y="3596.45" style="font-family:Arial,Helvetica,sans-serif;font-size:30px;font-weight:bold;text-anchor:middle;fill:#00274c">Goals</text>
+    <text x="2033" y="3596.45" style="font-family:Arial,Helvetica,sans-serif;font-size:30px;font-weight:bold;text-anchor:middle;fill:#00274c">Collisions</text>
+    <text x="2265" y="3596.45" style="font-family:Arial,Helvetica,sans-serif;font-size:30px;font-weight:bold;text-anchor:middle;fill:#00274c">Time to goal</text>
+    <rect x="1280" y="3605.7" width="1112" height="38.85" fill="#fff6d5"/>
+    <text x="1292" y="3635.3" style="font-family:Arial,Helvetica,sans-serif;font-size:30px;font-weight:normal;text-anchor:start;fill:#16242e">VLM + conformal + Gatekeeper</text>
+    <text x="1868" y="3635.3" style="font-family:Arial,Helvetica,sans-serif;font-size:30px;font-weight:bold;text-anchor:middle;fill:#00274c">30/30</text>
+    <text x="2033" y="3635.3" style="font-family:Arial,Helvetica,sans-serif;font-size:30px;font-weight:bold;text-anchor:middle;fill:#00274c">0</text>
+    <text x="2265" y="3635.3" style="font-family:Arial,Helvetica,sans-serif;font-size:30px;font-weight:bold;text-anchor:middle;fill:#00274c">30.1 s</text>
+    <rect x="1280" y="3643.62" width="1112" height="1" fill="#cbd5dc"/>
+    <text x="1292" y="3674.15" style="font-family:Arial,Helvetica,sans-serif;font-size:30px;font-weight:normal;text-anchor:start;fill:#16242e">Constant velocity + Gatekeeper</text>
+    <text x="1868" y="3674.15" style="font-family:Arial,Helvetica,sans-serif;font-size:30px;font-weight:bold;text-anchor:middle;fill:#00274c">30/30</text>
+    <text x="2033" y="3674.15" style="font-family:Arial,Helvetica,sans-serif;font-size:30px;font-weight:bold;text-anchor:middle;fill:#00274c">0</text>
+    <text x="2265" y="3674.15" style="font-family:Arial,Helvetica,sans-serif;font-size:30px;font-weight:bold;text-anchor:middle;fill:#00274c">27.3 s</text>
+    <rect x="1280" y="3682.47" width="1112" height="1" fill="#cbd5dc"/>
+    <text x="1292" y="3713.0" style="font-family:Arial,Helvetica,sans-serif;font-size:30px;font-weight:normal;text-anchor:start;fill:#16242e">Hand-written rules + Gatekeeper</text>
+    <text x="1868" y="3713.0" style="font-family:Arial,Helvetica,sans-serif;font-size:30px;font-weight:bold;text-anchor:middle;fill:#00274c">30/30</text>
+    <text x="2033" y="3713.0" style="font-family:Arial,Helvetica,sans-serif;font-size:30px;font-weight:bold;text-anchor:middle;fill:#00274c">0</text>
+    <text x="2265" y="3713.0" style="font-family:Arial,Helvetica,sans-serif;font-size:30px;font-weight:bold;text-anchor:middle;fill:#00274c">26.5 s</text>
+    <rect x="1280" y="3721.32" width="1112" height="1" fill="#cbd5dc"/>
+    <text x="1292" y="3751.85" style="font-family:Arial,Helvetica,sans-serif;font-size:30px;font-weight:normal;text-anchor:start;fill:#16242e">True behaviors + Gatekeeper</text>
+    <text x="1868" y="3751.85" style="font-family:Arial,Helvetica,sans-serif;font-size:30px;font-weight:bold;text-anchor:middle;fill:#00274c">30/30</text>
+    <text x="2033" y="3751.85" style="font-family:Arial,Helvetica,sans-serif;font-size:30px;font-weight:bold;text-anchor:middle;fill:#00274c">0</text>
+    <text x="2265" y="3751.85" style="font-family:Arial,Helvetica,sans-serif;font-size:30px;font-weight:bold;text-anchor:middle;fill:#00274c">25.4 s</text>
+    <rect x="1280" y="3760.18" width="1112" height="1" fill="#cbd5dc"/>
+    <text x="1292" y="3790.7" style="font-family:Arial,Helvetica,sans-serif;font-size:30px;font-weight:normal;text-anchor:start;fill:#16242e">Nominal (no safety filter)</text>
+    <text x="1868" y="3790.7" style="font-family:Arial,Helvetica,sans-serif;font-size:30px;font-weight:bold;text-anchor:middle;fill:#00274c">2/30</text>
+    <text x="2033" y="3790.7" style="font-family:Arial,Helvetica,sans-serif;font-size:30px;font-weight:bold;text-anchor:middle;fill:#00274c">28</text>
+    <text x="2265" y="3790.7" style="font-family:Arial,Helvetica,sans-serif;font-size:30px;font-weight:bold;text-anchor:middle;fill:#00274c">11.9 s</text>
+    <rect x="1280" y="3799.03" width="1112" height="1" fill="#cbd5dc"/>
+    <text x="1280" y="3829.55" style="font-family:Arial,Helvetica,sans-serif;font-size:26px;font-weight:normal;text-anchor:start;fill:#52606b">30 held-out seeds; physics ego; replayed traffic; cached VLM.</text>
+    <rect x="116" y="3888.0" width="2276" height="3" fill="#ffcb05"/>
     <a xlink:href="https://arxiv.org/abs/2609.34356">
-      <text x="116.0" y="3942.98159655" style="font-family:Times New Roman,serif;font-size:24px;font-weight:normal;text-anchor:start;fill:#16242e">[1] Kim et al. Predictive Semantic Safety: From Visual Physical Reasoning to</text>
+      <text x="116.0" y="3914.982" style="font-family:Times New Roman,serif;font-size:24px;font-weight:normal;text-anchor:start;fill:#16242e">[1] Kim et al. Predictive Semantic Safety: From Visual Physical Reasoning to</text>
     </a>
     <a xlink:href="https://arxiv.org/abs/2609.34356">
-      <text x="116.0" y="3965.6015972" style="font-family:Times New Roman,serif;font-size:24px;font-weight:normal;text-anchor:start;fill:#16242e">Safety-Critical Control. arXiv:2609.34356, 2026.</text>
+      <text x="116.0" y="3937.602" style="font-family:Times New Roman,serif;font-size:24px;font-weight:normal;text-anchor:start;fill:#16242e">Safety-Critical Control. arXiv:2609.34356, 2026.</text>
     </a>
     <a xlink:href="https://arxiv.org/abs/2211.14361">
-      <text x="116.0" y="4002.7815965500004" style="font-family:Times New Roman,serif;font-size:24px;font-weight:normal;text-anchor:start;fill:#16242e">[2] Agrawal, Chen &amp; Panagou. Gatekeeper: Online Safety Verification and</text>
+      <text x="116.0" y="3974.782" style="font-family:Times New Roman,serif;font-size:24px;font-weight:normal;text-anchor:start;fill:#16242e">[2] Agrawal, Chen &amp; Panagou. Gatekeeper: Online Safety Verification and</text>
     </a>
     <a xlink:href="https://arxiv.org/abs/2211.14361">
-      <text x="116.0" y="4025.4015971999997" style="font-family:Times New Roman,serif;font-size:24px;font-weight:normal;text-anchor:start;fill:#16242e">Control for Nonlinear Systems in Dynamic Environments. IEEE T-RO, 2024.</text>
+      <text x="116.0" y="3997.402" style="font-family:Times New Roman,serif;font-size:24px;font-weight:normal;text-anchor:start;fill:#16242e">Control for Nonlinear Systems in Dynamic Environments. IEEE T-RO, 2024.</text>
     </a>
     <a xlink:href="https://arxiv.org/abs/2107.07511">
-      <text x="1280.0" y="3942.98159655" style="font-family:Times New Roman,serif;font-size:24px;font-weight:normal;text-anchor:start;fill:#16242e">[3] Angelopoulos &amp; Bates. A Gentle Introduction to Conformal Prediction and</text>
+      <text x="1280.0" y="3914.982" style="font-family:Times New Roman,serif;font-size:24px;font-weight:normal;text-anchor:start;fill:#16242e">[3] Angelopoulos &amp; Bates. A Gentle Introduction to Conformal Prediction and</text>
     </a>
     <a xlink:href="https://arxiv.org/abs/2107.07511">
-      <text x="1280.0" y="3965.6015972" style="font-family:Times New Roman,serif;font-size:24px;font-weight:normal;text-anchor:start;fill:#16242e">Distribution-Free Uncertainty Quantification. arXiv:2107.07511, 2021.</text>
+      <text x="1280.0" y="3937.602" style="font-family:Times New Roman,serif;font-size:24px;font-weight:normal;text-anchor:start;fill:#16242e">Distribution-Free Uncertainty Quantification. arXiv:2107.07511, 2021.</text>
     </a>
     <a xlink:href="https://arxiv.org/abs/2608.27549">
-      <text x="1280.0" y="4002.7815965500004" style="font-family:Times New Roman,serif;font-size:24px;font-weight:normal;text-anchor:start;fill:#16242e">[4] MirroS Team. Code as Worlds: Agentic Discovery of Executable World</text>
+      <text x="1280.0" y="3974.782" style="font-family:Times New Roman,serif;font-size:24px;font-weight:normal;text-anchor:start;fill:#16242e">[4] MirroS Team. Code as Worlds: Agentic Discovery of Executable World</text>
     </a>
     <a xlink:href="https://arxiv.org/abs/2608.27549">
-      <text x="1280.0" y="4025.4015971999997" style="font-family:Times New Roman,serif;font-size:24px;font-weight:normal;text-anchor:start;fill:#16242e">Representations for Physical Reasoning. arXiv:2608.27549, 2026.</text>
+      <text x="1280.0" y="3997.402" style="font-family:Times New Roman,serif;font-size:24px;font-weight:normal;text-anchor:start;fill:#16242e">Representations for Physical Reasoning. arXiv:2608.27549, 2026.</text>
     </a>
     <a xlink:href="https://github.com/Vikia-Zhao/ROB535-proj/blob/55b868a/pred-safety-autdrive/docs/conformal-comparison.md#measured-maneuver-results">
-      <rect x="116" y="3679" width="1100" height="227" fill="transparent"/>
+      <rect x="116" y="3660.93" width="1100" height="209.98" fill="transparent"/>
     </a>
   </g>
 </svg>
