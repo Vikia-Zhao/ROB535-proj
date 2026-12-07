@@ -8,4 +8,7 @@ Open `CONTACT_SHEET.pdf` to browse every option with its filename.
   pedestrian) and 10006 (pedestrian crosses), no filter vs VLM + conformal + Gatekeeper, cameras
   `chase`, `chase_boxes`, `overview`, `topdown`; plus `sidebyside_*` and `filmstrip_*`.
   Regenerate (needs CARLA): `poster_carla/tools/render_stills.py`, then `poster_carla/tools/compose.py`.
+- `videos/`: 20 fps 1280x720 replays of the closed-loop runs with a HUD (time, speed, Gatekeeper status):
+  `<seed>_<controller>_{chase,overview}.mp4` and `<seed>_sidebyside_{chase,overview}.mp4`.
+  Regenerate (needs CARLA): `uv run python poster_carla/tools/render_video.py`. Not in git (`*.mp4` is ignored).
 - `latex/`: LaTeX versions of the tables, plus caption options.

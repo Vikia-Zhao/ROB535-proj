@@ -227,4 +227,3 @@ data/recordings/
 data/closed_loop/**/video.mp4
 data/closed_loop_smoke/
 outputs/run_*/closed_loop/**/video.mp4
-*.mp4
