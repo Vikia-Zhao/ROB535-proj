@@ -1,0 +1,27 @@
+{
+ "seed": 10010,
+ "controller": "vlm_only",
+ "predictor": "code-as-world:json_annot",
+ "collision": false,
+ "collision_sensor": false,
+ "collision_box_overlap": false,
+ "sensor_events": [],
+ "goal_reached": true,
+ "certificate_lost": false,
+ "min_clearance_m": 1.4987378074544964,
+ "time_to_goal": 16.1,
+ "final_x_m": 95.15704636120887,
+ "statuses": {
+  "VLM_BRAKE": 16,
+  "VLM_CRUISE": 65
+ },
+ "labels": [
+  "proceed",
+  "proceed",
+  "cross",
+  "along",
+  "along"
+ ],
+ "wall_time_s": 16.068501710891724,
+ "ego_mode": "physics"
+}

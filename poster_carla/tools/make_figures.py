@@ -55,6 +55,12 @@ CONTROLLERS = [
     ("gk_oracle", "Gatekeeper + true behaviors (bound)"),
 ]
 HILITE = "gk_vlm_json_annot"
+ABLATION = [  # what each safety layer buys: remove conformal, then the Gatekeeper too
+    ("gk_vlm_json_annot", "VLM + conformal + Gatekeeper (full)"),
+    ("gk_nocp_vlm_json_annot", "VLM + Gatekeeper, no conformal"),
+    ("only_vlm_json_annot", "VLM only (no conformal, no Gatekeeper)"),
+    ("nominal", "No VLM, no safety filter"),
+]
 
 
 def save(fig, name):
@@ -76,13 +82,14 @@ def traj(key, seed):
 
 def summary():
     out = {}
-    for key, _ in CONTROLLERS:
+    for key in [k for k, _ in CONTROLLERS] + [k for k, _ in ABLATION if (CL / k / "results.jsonl").exists()]:
         res = results(key)
         ttg = [r["time_to_goal"] for r in res if r["goal_reached"]]
         out[key] = dict(n=len(res), coll=sum(r["collision"] for r in res),
                         goals=sum(r["goal_reached"] for r in res),
                         ttg=float(np.mean(ttg)) if ttg else None, ttgs=ttg,
-                        lost=sum(r["certificate_lost"] for r in res))
+                        lost=sum(r["certificate_lost"] for r in res),
+                        clr=float(min(r["min_clearance_m"] for r in res)))
     ev = {}
     for f in ("outputs/eval/summary_full.json", "outputs/eval_vlm/summary_full.json"):
         p = ROOT / f
@@ -111,7 +118,7 @@ def table_png(rows, cols, name, widths, note=None):
         ax.text(x if ha == "left" else x - 0.1 + w / 2, 0.55, c, weight="bold", color=NAVY, va="center", ha=ha, fontsize=12)
         x += w
     for i, r in enumerate(rows, start=1):
-        hl = r[0].startswith("VLM")
+        hl = r[0].startswith(("VLM + conformal", "VLM (Code-as-World)"))
         if hl:
             ax.add_patch(Rectangle((0, i), fig_w, 1, color="#fff4d6", lw=0))
         ax.plot([0, fig_w], [i + 1, i + 1], color=GRID, lw=1)
@@ -505,7 +512,55 @@ def scenario_schematic():
     save(fig, "schematic_K_scenario_family")
 
 
+def ablation():
+    rows_k = [(k, lab) for k, lab in ABLATION if k in S]
+    if len(rows_k) < 3:
+        print("ablation runs missing; skipped")
+        return
+    n = S["nominal"]["n"]
+    rows = []
+    for k, lab in rows_k:
+        s = S[k]
+        rows.append([lab, f"{s['goals']}/{n}", f"{s['coll']}", "–" if s["ttg"] is None else f"{s['ttg']:.1f} s",
+                     f"{max(s['clr'], 0):.2f} m" if s["coll"] == 0 else "contact"])
+    table_png(rows, ["Controller", "Goals", "Collisions", "Time to goal", "Min gap"], "table_N_ablation",
+              [5.4, 1.3, 1.5, 1.7, 1.5], note=f"CARLA, {n} held-out seeds, same cached VLM answers in every row.")
+    lines = []
+    for k, lab in rows_k:
+        ttg = "--" if S[k]["ttg"] is None else f"{S[k]['ttg']:.1f}\\,s"
+        lines.append(f"{lab} & \\textbf{{{S[k]['goals']}/{n}}} & \\textbf{{{S[k]['coll']}}} & {ttg} \\\\")
+    (TEX / "table_ablation.tex").write_text(
+        "% Ablation: remove conformal prediction, then the Gatekeeper (CARLA, 30 held-out seeds)\n"
+        "\\begin{tabular}{lccc}\n\\rowcolor{gray!12} \\textbf{Controller} & \\textbf{Goals} & "
+        "\\textbf{Collisions} & \\textbf{Time to goal} \\\\\n" + "\n".join(lines) + "\n\\end{tabular}\n")
+
+    keys = [k for k, _ in rows_k][::-1]
+    labels = dict(rows_k)
+    fig, axes = plt.subplots(1, 3, figsize=(11.5, 2.6), sharey=True, gridspec_kw={"wspace": 0.12})
+    for ax, (m, title, xmax) in zip(axes, [("coll", f"Collisions (of {n})", n), ("goals", f"Goals (of {n})", n),
+                                           ("ttg", "Mean time to goal (s)", 40)]):
+        for i, k in enumerate(keys):
+            v = S[k][m]
+            color = EGO if k == HILITE else (CRASH if (m == "coll" and v) else NEUTRAL)
+            if v is None:
+                ax.text(xmax * 0.02, i, "–", va="center", color=MUTED)
+                continue
+            ax.barh(i, v, height=0.55, color=color, lw=0)
+            ax.text(v + xmax * 0.02, i, f"{v:.1f}" if m == "ttg" else f"{v}", va="center", fontsize=10,
+                    weight="bold" if k == HILITE else "normal")
+        ax.set_xlim(0, xmax * 1.2)
+        ax.set_title(title, loc="left", fontsize=12, family="DejaVu Serif", weight="bold", color=NAVY)
+        ax.grid(axis="x", color=GRID)
+        ax.set_axisbelow(True)
+        for sp in ("top", "right", "left"):
+            ax.spines[sp].set_visible(False)
+        ax.tick_params(axis="y", length=0)
+    axes[0].set_yticks(range(len(keys)), [labels[k] for k in keys])
+    save(fig, "bars_O_ablation")
+
+
 if __name__ == "__main__":
+    ablation()
     tables()
     bars()
     strip()

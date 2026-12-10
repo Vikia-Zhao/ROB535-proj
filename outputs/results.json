@@ -62,5 +62,21 @@
     "ped_FDE5": 0.2581277737381678,
     "veh_ADE": 0.311802955423745,
     "behavior_acc": null
+  },
+  "only_vlm_json_annot": {
+    "n": 30,
+    "collisions": 0,
+    "goal_rate": 1.0,
+    "mean_time_to_goal_s": 17.75166666666667,
+    "certificate_losses": 0,
+    "min_clearance_m": 0.3185283748273663
+  },
+  "gk_nocp_vlm_json_annot": {
+    "n": 30,
+    "collisions": 10,
+    "goal_rate": 0.6666666666666666,
+    "mean_time_to_goal_s": 13.250000000000004,
+    "certificate_losses": 14,
+    "min_clearance_m": -0.24461803824138695
   }
 }

@@ -22,7 +22,10 @@ STAGES=${STAGES:-"record vlm evaluate closed_loop summary"}
 SPLIT=${SPLIT:-all}                       # which seeds to record / query: train|cal|test|all
 VARIANT=${VARIANT:-json_annot}            # prompt variant (see src/carla_safety/vlm.py VARIANTS)
 PREDICTORS=${PREDICTORS:-"cv semantic oracle vlm:$VARIANT"}
-CONTROLLERS=${CONTROLLERS:-"nominal $PREDICTORS"}   # "nominal" = unfiltered baseline
+# "nominal" = unfiltered baseline; ablations of the VLM pipeline:
+#   only:vlm:<variant>  VLM forecast drives braking directly (no conformal, no Gatekeeper)
+#   nocp:vlm:<variant>  Gatekeeper with the conformal margin removed (q = 0)
+CONTROLLERS=${CONTROLLERS:-"nominal $PREDICTORS only:vlm:$VARIANT nocp:vlm:$VARIANT"}
 TEST_SEEDS=${TEST_SEEDS:-$(seq -s ' ' 10000 10029)}
 ALPHA=${ALPHA:-0.1}
 RUN_DIR=${RUN_DIR:-outputs/run_$(date +%Y%m%d_%H%M%S)}
@@ -62,6 +65,8 @@ if has closed_loop; then
   for c in $CONTROLLERS; do
     say "closed loop: $c"
     if [[ "$c" == nominal ]]; then args=(--controller nominal)
+    elif [[ "$c" == only:* ]]; then args=(--controller vlm_only --predictor "${c#only:}")
+    elif [[ "$c" == nocp:* ]]; then args=(--controller gatekeeper --no-conformal --predictor "${c#nocp:}")
     else args=(--controller gatekeeper --predictor "$c"); fi
     uv run python -u -m carla_safety.closed_loop "${args[@]}" --seeds $TEST_SEEDS \
         --out "$RUN_DIR/closed_loop" "${extra[@]}" 2>&1 | grep -v '^\[env\]' | tee -a "$LOG"

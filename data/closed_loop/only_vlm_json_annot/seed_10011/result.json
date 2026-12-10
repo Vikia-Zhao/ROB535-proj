@@ -1,0 +1,26 @@
+{
+ "seed": 10011,
+ "controller": "vlm_only",
+ "predictor": "code-as-world:json_annot",
+ "collision": false,
+ "collision_sensor": false,
+ "collision_box_overlap": false,
+ "sensor_events": [],
+ "goal_reached": true,
+ "certificate_lost": false,
+ "min_clearance_m": 1.4992655906483847,
+ "time_to_goal": 13.8,
+ "final_x_m": 95.06159961924567,
+ "statuses": {
+  "VLM_BRAKE": 9,
+  "VLM_CRUISE": 60
+ },
+ "labels": [
+  "proceed",
+  "proceed",
+  "sidewalk",
+  "stand"
+ ],
+ "wall_time_s": 14.284640550613403,
+ "ego_mode": "physics"
+}

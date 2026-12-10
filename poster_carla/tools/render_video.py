@@ -22,11 +22,15 @@ carla = rs.carla
 ROOT = rs.ROOT
 OUT = ROOT / "poster_carla" / "videos"
 FPS = 20
-RUNS = [(10019, "nominal"), (10019, "gk_vlm_json_annot"), (10006, "nominal"), (10006, "gk_vlm_json_annot")]
+RUNS = [(10019, "nominal"), (10019, "gk_vlm_json_annot"), (10006, "nominal"), (10006, "gk_vlm_json_annot"),
+        (10019, "only_vlm_json_annot"), (10019, "gk_nocp_vlm_json_annot")]
 CAMS = ("chase", "overview")
-TITLE = {"nominal": "No safety filter", "gk_vlm_json_annot": "VLM + conformal + Gatekeeper"}
+TITLE = {"nominal": "No safety filter", "gk_vlm_json_annot": "VLM + conformal + Gatekeeper",
+         "only_vlm_json_annot": "VLM only (no conformal, no Gatekeeper)",
+         "gk_nocp_vlm_json_annot": "VLM + Gatekeeper, no conformal"}
 STATUS_COLOR = {"COMMIT": (8, 127, 166), "RETAIN_BACKUP": (206, 148, 47), "HOLD_TERMINAL": (134, 83, 162),
-                "CERTIFIED_BRAKE": (134, 83, 162), "EMERGENCY_UNCERTIFIED": (176, 88, 42)}
+                "CERTIFIED_BRAKE": (134, 83, 162), "EMERGENCY_UNCERTIFIED": (176, 88, 42),
+                "VLM_CRUISE": (8, 127, 166), "VLM_BRAKE": (134, 83, 162)}
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 
 
@@ -129,7 +133,7 @@ def side_by_side(seed, cam):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--only", default=None, help="seed:controller")
+    ap.add_argument("--only", nargs="*", default=None, help="seed:controller ...")
     ap.add_argument("--size", default="1280x720")
     ap.add_argument("--hold", type=float, default=2.0, help="seconds to hold the final frame")
     args = ap.parse_args()
@@ -140,10 +144,10 @@ def main():
     client.set_timeout(120.0)
     with rs.CarlaSession(client, cfg) as session:
         for seed, ctl in RUNS:
-            if args.only and args.only != f"{seed}:{ctl}":
+            if args.only and f"{seed}:{ctl}" not in args.only:
                 continue
             render_run(session, cfg, seed, ctl, args.hold)
-    for seed in sorted({s for s, _ in RUNS}):
+    for seed in sorted({s for s, c in RUNS if not args.only or f"{s}:{c}" in args.only}):
         for cam in CAMS:
             if all((OUT / f"{seed}_{c}_{cam}.mp4").exists() for c in ("nominal", "gk_vlm_json_annot")):
                 side_by_side(seed, cam)

@@ -1,0 +1,29 @@
+{
+ "seed": 10027,
+ "controller": "gatekeeper",
+ "predictor": "code-as-world:json_annot",
+ "collision": true,
+ "collision_sensor": false,
+ "collision_box_overlap": true,
+ "sensor_events": [],
+ "goal_reached": false,
+ "certificate_lost": true,
+ "min_clearance_m": -0.24337007819520107,
+ "time_to_goal": null,
+ "final_x_m": 34.78340579963462,
+ "statuses": {
+  "COMMIT": 18,
+  "RETAIN_BACKUP": 1,
+  "EMERGENCY_UNCERTIFIED": 3
+ },
+ "labels": [
+  "yield",
+  "yield",
+  "pause",
+  "along",
+  "along",
+  "along"
+ ],
+ "wall_time_s": 7.923301696777344,
+ "ego_mode": "physics"
+}

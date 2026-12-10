@@ -61,6 +61,25 @@ staged setup.
 
 Seeds: train 1000–1039 (conformal scales), calibration 4000–4099 (quantile), test 10000–10029.
 
+## Ablation: what each safety layer buys
+
+Two extra controllers use the same cached Code-as-World answers as the full pipeline
+(`src/carla_safety/ablation.py`):
+
+| label | controller |
+|---|---|
+| `only_vlm_json_annot` | VLM only: brake whenever the cruise plan meets a predicted agent box (no conformal, no Gatekeeper) |
+| `gk_nocp_vlm_json_annot` | Gatekeeper with the conformal margin removed (q = 0) |
+
+```bash
+uv run python -m carla_safety.closed_loop --controller vlm_only --predictor vlm:json_annot --seeds 10000 ...
+uv run python -m carla_safety.closed_loop --controller gatekeeper --no-conformal --predictor vlm:json_annot --seeds ...
+```
+
+Both run by default in `scripts/run_pipeline.sh` (`CONTROLLERS` entries `only:vlm:<variant>` and
+`nocp:vlm:<variant>`). Compute latency: `scripts/latency_ablation.py` (safety filter, CPU) and
+`scripts/vlm_only_latency.py` (live VLM queries).
+
 ## Code-as-World prompting
 
 Each query sends a 16-frame, 10 fps clip with numbered boxes on the tracked agents (V0, P2, …)

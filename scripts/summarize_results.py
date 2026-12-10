@@ -17,6 +17,8 @@ LABELS = {
     "gk_semantic": ("Gatekeeper + hand-written semantic", "semantic"),
     "gk_vlm_json_annot": ("Gatekeeper + Code-as-World (json_annot)", "vlm:json_annot"),
     "gk_oracle": ("Gatekeeper + oracle behaviors (upper bound)", "oracle"),
+    "only_vlm_json_annot": ("Ablation: Code-as-World only (no conformal, no Gatekeeper)", None),
+    "gk_nocp_vlm_json_annot": ("Ablation: Gatekeeper + Code-as-World, no conformal (q = 0)", None),
 }
 
 

@@ -1,0 +1,35 @@
+{
+ "seed": 10009,
+ "controller": "gatekeeper",
+ "predictor": "code-as-world:json_annot",
+ "collision": true,
+ "collision_sensor": true,
+ "collision_box_overlap": true,
+ "sensor_events": [
+  {
+   "time": 4.45,
+   "with": [
+    "vehicle.dodge.charger"
+   ]
+  }
+ ],
+ "goal_reached": false,
+ "certificate_lost": true,
+ "min_clearance_m": -0.06594715609577673,
+ "time_to_goal": null,
+ "final_x_m": 34.62773517595948,
+ "statuses": {
+  "COMMIT": 19,
+  "RETAIN_BACKUP": 1,
+  "EMERGENCY_UNCERTIFIED": 3
+ },
+ "labels": [
+  "yield",
+  "yield",
+  "cross",
+  "along",
+  "along"
+ ],
+ "wall_time_s": 7.016364097595215,
+ "ego_mode": "physics"
+}

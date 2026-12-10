@@ -33,6 +33,11 @@ def run(seed, config: Config, predictor=None, calibration=None, controller="gate
     if controller == "gatekeeper":
         gate = Gatekeeper(config, predictor, calibration)
         gate.reset()
+    elif controller == "vlm_only":
+        from .ablation import VLMOnlyPlanner
+
+        gate = VLMOnlyPlanner(config, predictor)
+        gate.reset()
     elif controller != "nominal":
         raise ValueError(controller)
     x, speed = 0.0, episode.ego_speed

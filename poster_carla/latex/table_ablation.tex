@@ -1,0 +1,8 @@
+% Ablation: remove conformal prediction, then the Gatekeeper (CARLA, 30 held-out seeds)
+\begin{tabular}{lccc}
+\rowcolor{gray!12} \textbf{Controller} & \textbf{Goals} & \textbf{Collisions} & \textbf{Time to goal} \\
+VLM + conformal + Gatekeeper (full) & \textbf{30/30} & \textbf{0} & 30.1\,s \\
+VLM + Gatekeeper, no conformal & \textbf{20/30} & \textbf{10} & 13.3\,s \\
+VLM only (no conformal, no Gatekeeper) & \textbf{30/30} & \textbf{0} & 17.8\,s \\
+No VLM, no safety filter & \textbf{2/30} & \textbf{28} & 11.9\,s \\
+\end{tabular}

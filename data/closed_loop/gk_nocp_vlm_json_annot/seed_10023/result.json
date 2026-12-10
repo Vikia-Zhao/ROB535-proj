@@ -1,0 +1,29 @@
+{
+ "seed": 10023,
+ "controller": "gatekeeper",
+ "predictor": "code-as-world:json_annot",
+ "collision": false,
+ "collision_sensor": false,
+ "collision_box_overlap": false,
+ "sensor_events": [],
+ "goal_reached": true,
+ "certificate_lost": false,
+ "min_clearance_m": 1.085591623989778,
+ "time_to_goal": 15.8,
+ "final_x_m": 95.05894167896912,
+ "statuses": {
+  "COMMIT": 65,
+  "RETAIN_BACKUP": 12,
+  "CERTIFIED_BRAKE": 2
+ },
+ "labels": [
+  "proceed",
+  "yield",
+  "cross",
+  "stand",
+  "stand",
+  "along"
+ ],
+ "wall_time_s": 16.27898335456848,
+ "ego_mode": "physics"
+}

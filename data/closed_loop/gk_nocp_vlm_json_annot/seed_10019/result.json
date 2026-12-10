@@ -1,0 +1,29 @@
+{
+ "seed": 10019,
+ "controller": "gatekeeper",
+ "predictor": "code-as-world:json_annot",
+ "collision": true,
+ "collision_sensor": false,
+ "collision_box_overlap": true,
+ "sensor_events": [],
+ "goal_reached": false,
+ "certificate_lost": true,
+ "min_clearance_m": -0.0477664567908489,
+ "time_to_goal": null,
+ "final_x_m": 34.64775798089047,
+ "statuses": {
+  "COMMIT": 18,
+  "RETAIN_BACKUP": 1,
+  "EMERGENCY_UNCERTIFIED": 4
+ },
+ "labels": [
+  "yield",
+  "yield",
+  "cross",
+  "stand",
+  "jaywalk",
+  "jaywalk"
+ ],
+ "wall_time_s": 7.876184701919556,
+ "ego_mode": "physics"
+}

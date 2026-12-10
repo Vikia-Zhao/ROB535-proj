@@ -111,10 +111,11 @@ def run_closed_loop(seed, predictor=None, calibration=None, controller="gatekeep
     """Run one closed-loop episode; returns the metrics dict (also written to out_dir).
 
     controller: "gatekeeper" (needs predictor + calibration), "nominal" (unfiltered cruise
-    towards desired_speed, the baseline) or "stub" (constant desired_speed plan; for testing).
+    towards desired_speed, the baseline), "vlm_only" (ablation: predictor-driven braking with no
+    conformal prediction and no Gatekeeper, see ablation.py) or "stub" (constant-speed plan).
     """
     config = config or Config()
-    if controller not in ("gatekeeper", "nominal", "stub"):
+    if controller not in ("gatekeeper", "nominal", "stub", "vlm_only"):
         raise ValueError(controller)
     if controller == "gatekeeper" and (predictor is None or calibration is None):
         raise ValueError("gatekeeper needs a predictor and a calibration")
@@ -127,6 +128,11 @@ def run_closed_loop(seed, predictor=None, calibration=None, controller="gatekeep
     gate = None
     if controller == "gatekeeper":
         gate = Gatekeeper(config, predictor, calibration)
+        gate.reset()
+    elif controller == "vlm_only":
+        from .ablation import VLMOnlyPlanner
+
+        gate = VLMOnlyPlanner(config, predictor)
         gate.reset()
     long_ctrl = LongitudinalController(pedal_map=CarlaPedalMap())
     lat_ctrl = LateralController(config.lane_y)
@@ -230,7 +236,10 @@ def run_closed_loop(seed, predictor=None, calibration=None, controller="gatekeep
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--seeds", type=int, nargs="+", required=True)
-    ap.add_argument("--controller", default="nominal", choices=["gatekeeper", "nominal", "stub"])
+    ap.add_argument("--controller", default="nominal",
+                    choices=["gatekeeper", "nominal", "stub", "vlm_only"])
+    ap.add_argument("--no-conformal", action="store_true",
+                    help="ablation: Gatekeeper with the conformal margin removed (q = 0)")
     ap.add_argument("--predictor", default=None,
                     help="cv | semantic | oracle | vlm:<variant> (gatekeeper only)")
     ap.add_argument("--calibration", default=None,
@@ -241,7 +250,7 @@ def main(argv=None):
     config = Config()
     predictor = calibration = switch = None
     label = args.controller
-    if args.controller == "gatekeeper":
+    if args.controller in ("gatekeeper", "vlm_only"):
         from .conformal import Calibration
         from .dataset import load_split
         from .evaluate import make_predictor
@@ -251,6 +260,14 @@ def main(argv=None):
         path = args.calibration or f"data/calibration/{args.predictor.replace(':', '_')}.npz"
         calibration = Calibration.load(path, config, predictor)
         label = f"gk_{args.predictor.replace(':', '_')}"
+        if args.no_conformal:
+            from .ablation import no_conformal
+
+            calibration = no_conformal(calibration)
+            label = f"gk_nocp_{args.predictor.replace(':', '_')}"
+        if args.controller == "vlm_only":
+            calibration = None
+            label = f"only_{args.predictor.replace(':', '_')}"
     client = carla.Client("localhost", 2000)
     client.set_timeout(120.0)
     summary_path = Path(args.out) / label / "results.jsonl"
