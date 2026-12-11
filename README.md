@@ -2,13 +2,23 @@
 
 University of Michigan · ROB 535 · Fall 2026
 
-[Final poster (PDF)](final-poster/vlm-guided-predictive-safety-poster.pdf) · [Editable poster (SVG)](final-poster/vlm-guided-predictive-safety-poster.svg) · [Poster source](final-poster/source/) · [Reproduction guide](docs/reproduction.md)
+[Final poster (PDF)](final-poster/vlm-guided-predictive-safety-poster.pdf) · [Editable poster (SVG)](final-poster/vlm-guided-predictive-safety-poster.svg) · [Poster source](final-poster/source/) · [Reproduction guide](docs/reproduction.md) · [Interactive demo and videos](https://kalebbennaveed.github.io/rob-535-predictive-autonomous-driving/)
 
 We study how vision-language forecasts and conformal occupancy regions affect a Gatekeeper safety filter for autonomous driving. Two simulator implementations evaluate the approach in different traffic scenarios.
 
-![MuJoCo overtaking scenario with the ego plan and predicted traffic occupancy over the next three seconds](mujoco/slides/assets/maneuvers/overtaking-code-as-world-labeled.jpg)
+## Method
 
-*MuJoCo overtaking example. Shaded regions show where other cars could be over the next three seconds.*
+```mermaid
+flowchart LR
+    A["Observe traffic"] --> B["Predict behavior<br/>with Code-as-World"]
+    B --> C["Forecast trajectories<br/>with motion models"]
+    C --> D["Calibrate occupancy<br/>with conformal prediction"]
+    D --> E["Check the plan and backup<br/>with Gatekeeper"]
+    E --> F["Execute vehicle control"]
+    F -. New observations .-> A
+```
+
+The [interactive demo](https://kalebbennaveed.github.io/rob-535-predictive-autonomous-driving/) includes three MuJoCo maneuver videos and two CARLA replay comparisons. The [website source and video assets](webpage/) are included in this repository.
 
 | Experiment | Implementation and run instructions | Recorded evidence |
 | --- | --- | --- |
