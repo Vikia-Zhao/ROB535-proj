@@ -16,7 +16,7 @@ import numpy as np
 
 from . import conformal
 from .config import Config
-from .dataset import load_split
+from .dataset import SPLITS, load_split
 from .motion import BehaviorPredictor, ConstantVelocityPredictor, SemanticPredictor
 from .providers import CachedVLMProvider, OracleProvider, SeedSwitch, switching_run
 
@@ -141,12 +141,18 @@ def main():
     parser.add_argument("--out", default="outputs/eval")
     parser.add_argument("--behavior-only", action="store_true")
     parser.add_argument("--split", default="test", help="split for --behavior-only / ADE scoring")
+    parser.add_argument("--require-complete", action="store_true", help="require every report seed")
     args = parser.parse_args()
     config = Config()
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
     splits = {s: load_split(s, args.recordings, config) for s in ("train", "cal", "test")}
     print({s: len(v) for s, v in splits.items()})
+    if args.require_complete:
+        for split, records in splits.items():
+            missing = sorted(set(SPLITS[split]) - {r.seed for r in records})
+            if missing:
+                parser.error(f"Missing {split} recordings for seeds {missing}. Run the record stage.")
     summary = {}
     for name in args.predictors:
         start = time.time()

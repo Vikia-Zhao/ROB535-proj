@@ -21,7 +21,7 @@ cd carla
 python -X utf8 scripts/summarize_results.py data/closed_loop outputs/reproduced
 ```
 
-Compare the output with [the recorded table](../carla/outputs/results.md). For a fresh run, use [the CARLA pipeline guide](../carla/README.md) with Linux, Python 3.12, CARLA 1.0 (UE5), and a GPU. The original setup alternates between CARLA and vLLM on the same GPU. Before using the launch scripts, set the CARLA runner and package paths in [carla_server.sh](../carla/scripts/carla_server.sh) and the Code-as-World server directory, weights, and media path in [vllm_serve.sh](../carla/scripts/vllm_serve.sh) to match your installation. Update the CARLA wheel path in [pyproject.toml](../carla/pyproject.toml) and refresh the lockfile for that local path. The closed-loop controller uses cached VLM answers from the recording pass with the same exogenous traffic seed.
+Compare the output with [the recorded table](../carla/outputs/results.md). For the [CARLA installation and run commands](../carla/README.md#reproduce-the-report), use Linux x86-64, Python 3.12 and CARLA 1.0 (UE5.8). Set `CARLA_PACKAGE_ROOT` for the simulator. The reported split uses 40 training, 17 calibration and 30 test episodes. The [cached run](../carla/README.md#run-the-reported-configuration-with-saved-vlm-answers) regenerates simulator states and uses saved VLM responses. For [fresh inference](../carla/README.md#run-fresh-code-as-world-inference), set `CAW_ROOT` and optionally `CAW_WEIGHTS`. The full pipeline alternates between CARLA and vLLM on one GPU.
 
 ## MuJoCo conformal variants
 

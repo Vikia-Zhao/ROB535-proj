@@ -24,13 +24,9 @@ from .annotate import annotate_clip, clip_indices, draw_boxes, frame_boxes, writ
 from .carla_env import CarlaScene, CarlaSession, project_info
 from .carla_road import PROJECT_ROOT
 from .config import HALF_SIZES, Config
+from .dataset import SPLITS
 from .scenario import Episode, TrafficWorld, sample_episode
 
-SPLITS = {
-    "train": list(range(1000, 1040)),
-    "cal": list(range(4000, 4100)),
-    "test": list(range(10000, 10030)),
-}
 OUT_ROOT = PROJECT_ROOT / "data" / "recordings"
 
 

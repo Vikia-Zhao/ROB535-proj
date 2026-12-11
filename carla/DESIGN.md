@@ -1,7 +1,6 @@
 # CARLA VLM-guided predictive safety — design contract
 
-Port of the MuJoCo pipeline in `Vikia-Zhao/ROB535-proj@kaleb` (`pred-safety-autdrive/`,
-local clone: `/home/haashim/Downloads/ref/ROB535-proj/pred-safety-autdrive`) to CARLA 1.0.
+Port of the [MuJoCo pipeline](../mujoco/) to CARLA 1.0.
 Read that repo's `README.md`, `prediction.py`, `conformal.py`, `gatekeeper.py` before
 changing the corresponding module here: we keep its algorithms, generalised to N agents.
 
@@ -20,18 +19,18 @@ Traffic observations (chase-camera video + noisy tracks)
 CARLA rendering and the vLLM Code-as-World server **cannot run at the same time**.
 Therefore the pipeline is staged:
 
-1. **Record** (CARLA up, vLLM down): `carla-safety record` replays each seed's exogenous
+1. **Record** (CARLA up, vLLM down): `python -m carla_safety.record` replays each seed's exogenous
    traffic, drives the ego with an *oracle* longitudinal driver, and stores chase-camera
    clips at every VLM issue time plus all actor states read back from CARLA.
-2. **Infer** (vLLM up, CARLA down): `carla-safety vlm` sends each stored clip + track JSON to
+2. **Infer** (vLLM up, CARLA down): `python -m carla_safety.vlm` sends each stored clip + track JSON to
    Code-as-World and caches the parsed behavior estimates (`vlm/<prompt>/<seed>.json`).
 3. **Calibrate** (CPU): forecasts from cached estimates vs recorded truth on train/cal seeds.
-4. **Closed loop** (CARLA up, vLLM down): `carla-safety closed-loop` runs the Gatekeeper with
+4. **Closed loop** (CARLA up, vLLM down): `python -m carla_safety.closed_loop` runs the Gatekeeper with
    the *cached* estimates for that seed (traffic is exogenous and replayed identically; only
    the ego camera viewpoint differs from the recording pass — documented limitation).
 
 Server helpers: `scripts/carla_server.sh start|stop|probe`, `scripts/vllm_serve.sh`
-(stop vLLM with `pkill -f "vllm serve weights/4b"`). Always stop one before starting the other.
+(stop vLLM with `bash scripts/vllm_stop.sh`). Always stop one before starting the other.
 
 ## Frames and units
 
@@ -46,7 +45,7 @@ y = +-lane_width. SI units, seconds, radians (road frame), CARLA degrees only in
 | split | seeds | episodes |
 |---|---|---|
 | train (CP scales, prompt tuning) | 1000-1039 | 40 |
-| calibration (CP quantile) | 4000-4099 | 100 |
+| calibration (CP quantile) | 4000-4016 | 17 |
 | test (held-out reporting + closed loop) | 10000-10029 | 30 |
 
 ## Modules (src/carla_safety)

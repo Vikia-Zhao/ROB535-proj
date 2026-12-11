@@ -45,17 +45,17 @@ say "run dir: $RUN_DIR | stages: $STAGES | variant: $VARIANT | test seeds: $(wc 
 
 if has record; then
   say "1/4 record: starting CARLA"; carla_up
-  uv run python -u -m carla_safety.record --split "$SPLIT" 2>&1 | grep -v '^\[env\]' | tee -a "$LOG"
+  uv run --no-sync python -u -m carla_safety.record --split "$SPLIT" 2>&1 | grep -v '^\[env\]' | tee -a "$LOG"
 fi
 
 if has vlm; then
   say "2/4 vlm: starting Code-as-World server"; vllm_up
-  uv run python -u -m carla_safety.vlm --split "$SPLIT" --variant "$VARIANT" 2>&1 | tee -a "$LOG"
+  uv run --no-sync python -u -m carla_safety.vlm --split "$SPLIT" --variant "$VARIANT" 2>&1 | tee -a "$LOG"
 fi
 
 if has evaluate; then
   say "3/4 evaluate: motion models + conformal calibration ($PREDICTORS)"
-  uv run python -u -m carla_safety.evaluate --predictors $PREDICTORS --alpha "$ALPHA" \
+  uv run --no-sync python -u -m carla_safety.evaluate --require-complete --predictors $PREDICTORS --alpha "$ALPHA" \
       --out "$RUN_DIR/eval" 2>&1 | grep -v '^{' | tee -a "$LOG"
 fi
 
@@ -68,7 +68,7 @@ if has closed_loop; then
     elif [[ "$c" == only:* ]]; then args=(--controller vlm_only --predictor "${c#only:}")
     elif [[ "$c" == nocp:* ]]; then args=(--controller gatekeeper --no-conformal --predictor "${c#nocp:}")
     else args=(--controller gatekeeper --predictor "$c"); fi
-    uv run python -u -m carla_safety.closed_loop "${args[@]}" --seeds $TEST_SEEDS \
+    uv run --no-sync python -u -m carla_safety.closed_loop "${args[@]}" --seeds $TEST_SEEDS \
         --out "$RUN_DIR/closed_loop" "${extra[@]}" 2>&1 | grep -v '^\[env\]' | tee -a "$LOG"
   done
 fi
@@ -76,6 +76,6 @@ fi
 if has summary; then
   say "summary"
   # pairs closed-loop runs with prediction metrics from $RUN_DIR/eval (falls back to outputs/eval*)
-  uv run python scripts/summarize_results.py "$RUN_DIR/closed_loop" "$RUN_DIR" | tee -a "$LOG"
+  uv run --no-sync python scripts/summarize_results.py "$RUN_DIR/closed_loop" "$RUN_DIR" | tee -a "$LOG"
   say "done: $RUN_DIR/results.md"
 fi

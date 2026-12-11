@@ -11,7 +11,7 @@ from .scenario import make_observation
 
 SPLITS = {
     "train": range(1000, 1040),
-    "cal": range(4000, 4100),
+    "cal": range(4000, 4017),
     "test": range(10000, 10030),
 }
 

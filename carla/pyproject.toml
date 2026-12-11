@@ -5,19 +5,12 @@ description = "VLM-guided predictive safety in CARLA: Code-as-World behavior est
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
-  "carla",
   "numpy>=2.0,<3",
   "pillow>=11",
   "imageio>=2.37,<3",
   "imageio-ffmpeg>=0.6",
   "openai>=1.50",
 ]
-
-[project.scripts]
-carla-safety = "carla_safety.cli:main"
-
-[tool.uv.sources]
-carla = { path = "/home/haashim/Carla-1.0-Linux-Shipping/PythonAPI/carla/dist/carla-1.0-cp312-cp312-linux_x86_64.whl" }
 
 [dependency-groups]
 dev = ["pytest>=8,<10", "ruff>=0.11,<1"]
