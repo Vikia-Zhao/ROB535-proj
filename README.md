@@ -8,15 +8,9 @@ We study how vision-language forecasts and conformal occupancy regions affect a 
 
 ## Method
 
-```mermaid
-flowchart LR
-    A["Observe traffic"] --> B["Predict behavior<br/>with Code-as-World"]
-    B --> C["Forecast trajectories<br/>with motion models"]
-    C --> D["Calibrate occupancy<br/>with conformal prediction"]
-    D --> E["Check the plan and backup<br/>with Gatekeeper"]
-    E --> F["Execute vehicle control"]
-    F -. New observations .-> A
-```
+![Project pipeline from traffic observations through Code-as-World, conformal prediction, Gatekeeper, and simulator control](docs/figures/project-pipeline.svg)
+
+*Project pipeline adapted from the proposal. CARLA reuses cached VLM answers during closed-loop evaluation. MuJoCo uses scenario-specific stop or cruise backups.*
 
 | Experiment | Implementation and run instructions | Recorded evidence |
 | --- | --- | --- |

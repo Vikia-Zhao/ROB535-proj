@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1880" height="1120" viewBox="0 0 1880 1120" role="img" aria-labelledby="title desc">
+<title id="title">VLM-guided predictive safety for autonomous driving</title>
+<desc id="desc">Traffic images or clips and recent actor tracks inform Code-as-World behavior estimates. Motion models forecast trajectories and split conformal prediction constructs occupied regions using errors from separate calibration runs. Gatekeeper checks a nominal plan and its backup against those regions. The verified plan informs control in MuJoCo or CARLA and the next observation closes the loop. CARLA uses cached Code-as-World answers in the closed-loop pass.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#536677"/></marker></defs>
+<rect width="1880" height="1120" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#172B3A">
+<text x="80" y="70" font-size="38" font-weight="700" text-anchor="start" fill="#172B3A">VLM-guided predictive safety</text>
+<text x="80" y="112" font-size="25" font-weight="400" text-anchor="start" fill="#536677">Inputs, predictions, safety check and vehicle control</text>
+<text x="80" y="197" font-size="27" font-weight="700" text-anchor="start" fill="#172B3A">1  Predict surrounding traffic</text>
+<text x="80" y="552" font-size="27" font-weight="700" text-anchor="start" fill="#172B3A">2  Check and select a driving plan</text>
+<text x="80" y="904" font-size="27" font-weight="700" text-anchor="start" fill="#172B3A">3  Apply control and observe again</text>
+<rect x="80" y="235" width="270" height="150" rx="12" fill="#F1F4F6" stroke="#BAC6CF" stroke-width="2"/>
+<text x="215.0" y="274" font-size="24" font-weight="700" text-anchor="middle" fill="#172B3A">Traffic observations</text>
+<text x="215.0" y="314" font-size="22" font-weight="400" text-anchor="middle" fill="#172B3A">Camera image or clip</text>
+<text x="215.0" y="343" font-size="22" font-weight="400" text-anchor="middle" fill="#172B3A">Recent actor tracks</text>
+<rect x="500" y="235" width="300" height="150" rx="12" fill="#ECF5FA" stroke="#91B8CB" stroke-width="2"/>
+<text x="650.0" y="274" font-size="25" font-weight="700" text-anchor="middle" fill="#172B3A">Code-as-World VLM</text>
+<text x="650.0" y="314" font-size="22" font-weight="400" text-anchor="middle" fill="#172B3A">Estimate behavior</text>
+<text x="650.0" y="343" font-size="22" font-weight="400" text-anchor="middle" fill="#172B3A">and timing</text>
+<rect x="920" y="235" width="300" height="150" rx="12" fill="#ECF5FA" stroke="#91B8CB" stroke-width="2"/>
+<text x="1070.0" y="274" font-size="25" font-weight="700" text-anchor="middle" fill="#172B3A">Motion models</text>
+<text x="1070.0" y="314" font-size="22" font-weight="400" text-anchor="middle" fill="#172B3A">Convert behavior into</text>
+<text x="1070.0" y="343" font-size="22" font-weight="400" text-anchor="middle" fill="#172B3A">future motion</text>
+<rect x="1340" y="235" width="340" height="150" rx="12" fill="#ECF5FA" stroke="#91B8CB" stroke-width="2"/>
+<text x="1510.0" y="274" font-size="25" font-weight="700" text-anchor="middle" fill="#172B3A">Conformal prediction</text>
+<text x="1510.0" y="314" font-size="22" font-weight="400" text-anchor="middle" fill="#172B3A">Add uncertainty bounds</text>
+<text x="1510.0" y="343" font-size="22" font-weight="400" text-anchor="middle" fill="#172B3A">to the predicted paths</text>
+<path d="M 350 310 H 500" fill="none" stroke="#536677" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="425" y="293" font-size="20" font-weight="400" text-anchor="middle" fill="#172B3A">Observations</text>
+<path d="M 800 310 H 920" fill="none" stroke="#536677" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="860" y="265" font-size="20" font-weight="400" text-anchor="middle" fill="#172B3A">Behavior</text>
+<text x="860" y="289" font-size="20" font-weight="400" text-anchor="middle" fill="#172B3A">estimates</text>
+<path d="M 1220 310 H 1340" fill="none" stroke="#536677" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="1280" y="265" font-size="20" font-weight="400" text-anchor="middle" fill="#172B3A">Future</text>
+<text x="1280" y="289" font-size="20" font-weight="400" text-anchor="middle" fill="#172B3A">paths</text>
+<path d="M 215 385 V 449 H 1070 V 385" fill="none" stroke="#536677" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="640" y="434" font-size="22" font-weight="400" text-anchor="middle" fill="#172B3A">Current positions and speeds</text>
+<rect x="1340" y="58" width="340" height="112" rx="12" fill="#FFFFFF" stroke="#BAC6CF" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="1510.0" y="97" font-size="24" font-weight="700" text-anchor="middle" fill="#172B3A">Calibration runs</text>
+<text x="1510.0" y="126" font-size="20" font-weight="400" text-anchor="middle" fill="#172B3A">Past prediction errors</text>
+<text x="1510.0" y="155" font-size="20" font-weight="400" text-anchor="middle" fill="#172B3A">(before testing)</text>
+<path d="M 1510 170 V 235" fill="none" stroke="#536677" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" stroke-dasharray="8 6"/>
+<path d="M 1510 385 V 474 H 1190 V 600" fill="none" stroke="#536677" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="1335" y="430" font-size="22" font-weight="400" text-anchor="middle" fill="#172B3A">Possible occupied areas</text>
+<text x="1335" y="457" font-size="22" font-weight="400" text-anchor="middle" fill="#172B3A">over the next few seconds</text>
+<rect x="80" y="600" width="270" height="180" rx="12" fill="#F1F4F6" stroke="#BAC6CF" stroke-width="2"/>
+<text x="215.0" y="639" font-size="24" font-weight="700" text-anchor="middle" fill="#172B3A">Ego state + goal</text>
+<text x="215.0" y="688" font-size="22" font-weight="400" text-anchor="middle" fill="#172B3A">Position and speed</text>
+<text x="215.0" y="717" font-size="22" font-weight="400" text-anchor="middle" fill="#172B3A">Route to follow</text>
+<rect x="500" y="600" width="300" height="180" rx="12" fill="#F1F4F6" stroke="#BAC6CF" stroke-width="2"/>
+<text x="650.0" y="639" font-size="25" font-weight="700" text-anchor="middle" fill="#172B3A">Driving plan</text>
+<text x="650.0" y="688" font-size="22" font-weight="400" text-anchor="middle" fill="#172B3A">Proposed ego motion</text>
+<text x="650.0" y="717" font-size="22" font-weight="400" text-anchor="middle" fill="#172B3A">+ backup policy</text>
+<rect x="1000" y="600" width="380" height="180" rx="12" fill="#E8F4ED" stroke="#79AA91" stroke-width="2"/>
+<text x="1190.0" y="639" font-size="29" font-weight="700" text-anchor="middle" fill="#172B3A">Gatekeeper</text>
+<text x="1190.0" y="684" font-size="22" font-weight="400" text-anchor="middle" fill="#172B3A">Check the plan and backup.</text>
+<text x="1190.0" y="713" font-size="22" font-weight="400" text-anchor="middle" fill="#172B3A">Commit to a valid plan</text>
+<text x="1190.0" y="742" font-size="22" font-weight="400" text-anchor="middle" fill="#172B3A">or retain a verified plan.</text>
+<rect x="1500" y="600" width="300" height="180" rx="12" fill="#F1F4F6" stroke="#BAC6CF" stroke-width="2"/>
+<text x="1650.0" y="639" font-size="24" font-weight="700" text-anchor="middle" fill="#172B3A">Vehicle controller</text>
+<text x="1650.0" y="688" font-size="22" font-weight="400" text-anchor="middle" fill="#172B3A">Turn the checked plan</text>
+<text x="1650.0" y="717" font-size="22" font-weight="400" text-anchor="middle" fill="#172B3A">into vehicle commands</text>
+<path d="M 350 690 H 500" fill="none" stroke="#536677" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 800 690 H 1000" fill="none" stroke="#536677" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="900" y="645" font-size="20" font-weight="400" text-anchor="middle" fill="#172B3A">Plan +</text>
+<text x="900" y="670" font-size="20" font-weight="400" text-anchor="middle" fill="#172B3A">backup policy</text>
+<path d="M 1380 690 H 1500" fill="none" stroke="#536677" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="1440" y="646" font-size="20" font-weight="400" text-anchor="middle" fill="#172B3A">Checked</text>
+<text x="1440" y="671" font-size="20" font-weight="400" text-anchor="middle" fill="#172B3A">plan</text>
+<rect x="940" y="946" width="860" height="104" rx="12" fill="#F1F4F6" stroke="#BAC6CF" stroke-width="2"/>
+<text x="1370.0" y="985" font-size="26" font-weight="700" text-anchor="middle" fill="#172B3A">Vehicle in simulation</text>
+<text x="1370.0" y="1023" font-size="23" font-weight="400" text-anchor="middle" fill="#172B3A">MuJoCo and CARLA</text>
+<path d="M 1650 780 V 946" fill="none" stroke="#536677" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="1624" y="852" font-size="22" font-weight="400" text-anchor="end" fill="#172B3A">Vehicle commands</text>
+<path d="M 940 998 H 40 V 310 H 80" fill="none" stroke="#536677" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 40 690 H 80" fill="none" stroke="#536677" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="490" y="977" font-size="22" font-weight="400" text-anchor="middle" fill="#172B3A">New camera image, motion history and ego state</text>
+</g></svg>
