@@ -1,0 +1,82 @@
+{
+  "nominal": {
+    "n": 30,
+    "collisions": 28,
+    "goal_rate": 0.06666666666666667,
+    "mean_time_to_goal_s": 11.850000000000001,
+    "certificate_losses": 0,
+    "min_clearance_m": -0.21289382931775247
+  },
+  "gk_cv": {
+    "n": 30,
+    "collisions": 0,
+    "goal_rate": 1.0,
+    "mean_time_to_goal_s": 27.326666666666664,
+    "certificate_losses": 5,
+    "min_clearance_m": 1.0310799155710781,
+    "q": 1.3849499232143518,
+    "test_coverage": 0.6,
+    "ped_ADE": 0.18442568397722953,
+    "ped_FDE5": 0.43681067771426096,
+    "veh_ADE": 0.8011405288944702,
+    "behavior_acc": null
+  },
+  "gk_semantic": {
+    "n": 30,
+    "collisions": 0,
+    "goal_rate": 1.0,
+    "mean_time_to_goal_s": 26.48166666666667,
+    "certificate_losses": 6,
+    "min_clearance_m": 0.9487010757483008,
+    "q": 1.5192075240460625,
+    "test_coverage": 0.8333333333333334,
+    "ped_ADE": 0.9893276559846506,
+    "ped_FDE5": 1.9260730173163834,
+    "veh_ADE": 0.5024730587543602,
+    "behavior_acc": 0.9331926863572433
+  },
+  "gk_vlm_json_annot": {
+    "n": 30,
+    "collisions": 0,
+    "goal_rate": 1.0,
+    "mean_time_to_goal_s": 30.121666666666666,
+    "certificate_losses": 5,
+    "min_clearance_m": 1.0309553065858679,
+    "q": 1.676073272484019,
+    "test_coverage": 0.9333333333333333,
+    "ped_ADE": 0.5872082123806217,
+    "ped_FDE5": 1.1573752057647273,
+    "veh_ADE": 0.7470319816489286,
+    "behavior_acc": 0.6868846694796061
+  },
+  "gk_oracle": {
+    "n": 30,
+    "collisions": 0,
+    "goal_rate": 1.0,
+    "mean_time_to_goal_s": 25.369999999999997,
+    "certificate_losses": 3,
+    "min_clearance_m": 1.0306452714281256,
+    "q": 1.330885147616609,
+    "test_coverage": 0.7333333333333333,
+    "ped_ADE": 0.16883973981378106,
+    "ped_FDE5": 0.2581277737381678,
+    "veh_ADE": 0.311802955423745,
+    "behavior_acc": null
+  },
+  "only_vlm_json_annot": {
+    "n": 30,
+    "collisions": 0,
+    "goal_rate": 1.0,
+    "mean_time_to_goal_s": 17.75166666666667,
+    "certificate_losses": 0,
+    "min_clearance_m": 0.3185283748273663
+  },
+  "gk_nocp_vlm_json_annot": {
+    "n": 30,
+    "collisions": 10,
+    "goal_rate": 0.6666666666666666,
+    "mean_time_to_goal_s": 13.250000000000004,
+    "certificate_losses": 14,
+    "min_clearance_m": -0.24461803824138695
+  }
+}

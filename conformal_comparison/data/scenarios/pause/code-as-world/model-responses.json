@@ -1,0 +1,650 @@
+[
+  {
+    "raw": "<think>\n\n</think>\n\n{\n  \"behavior\": \"cross\",\n  \"entry_delay\": 0.8,\n  \"walking_speed\": 1.2,\n  \"lead_reaction\": 0.5,\n  \"lead_deceleration\": 3.5,\n  \"pause_seconds\": 0.0\n}",
+    "observation": {
+      "time": 0.0,
+      "agent_order": [
+        "lead",
+        "pedestrian",
+        "oncoming"
+      ],
+      "positions_xy": [
+        [
+          18.7127,
+          -1.8111
+        ],
+        [
+          42.9903,
+          -5.3589
+        ],
+        [
+          93.9939,
+          1.8086
+        ]
+      ],
+      "velocities_xy": [
+        [
+          6.835,
+          0.0059
+        ],
+        [
+          0.0053,
+          0.9424
+        ],
+        [
+          -7.4919,
+          -0.0058
+        ]
+      ],
+      "history_times": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "history_positions_xy": [
+        [
+          [
+            18.6914,
+            -1.8464
+          ],
+          [
+            43.0017,
+            -5.4813
+          ],
+          [
+            94.0471,
+            1.8092
+          ]
+        ],
+        [
+          [
+            18.6651,
+            -1.7472
+          ],
+          [
+            43.0487,
+            -5.4238
+          ],
+          [
+            93.9809,
+            1.7996
+          ]
+        ],
+        [
+          [
+            18.7127,
+            -1.8111
+          ],
+          [
+            42.9903,
+            -5.3589
+          ],
+          [
+            93.9939,
+            1.8086
+          ]
+        ]
+      ]
+    },
+    "descriptor": {
+      "backend": "code-as-world",
+      "model_id": "MirroS-Lab/Code-as-World-VL-4B",
+      "revision": "e40376ec0273abfee74132b7593ed6e39e650f3a",
+      "quantization": "bitsandbytes-nf4-double-bfloat16",
+      "update_seconds": 4.0,
+      "max_new_tokens": 160,
+      "prompt_sha256": "29625e24165a719b1074f21c23c5f83a7aa58883ee108d2ce593d9548fee23e3",
+      "input": "current traffic-camera image and past noisy tracks; ego removed",
+      "versions": {
+        "torch": "2.9.0",
+        "transformers": "5.11.0",
+        "bitsandbytes": "0.50.2",
+        "mujoco": "3.8.1"
+      },
+      "implementation_sha256": "e55c707ba8d3d0480422a1bba526625b97331049a2c0e57bb47d6ed33c88e49d"
+    },
+    "latency_s": 3.847370415998739,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "peak_allocated_gb": 5.245377536
+  },
+  {
+    "raw": "<think>\n\n</think>\n\n{\"behavior\": \"cross\", \"entry_delay\": 0.8, \"walking_speed\": 1.2, \"lead_reaction\": 0.5, \"lead_deceleration\": 3.5, \"pause_seconds\": 0.4}",
+    "observation": {
+      "time": 4.0,
+      "agent_order": [
+        "lead",
+        "pedestrian",
+        "oncoming"
+      ],
+      "positions_xy": [
+        [
+          33.4606,
+          -1.7981
+        ],
+        [
+          43.0112,
+          -1.4861
+        ],
+        [
+          63.9642,
+          1.8305
+        ]
+      ],
+      "velocities_xy": [
+        [
+          -0.0095,
+          0.0226
+        ],
+        [
+          -0.0087,
+          0.0007
+        ],
+        [
+          -7.4929,
+          -0.006
+        ]
+      ],
+      "history_times": [
+        3.6,
+        3.8,
+        4.0
+      ],
+      "history_positions_xy": [
+        [
+          [
+            33.4091,
+            -1.7416
+          ],
+          [
+            42.9879,
+            -1.5284
+          ],
+          [
+            66.9675,
+            1.81
+          ]
+        ],
+        [
+          [
+            33.4144,
+            -1.7977
+          ],
+          [
+            43.0249,
+            -1.4636
+          ],
+          [
+            65.493,
+            1.7764
+          ]
+        ],
+        [
+          [
+            33.4606,
+            -1.7981
+          ],
+          [
+            43.0112,
+            -1.4861
+          ],
+          [
+            63.9642,
+            1.8305
+          ]
+        ]
+      ]
+    },
+    "descriptor": {
+      "backend": "code-as-world",
+      "model_id": "MirroS-Lab/Code-as-World-VL-4B",
+      "revision": "e40376ec0273abfee74132b7593ed6e39e650f3a",
+      "quantization": "bitsandbytes-nf4-double-bfloat16",
+      "update_seconds": 4.0,
+      "max_new_tokens": 160,
+      "prompt_sha256": "29625e24165a719b1074f21c23c5f83a7aa58883ee108d2ce593d9548fee23e3",
+      "input": "current traffic-camera image and past noisy tracks; ego removed",
+      "versions": {
+        "torch": "2.9.0",
+        "transformers": "5.11.0",
+        "bitsandbytes": "0.50.2",
+        "mujoco": "3.8.1"
+      },
+      "implementation_sha256": "e55c707ba8d3d0480422a1bba526625b97331049a2c0e57bb47d6ed33c88e49d"
+    },
+    "latency_s": 3.3749504019942833,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "peak_allocated_gb": 5.245377536
+  },
+  {
+    "raw": "<think>\n\n</think>\n\n{\n  \"behavior\": \"cross\",\n  \"entry_delay\": 0.8,\n  \"walking_speed\": 1.2,\n  \"lead_reaction\": 0.5,\n  \"lead_deceleration\": 3.5,\n  \"pause_seconds\": 0.4\n}",
+    "observation": {
+      "time": 8.0,
+      "agent_order": [
+        "lead",
+        "pedestrian",
+        "oncoming"
+      ],
+      "positions_xy": [
+        [
+          33.417,
+          -1.822
+        ],
+        [
+          42.9845,
+          3.7071
+        ],
+        [
+          55.9525,
+          1.7891
+        ]
+      ],
+      "velocities_xy": [
+        [
+          -0.0282,
+          -0.022
+        ],
+        [
+          0.0059,
+          1.5461
+        ],
+        [
+          0.0064,
+          -0.0029
+        ]
+      ],
+      "history_times": [
+        7.6,
+        7.8,
+        8.0
+      ],
+      "history_positions_xy": [
+        [
+          [
+            33.4448,
+            -1.8045
+          ],
+          [
+            42.9965,
+            3.1229
+          ],
+          [
+            55.9337,
+            1.8502
+          ]
+        ],
+        [
+          [
+            33.4221,
+            -1.7779
+          ],
+          [
+            42.9856,
+            3.3913
+          ],
+          [
+            56.0121,
+            1.7406
+          ]
+        ],
+        [
+          [
+            33.417,
+            -1.822
+          ],
+          [
+            42.9845,
+            3.7071
+          ],
+          [
+            55.9525,
+            1.7891
+          ]
+        ]
+      ]
+    },
+    "descriptor": {
+      "backend": "code-as-world",
+      "model_id": "MirroS-Lab/Code-as-World-VL-4B",
+      "revision": "e40376ec0273abfee74132b7593ed6e39e650f3a",
+      "quantization": "bitsandbytes-nf4-double-bfloat16",
+      "update_seconds": 4.0,
+      "max_new_tokens": 160,
+      "prompt_sha256": "29625e24165a719b1074f21c23c5f83a7aa58883ee108d2ce593d9548fee23e3",
+      "input": "current traffic-camera image and past noisy tracks; ego removed",
+      "versions": {
+        "torch": "2.9.0",
+        "transformers": "5.11.0",
+        "bitsandbytes": "0.50.2",
+        "mujoco": "3.8.1"
+      },
+      "implementation_sha256": "e55c707ba8d3d0480422a1bba526625b97331049a2c0e57bb47d6ed33c88e49d"
+    },
+    "latency_s": 3.8580818729969906,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "peak_allocated_gb": 5.245377536
+  },
+  {
+    "raw": "<think>\n\n</think>\n\n{\n  \"behavior\": \"cross\",\n  \"entry_delay\": 0.8,\n  \"walking_speed\": 1.2,\n  \"lead_reaction\": 0.5,\n  \"lead_deceleration\": 3.5,\n  \"pause_seconds\": 1.2\n}",
+    "observation": {
+      "time": 12.0,
+      "agent_order": [
+        "lead",
+        "pedestrian",
+        "oncoming"
+      ],
+      "positions_xy": [
+        [
+          44.0151,
+          -1.7788
+        ],
+        [
+          42.9768,
+          5.35
+        ],
+        [
+          43.1069,
+          1.7904
+        ]
+      ],
+      "velocities_xy": [
+        [
+          5.7389,
+          -0.0094
+        ],
+        [
+          -0.0041,
+          0.0043
+        ],
+        [
+          -6.7246,
+          0.0126
+        ]
+      ],
+      "history_times": [
+        11.6,
+        11.8,
+        12.0
+      ],
+      "history_positions_xy": [
+        [
+          [
+            41.763,
+            -1.7912
+          ],
+          [
+            43.0788,
+            5.3776
+          ],
+          [
+            45.6412,
+            1.8
+          ]
+        ],
+        [
+          [
+            42.8695,
+            -1.8408
+          ],
+          [
+            43.0092,
+            5.4339
+          ],
+          [
+            44.4596,
+            1.8686
+          ]
+        ],
+        [
+          [
+            44.0151,
+            -1.7788
+          ],
+          [
+            42.9768,
+            5.35
+          ],
+          [
+            43.1069,
+            1.7904
+          ]
+        ]
+      ]
+    },
+    "descriptor": {
+      "backend": "code-as-world",
+      "model_id": "MirroS-Lab/Code-as-World-VL-4B",
+      "revision": "e40376ec0273abfee74132b7593ed6e39e650f3a",
+      "quantization": "bitsandbytes-nf4-double-bfloat16",
+      "update_seconds": 4.0,
+      "max_new_tokens": 160,
+      "prompt_sha256": "29625e24165a719b1074f21c23c5f83a7aa58883ee108d2ce593d9548fee23e3",
+      "input": "current traffic-camera image and past noisy tracks; ego removed",
+      "versions": {
+        "torch": "2.9.0",
+        "transformers": "5.11.0",
+        "bitsandbytes": "0.50.2",
+        "mujoco": "3.8.1"
+      },
+      "implementation_sha256": "e55c707ba8d3d0480422a1bba526625b97331049a2c0e57bb47d6ed33c88e49d"
+    },
+    "latency_s": 3.9667197539965855,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "peak_allocated_gb": 5.245377536
+  },
+  {
+    "raw": "<think>\n\n</think>\n\n{\n  \"behavior\": \"cross\",\n  \"entry_delay\": 0.8,\n  \"walking_speed\": 1.2,\n  \"lead_reaction\": 0.5,\n  \"lead_deceleration\": 3.5,\n  \"pause_seconds\": 0.3\n}",
+    "observation": {
+      "time": 16.0,
+      "agent_order": [
+        "lead",
+        "pedestrian",
+        "oncoming"
+      ],
+      "positions_xy": [
+        [
+          70.9567,
+          -1.8084
+        ],
+        [
+          42.9955,
+          5.39
+        ],
+        [
+          13.2247,
+          1.801
+        ]
+      ],
+      "velocities_xy": [
+        [
+          6.8248,
+          -0.0104
+        ],
+        [
+          -0.0097,
+          0.0111
+        ],
+        [
+          -7.5016,
+          0.0149
+        ]
+      ],
+      "history_times": [
+        15.6,
+        15.8,
+        16.0
+      ],
+      "history_positions_xy": [
+        [
+          [
+            68.2392,
+            -1.8571
+          ],
+          [
+            42.9707,
+            5.3561
+          ],
+          [
+            16.1814,
+            1.7695
+          ]
+        ],
+        [
+          [
+            69.6118,
+            -1.7955
+          ],
+          [
+            42.9922,
+            5.3305
+          ],
+          [
+            14.7087,
+            1.7864
+          ]
+        ],
+        [
+          [
+            70.9567,
+            -1.8084
+          ],
+          [
+            42.9955,
+            5.39
+          ],
+          [
+            13.2247,
+            1.801
+          ]
+        ]
+      ]
+    },
+    "descriptor": {
+      "backend": "code-as-world",
+      "model_id": "MirroS-Lab/Code-as-World-VL-4B",
+      "revision": "e40376ec0273abfee74132b7593ed6e39e650f3a",
+      "quantization": "bitsandbytes-nf4-double-bfloat16",
+      "update_seconds": 4.0,
+      "max_new_tokens": 160,
+      "prompt_sha256": "29625e24165a719b1074f21c23c5f83a7aa58883ee108d2ce593d9548fee23e3",
+      "input": "current traffic-camera image and past noisy tracks; ego removed",
+      "versions": {
+        "torch": "2.9.0",
+        "transformers": "5.11.0",
+        "bitsandbytes": "0.50.2",
+        "mujoco": "3.8.1"
+      },
+      "implementation_sha256": "e55c707ba8d3d0480422a1bba526625b97331049a2c0e57bb47d6ed33c88e49d"
+    },
+    "latency_s": 3.866399784004898,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "peak_allocated_gb": 5.245377536
+  },
+  {
+    "raw": "<think>\n\n</think>\n\n{\n  \"behavior\": \"cross\",\n  \"entry_delay\": 0.5,\n  \"walking_speed\": 1.2,\n  \"lead_reaction\": 0.8,\n  \"lead_deceleration\": 3.5,\n  \"pause_seconds\": 1.2\n}",
+    "observation": {
+      "time": 20.0,
+      "agent_order": [
+        "lead",
+        "pedestrian",
+        "oncoming"
+      ],
+      "positions_xy": [
+        [
+          98.2661,
+          -1.7994
+        ],
+        [
+          42.9997,
+          5.4192
+        ],
+        [
+          -16.8067,
+          1.7739
+        ]
+      ],
+      "velocities_xy": [
+        [
+          6.834,
+          -0.0309
+        ],
+        [
+          -0.0243,
+          -0.013
+        ],
+        [
+          -7.4786,
+          0.0061
+        ]
+      ],
+      "history_times": [
+        19.6,
+        19.8,
+        20.0
+      ],
+      "history_positions_xy": [
+        [
+          [
+            95.5371,
+            -1.7787
+          ],
+          [
+            43.0138,
+            5.3705
+          ],
+          [
+            -13.7905,
+            1.7972
+          ]
+        ],
+        [
+          [
+            96.8971,
+            -1.7691
+          ],
+          [
+            42.9914,
+            5.4362
+          ],
+          [
+            -15.2659,
+            1.7915
+          ]
+        ],
+        [
+          [
+            98.2661,
+            -1.7994
+          ],
+          [
+            42.9997,
+            5.4192
+          ],
+          [
+            -16.8067,
+            1.7739
+          ]
+        ]
+      ]
+    },
+    "descriptor": {
+      "backend": "code-as-world",
+      "model_id": "MirroS-Lab/Code-as-World-VL-4B",
+      "revision": "e40376ec0273abfee74132b7593ed6e39e650f3a",
+      "quantization": "bitsandbytes-nf4-double-bfloat16",
+      "update_seconds": 4.0,
+      "max_new_tokens": 160,
+      "prompt_sha256": "29625e24165a719b1074f21c23c5f83a7aa58883ee108d2ce593d9548fee23e3",
+      "input": "current traffic-camera image and past noisy tracks; ego removed",
+      "versions": {
+        "torch": "2.9.0",
+        "transformers": "5.11.0",
+        "bitsandbytes": "0.50.2",
+        "mujoco": "3.8.1"
+      },
+      "implementation_sha256": "e55c707ba8d3d0480422a1bba526625b97331049a2c0e57bb47d6ed33c88e49d"
+    },
+    "latency_s": 3.800820517993998,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "peak_allocated_gb": 5.245377536
+  }
+]

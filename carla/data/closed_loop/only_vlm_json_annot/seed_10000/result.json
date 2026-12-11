@@ -1,0 +1,27 @@
+{
+ "seed": 10000,
+ "controller": "vlm_only",
+ "predictor": "code-as-world:json_annot",
+ "collision": false,
+ "collision_sensor": false,
+ "collision_box_overlap": false,
+ "sensor_events": [],
+ "goal_reached": true,
+ "certificate_lost": false,
+ "min_clearance_m": 1.499111839549892,
+ "time_to_goal": 25.150000000000002,
+ "final_x_m": 95.07542263303651,
+ "statuses": {
+  "VLM_BRAKE": 43,
+  "VLM_CRUISE": 83
+ },
+ "labels": [
+  "yield",
+  "yield",
+  "cross",
+  "jaywalk",
+  "along"
+ ],
+ "wall_time_s": 22.21706223487854,
+ "ego_mode": "physics"
+}

@@ -1,0 +1,73 @@
+
+## Earlier crosswalk: exact instruction text {#legacy-prompt .request-slide data-section="Appendix"}
+
+The archived prompt hash matches this source. The example JSON below is **part of the input**.
+
+<pre class="verbatim"><code>You forecast traffic behavior from a current image and measured past tracks.
+Road x increases to the right, lanes y=-1.8 (lead vehicle) and y=+1.8 (oncoming).
+The crosswalk is at x=43, road edges y=+-3.6. Pedestrian approaches from negative y.
+Infer pedestrian behavior and lead car yielding. Return ONLY one JSON object with
+these keys: behavior (cross, sidewalk, or clear), entry_delay (seconds until road
+entry, 0 if in road), walking_speed (0.5 to 2.5 m/s), lead_reaction (0 to 2 s),
+lead_deceleration (positive 1 to 8 m/s^2), pause_seconds (0 to 4 s).
+Use cross when approaching or in the crossing; sidewalk when walking along the
+sidewalk away from the crossing; clear when already beyond y=3.7. These are forecasts,
+not hidden intent labels. Do not produce reasoning or code. Example output: {&quot;behavior&quot;: &quot;cross&quot;, &quot;entry_delay&quot;: 1.0, &quot;walking_speed&quot;: 1.4, &quot;lead_reaction&quot;: 0.3, &quot;lead_deceleration&quot;: 4.2, &quot;pause_seconds&quot;: 0.6}
+Measured observations:
+</code></pre>
+
+::: {.source}
+<a download="crosswalk-input.txt" href="data:text/plain;base64,WW91IGZvcmVjYXN0IHRyYWZmaWMgYmVoYXZpb3IgZnJvbSBhIGN1cnJlbnQgaW1hZ2UgYW5kIG1lYXN1cmVkIHBhc3QgdHJhY2tzLgpSb2FkIHggaW5jcmVhc2VzIHRvIHRoZSByaWdodCwgbGFuZXMgeT0tMS44IChsZWFkIHZlaGljbGUpIGFuZCB5PSsxLjggKG9uY29taW5nKS4KVGhlIGNyb3Nzd2FsayBpcyBhdCB4PTQzLCByb2FkIGVkZ2VzIHk9Ky0zLjYuIFBlZGVzdHJpYW4gYXBwcm9hY2hlcyBmcm9tIG5lZ2F0aXZlIHkuCkluZmVyIHBlZGVzdHJpYW4gYmVoYXZpb3IgYW5kIGxlYWQgY2FyIHlpZWxkaW5nLiBSZXR1cm4gT05MWSBvbmUgSlNPTiBvYmplY3Qgd2l0aAp0aGVzZSBrZXlzOiBiZWhhdmlvciAoY3Jvc3MsIHNpZGV3YWxrLCBvciBjbGVhciksIGVudHJ5X2RlbGF5IChzZWNvbmRzIHVudGlsIHJvYWQKZW50cnksIDAgaWYgaW4gcm9hZCksIHdhbGtpbmdfc3BlZWQgKDAuNSB0byAyLjUgbS9zKSwgbGVhZF9yZWFjdGlvbiAoMCB0byAyIHMpLApsZWFkX2RlY2VsZXJhdGlvbiAocG9zaXRpdmUgMSB0byA4IG0vc14yKSwgcGF1c2Vfc2Vjb25kcyAoMCB0byA0IHMpLgpVc2UgY3Jvc3Mgd2hlbiBhcHByb2FjaGluZyBvciBpbiB0aGUgY3Jvc3Npbmc7IHNpZGV3YWxrIHdoZW4gd2Fsa2luZyBhbG9uZyB0aGUKc2lkZXdhbGsgYXdheSBmcm9tIHRoZSBjcm9zc2luZzsgY2xlYXIgd2hlbiBhbHJlYWR5IGJleW9uZCB5PTMuNy4gVGhlc2UgYXJlIGZvcmVjYXN0cywKbm90IGhpZGRlbiBpbnRlbnQgbGFiZWxzLiBEbyBub3QgcHJvZHVjZSByZWFzb25pbmcgb3IgY29kZS4gRXhhbXBsZSBvdXRwdXQ6IHsiYmVoYXZpb3IiOiAiY3Jvc3MiLCAiZW50cnlfZGVsYXkiOiAxLjAsICJ3YWxraW5nX3NwZWVkIjogMS40LCAibGVhZF9yZWFjdGlvbiI6IDAuMywgImxlYWRfZGVjZWxlcmF0aW9uIjogNC4yLCAicGF1c2Vfc2Vjb25kcyI6IDAuNn0KTWVhc3VyZWQgb2JzZXJ2YXRpb25zOgp7InRpbWUiOiAwLjAsICJhZ2VudF9vcmRlciI6IFsibGVhZCIsICJwZWRlc3RyaWFuIiwgIm9uY29taW5nIl0sICJwb3NpdGlvbnNfeHkiOiBbWzE4LjY1NjYsIC0xLjc3MDJdLCBbNDMuMDA2MiwgLTUuNDE0OV0sIFs5NC4wMDE3LCAxLjc3NTJdXSwgInZlbG9jaXRpZXNfeHkiOiBbWzYuNTA0MiwgLTAuMDEwN10sIFswLjAwMTgsIDAuOTY3NF0sIFstNy41MDEzLCAwLjAyNzZdXSwgImhpc3RvcnlfdGltZXMiOiBbMC4wLCAwLjAsIDAuMF0sICJoaXN0b3J5X3Bvc2l0aW9uc194eSI6IFtbWzE4LjYxNTMsIC0xLjc5NzZdLCBbNDMuMDAwMiwgLTUuNDI4Ml0sIFs5NC4wMjIsIDEuNzg5OF1dLCBbWzE4LjYyNDUsIC0xLjc4MDhdLCBbNDMuMDI5OSwgLTUuMzcwOF0sIFs5My45OTk3LCAxLjgwNzRdXSwgW1sxOC42NTY2LCAtMS43NzAyXSwgWzQzLjAwNjIsIC01LjQxNDldLCBbOTQuMDAxNywgMS43NzUyXV1dfQ==">Download the complete crosswalk input text</a>
+:::
+
+
+## Earlier crosswalk: complete measurements {#legacy-measurements .request-slide data-section="Appendix"}
+
+Test seed 7, time **0 s**. Only whitespace changes below. All history timestamps are zero, so this initial request has no earlier-time history.
+
+<pre class="verbatim"><code>{
+  &quot;time&quot;: 0.0,
+  &quot;agent_order&quot;: [&quot;lead&quot;, &quot;pedestrian&quot;, &quot;oncoming&quot;],
+  &quot;positions_xy&quot;: [[18.6566, -1.7702], [43.0062, -5.4149], [94.0017, 1.7752]],
+  &quot;velocities_xy&quot;: [[6.5042, -0.0107], [0.0018, 0.9674], [-7.5013, 0.0276]],
+  &quot;history_times&quot;: [0.0, 0.0, 0.0],
+  &quot;history_positions_xy&quot;: [
+    [[18.6153, -1.7976], [43.0002, -5.4282], [94.022, 1.7898]],
+    [[18.6245, -1.7808], [43.0299, -5.3708], [93.9997, 1.8074]],
+    [[18.6566, -1.7702], [43.0062, -5.4149], [94.0017, 1.7752]]
+  ]
+}</code></pre>
+
+::: {.source}
+<a download="crosswalk-input.txt" href="data:text/plain;base64,WW91IGZvcmVjYXN0IHRyYWZmaWMgYmVoYXZpb3IgZnJvbSBhIGN1cnJlbnQgaW1hZ2UgYW5kIG1lYXN1cmVkIHBhc3QgdHJhY2tzLgpSb2FkIHggaW5jcmVhc2VzIHRvIHRoZSByaWdodCwgbGFuZXMgeT0tMS44IChsZWFkIHZlaGljbGUpIGFuZCB5PSsxLjggKG9uY29taW5nKS4KVGhlIGNyb3Nzd2FsayBpcyBhdCB4PTQzLCByb2FkIGVkZ2VzIHk9Ky0zLjYuIFBlZGVzdHJpYW4gYXBwcm9hY2hlcyBmcm9tIG5lZ2F0aXZlIHkuCkluZmVyIHBlZGVzdHJpYW4gYmVoYXZpb3IgYW5kIGxlYWQgY2FyIHlpZWxkaW5nLiBSZXR1cm4gT05MWSBvbmUgSlNPTiBvYmplY3Qgd2l0aAp0aGVzZSBrZXlzOiBiZWhhdmlvciAoY3Jvc3MsIHNpZGV3YWxrLCBvciBjbGVhciksIGVudHJ5X2RlbGF5IChzZWNvbmRzIHVudGlsIHJvYWQKZW50cnksIDAgaWYgaW4gcm9hZCksIHdhbGtpbmdfc3BlZWQgKDAuNSB0byAyLjUgbS9zKSwgbGVhZF9yZWFjdGlvbiAoMCB0byAyIHMpLApsZWFkX2RlY2VsZXJhdGlvbiAocG9zaXRpdmUgMSB0byA4IG0vc14yKSwgcGF1c2Vfc2Vjb25kcyAoMCB0byA0IHMpLgpVc2UgY3Jvc3Mgd2hlbiBhcHByb2FjaGluZyBvciBpbiB0aGUgY3Jvc3Npbmc7IHNpZGV3YWxrIHdoZW4gd2Fsa2luZyBhbG9uZyB0aGUKc2lkZXdhbGsgYXdheSBmcm9tIHRoZSBjcm9zc2luZzsgY2xlYXIgd2hlbiBhbHJlYWR5IGJleW9uZCB5PTMuNy4gVGhlc2UgYXJlIGZvcmVjYXN0cywKbm90IGhpZGRlbiBpbnRlbnQgbGFiZWxzLiBEbyBub3QgcHJvZHVjZSByZWFzb25pbmcgb3IgY29kZS4gRXhhbXBsZSBvdXRwdXQ6IHsiYmVoYXZpb3IiOiAiY3Jvc3MiLCAiZW50cnlfZGVsYXkiOiAxLjAsICJ3YWxraW5nX3NwZWVkIjogMS40LCAibGVhZF9yZWFjdGlvbiI6IDAuMywgImxlYWRfZGVjZWxlcmF0aW9uIjogNC4yLCAicGF1c2Vfc2Vjb25kcyI6IDAuNn0KTWVhc3VyZWQgb2JzZXJ2YXRpb25zOgp7InRpbWUiOiAwLjAsICJhZ2VudF9vcmRlciI6IFsibGVhZCIsICJwZWRlc3RyaWFuIiwgIm9uY29taW5nIl0sICJwb3NpdGlvbnNfeHkiOiBbWzE4LjY1NjYsIC0xLjc3MDJdLCBbNDMuMDA2MiwgLTUuNDE0OV0sIFs5NC4wMDE3LCAxLjc3NTJdXSwgInZlbG9jaXRpZXNfeHkiOiBbWzYuNTA0MiwgLTAuMDEwN10sIFswLjAwMTgsIDAuOTY3NF0sIFstNy41MDEzLCAwLjAyNzZdXSwgImhpc3RvcnlfdGltZXMiOiBbMC4wLCAwLjAsIDAuMF0sICJoaXN0b3J5X3Bvc2l0aW9uc194eSI6IFtbWzE4LjYxNTMsIC0xLjc5NzZdLCBbNDMuMDAwMiwgLTUuNDI4Ml0sIFs5NC4wMjIsIDEuNzg5OF1dLCBbWzE4LjYyNDUsIC0xLjc4MDhdLCBbNDMuMDI5OSwgLTUuMzcwOF0sIFs5My45OTk3LCAxLjgwNzRdXSwgW1sxOC42NTY2LCAtMS43NzAyXSwgWzQzLjAwNjIsIC01LjQxNDldLCBbOTQuMDAxNywgMS43NzUyXV1dfQ==">Download the complete crosswalk input text</a>
+:::
+
+
+## Earlier crosswalk: recorded input and response {#legacy-response .request-slide data-section="Appendix"}
+
+:::: {.columns}
+::: {.column width="48%"}
+![Crosswalk observation image](assets/model-input.png){width=100%}
+
+The pedestrian is outside the road at **y = −5.4149 m**, moving toward it at **0.9674 m/s**.
+
+The instruction explicitly says to use `cross` when approaching the crossing.
+
+:::
+::: {.column width="48%"}
+<pre class="verbatim"><code>&lt;think&gt;
+
+&lt;/think&gt;
+
+{
+  &quot;behavior&quot;: &quot;cross&quot;,
+  &quot;entry_delay&quot;: 0.0,
+  &quot;walking_speed&quot;: 1.2,
+  &quot;lead_reaction&quot;: 0.8,
+  &quot;lead_deceleration&quot;: 3.5,
+  &quot;pause_seconds&quot;: 1.2
+}</code></pre>
+
+:::
+::::
+

@@ -1,0 +1,205 @@
+{
+  "mode": "Replay recorded acceleration/steering in MuJoCo, including contacts; reconstruct saved occupancy from forecast hypotheses and frozen calibration",
+  "runs": [
+    {
+      "kind": "intersection",
+      "seed": 23000,
+      "controller": "nominal",
+      "max_state_error": 0.0,
+      "collision_matches": true
+    },
+    {
+      "kind": "intersection",
+      "seed": 23000,
+      "controller": "constant-velocity",
+      "max_state_error": 0.0,
+      "collision_matches": true
+    },
+    {
+      "kind": "intersection",
+      "seed": 23000,
+      "controller": "code-as-world",
+      "max_state_error": 0.0,
+      "collision_matches": true
+    },
+    {
+      "kind": "intersection",
+      "seed": 23001,
+      "controller": "nominal",
+      "max_state_error": 0.0,
+      "collision_matches": true
+    },
+    {
+      "kind": "intersection",
+      "seed": 23001,
+      "controller": "constant-velocity",
+      "max_state_error": 0.0,
+      "collision_matches": true
+    },
+    {
+      "kind": "intersection",
+      "seed": 23001,
+      "controller": "code-as-world",
+      "max_state_error": 0.0,
+      "collision_matches": true
+    },
+    {
+      "kind": "intersection",
+      "seed": 23002,
+      "controller": "nominal",
+      "max_state_error": 0.0,
+      "collision_matches": true
+    },
+    {
+      "kind": "intersection",
+      "seed": 23002,
+      "controller": "constant-velocity",
+      "max_state_error": 0.0,
+      "collision_matches": true
+    },
+    {
+      "kind": "intersection",
+      "seed": 23002,
+      "controller": "code-as-world",
+      "max_state_error": 0.0,
+      "collision_matches": true
+    },
+    {
+      "kind": "lane_change",
+      "seed": 23000,
+      "controller": "nominal",
+      "max_state_error": 0.0,
+      "collision_matches": true
+    },
+    {
+      "kind": "lane_change",
+      "seed": 23000,
+      "controller": "constant-velocity",
+      "max_state_error": 0.0,
+      "collision_matches": true
+    },
+    {
+      "kind": "lane_change",
+      "seed": 23000,
+      "controller": "code-as-world",
+      "max_state_error": 0.0,
+      "collision_matches": true
+    },
+    {
+      "kind": "lane_change",
+      "seed": 23001,
+      "controller": "nominal",
+      "max_state_error": 0.0,
+      "collision_matches": true
+    },
+    {
+      "kind": "lane_change",
+      "seed": 23001,
+      "controller": "constant-velocity",
+      "max_state_error": 0.0,
+      "collision_matches": true
+    },
+    {
+      "kind": "lane_change",
+      "seed": 23001,
+      "controller": "code-as-world",
+      "max_state_error": 0.0,
+      "collision_matches": true
+    },
+    {
+      "kind": "lane_change",
+      "seed": 23002,
+      "controller": "nominal",
+      "max_state_error": 0.0,
+      "collision_matches": true
+    },
+    {
+      "kind": "lane_change",
+      "seed": 23002,
+      "controller": "constant-velocity",
+      "max_state_error": 0.0,
+      "collision_matches": true
+    },
+    {
+      "kind": "lane_change",
+      "seed": 23002,
+      "controller": "code-as-world",
+      "max_state_error": 0.0,
+      "collision_matches": true
+    },
+    {
+      "kind": "overtaking",
+      "seed": 23000,
+      "controller": "nominal",
+      "max_state_error": 0.0,
+      "collision_matches": true
+    },
+    {
+      "kind": "overtaking",
+      "seed": 23000,
+      "controller": "constant-velocity",
+      "max_state_error": 0.0,
+      "collision_matches": true
+    },
+    {
+      "kind": "overtaking",
+      "seed": 23000,
+      "controller": "code-as-world",
+      "max_state_error": 0.0,
+      "collision_matches": true
+    },
+    {
+      "kind": "overtaking",
+      "seed": 23001,
+      "controller": "nominal",
+      "max_state_error": 0.0,
+      "collision_matches": true
+    },
+    {
+      "kind": "overtaking",
+      "seed": 23001,
+      "controller": "constant-velocity",
+      "max_state_error": 0.0,
+      "collision_matches": true
+    },
+    {
+      "kind": "overtaking",
+      "seed": 23001,
+      "controller": "code-as-world",
+      "max_state_error": 0.0,
+      "collision_matches": true
+    },
+    {
+      "kind": "overtaking",
+      "seed": 23002,
+      "controller": "nominal",
+      "max_state_error": 0.0,
+      "collision_matches": true
+    },
+    {
+      "kind": "overtaking",
+      "seed": 23002,
+      "controller": "constant-velocity",
+      "max_state_error": 0.0,
+      "collision_matches": true
+    },
+    {
+      "kind": "overtaking",
+      "seed": 23002,
+      "controller": "code-as-world",
+      "max_state_error": 0.0,
+      "collision_matches": true
+    }
+  ],
+  "forecast_records_verified": 1370,
+  "source_sha256": {
+    "bicycle.py": "8fc2ba8bbe6d1a780e0623651ddd4ace3699c067e38af8f3eaa4ab6c88391038",
+    "control.py": "8f1b8ff57278f38527034150a28af3a455b42d15c0afa3da8abac8608baa3935",
+    "world.py": "09de2ae5d4421cda5e4f8d7764db8d4108898cf799683a8eaf6222811cb1e911",
+    "prediction.py": "426f7a6c397edbb67711c41fc3421f1cffb6cdfd3435448456fb1c89273a1383",
+    "__init__.py": "4e79f45d2c9a7503d2801a709c5a2e72796753fed46a2bd47f2b42fb7ea7204d",
+    "experiment.py": "b5082bacfcd50921fd01c17bf35f29792c2216df3962d07ec98740cd1a5a92c0",
+    "recording.py": "66b13243dd52a5345d398e6486168baed75dadcd88a42d4159e01af4665ef82a",
+    "calibration.py": "02397eeb84a2cd43965f05d3e288a9ca00af132e6d0605913982afd976d2f670"
+  }
+}

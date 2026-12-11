@@ -1,0 +1,87 @@
+## One recorded run with Code-as-World {#recorded-learned-model-run}
+
+<video controls preload="metadata" src="assets/simulation.mp4" style="max-height: 480px"></video>
+
+Seed 7, forced crossing: **goal reached in 20.06 simulated seconds**, with no collision.
+
+Playback follows simulation time. The simulator pauses during model inference, so those waits do not appear in the video.
+
+::: {.notes}
+Recorded by the actual CUDA Code-as-World backend with a fresh response cache during profiling. Minimum measured footprint clearance was 1.880 m. Statuses: {'COMMIT': 68, 'RETAIN_BACKUP': 33}. Playback hides inference pauses because frames are sampled on simulation time. Source: outputs/code-as-world/metrics.json, trajectory.csv, decisions.json and simulation.mp4.
+:::
+
+## What the experiment counts
+
+- **Goal reached:** the ego car reaches x = 82 m without collision, within the 22 s limit.
+- **Collision:** MuJoCo reports ego contact, or the checked vehicle/pedestrian footprints overlap.
+- **Lost certificate:** at least one decision has no accepted new plan, valid retained plan, or valid stopped state. The controller applies emergency braking without a safety certificate.
+- **Covered episode:** every checked surrounding-actor position lies inside its calibrated prediction region, over the complete evaluation grid.
+
+Prediction coverage and collision avoidance measure different things. A prediction can miss while the ego still avoids a collision.
+
+::: {.notes}
+A certificate means the implemented verifier accepted the plan under its stated assumptions. The lost-certificate flag is set by EMERGENCY_UNCERTIFIED. Coverage is assessed separately by replaying 111 forecast issue times from 0 to 22 s, all 51 horizon samples from 0 to 5 s, and all three actors. It checks max normalized Euclidean position error <= q, using the calibrated ellipses around the mean. It does not simply count collision-free frames, and it is not a continuous-time guarantee. Sources: src/pred_safety_autdrive/simulation.py, cli.py and conformal.py.
+:::
+
+## Code-as-World reached the goal in only 1 of 5 trials
+
+| Predictor | Trials | Goals reached | Collisions | Lost certificate | Covered |
+|---|---|---|---|---|---|
+| Hand-written traffic rules | 40 | 40 | 0 | 0 | 39 |
+| Keep current velocity | 40 | 40 | 0 | 0 | 36 |
+| Code-as-World | 5 | 1 | 0 | 0 | 5 |
+
+**All four learned-model timeouts were sidewalk episodes.** The ego stopped near **x = 38.57 m** until the 22 s limit. None collided or lost its certificate.
+
+The CPU predictors use the same 40 trials. Code-as-World uses the first five. These results show no goal-completion advantage for the learned predictor.
+
+::: {.notes}
+Sources: outputs/final-evaluation/summary.json, outputs/final-evaluation-cv/summary.json and outputs/final-evaluation-model/summary.json; compact copy in data/validation-summary.json. Both CPU baselines use the same 40 episodes. Learned seed 10000 crosses and reaches the goal in 20.68 simulated seconds. Seeds 10001–10004 all stay on the sidewalk and time out at x=38.5666–38.5772 m. All five satisfy the separate episode position-coverage test. This five-episode subset is too small and unbalanced to estimate performance over the 60/25/15 scenario mixture. CPU/CV: seeds 10000–10039. Learned model: seeds 10000–10004. Training and calibration use separate episodes. Earlier seeds 2000–2063, 3000–3019, 5000–5039, 6000–6039 and 9000–9039 informed development/controller audits. The final controller was frozen before the 10000 series.
+:::
+
+## A large error set the learned multiplier q to 16.4
+
+| Predictor | Training episodes | Calibration episodes | Multiplier q |
+|---|---|---|---|
+| Hand-written traffic rules | 128 | 64 | 1.3945 |
+| Keep current velocity | 128 | 64 | 1.3658 |
+| Code-as-World | 8 | 19 | 16.4027 |
+
+**q multiplies the training error scale** to set the position-error allowance. It has no units. Compare q together with its scales. Larger allowances can force the car to wait.
+
+Training episodes set the error scales. Calibration episodes set q. Neither step changes the model's weights.
+
+One learned calibration episode had a very large error score. We kept it, so q remained **16.4027**.
+
+::: {.notes}
+The Code-as-World q is the maximum of 19 scores at alpha=.05. Episode 4015 produced score 16.4026957. Other learned calibration scores ranged approximately 1.109–1.742. This is evidence of a failure mode in prediction/normalization, not proof that the model is accurate. Known map and no-return support reduce physically impossible parts of those large uncertainty boxes. Sources: metadata embedded in data/semantic.npz, data/constant-velocity.npz, data/code-as-world.npz.
+:::
+
+## A safe stop can still fail the driving task
+
+The final learned controller failed to finish **all four sidewalk trials**, even though the pedestrian stayed out of the road.
+
+- The large calibrated prediction regions can still include the crossing.
+- Gatekeeper rejects forward plans that cannot pass its checks, then finishes the accepted braking plan.
+- The ego remains in **`HOLD_TERMINAL`**, meaning a checked stopped position, near **x = 38.57 m**.
+- The **22 s** time limit arrives before the car reaches the **82 m** goal.
+
+The crossing video shows one successful case. The sidewalk failures show that retaining a stopping plan does not guarantee progress.
+
+::: {.notes}
+Final failure evidence: outputs/final-evaluation-model/summary.json and each seed's decisions.json and trajectory.csv. Seeds 10001–10004 spend respectively 53, 54, 64 and 58 decisions in HOLD_TERMINAL, with no certificate loss. Large uncertainty and the stopping checks restrict progress even on benign sidewalk episodes. The observed failures do not by themselves identify whether the semantic label, normalization, hypothesis spread or their combination is responsible. Earlier development runs without map constraints lost certification near x=6.09 m. Adding lane/crossing and nondecreasing pedestrian-y support allowed the crossing demonstration to complete, but did not resolve these final sidewalk failures. The learned calibration threshold remains 16.4027.
+:::
+
+## What the automated tests check
+
+- Calibration selects the required ranked score, returns infinity when data are insufficient, and keeps the data splits separate.
+- An accepted ego plan includes a complete stop outside the crossing. Changed predictor code invalidates old calibration.
+- Bad predictions, changed traffic assumptions, and excessive tracking error trigger the required fallback behavior.
+- Retaining a previous plan and holding a stopped state follow their validity checks.
+- MuJoCo motion matches the checked plans. The code rejects unsupported geometry and keeps actuator limits consistent.
+
+**39 regression tests pass.** They check implementation behavior and do not prove the papers' full safety theorems.
+
+::: {.notes}
+Sources: tests/test_safety.py, tests/test_simulation_config.py and tests/test_cli.py. The audit added checks for fixed geometry, actuator bounds, exported scene consistency and GPU diagnostics on machines without NVIDIA tools. Unit tests and empirical episodes serve different purposes. No predictor or calibration fingerprint changed during this cleanup.
+:::

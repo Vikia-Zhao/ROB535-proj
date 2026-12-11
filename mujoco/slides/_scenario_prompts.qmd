@@ -1,0 +1,19 @@
+
+## Exact scenario descriptions for all three families {#scenario-prompts .request-slide data-section="Appendix"}
+
+Each request uses the same instruction block, followed by **one** of these descriptions and that scene’s measurements.
+
+### Intersection
+
+<pre class="verbatim"><code>A four-way junction. Our eastbound car must yield. Both observed cars travel north on the priority road, without a stop signal.</code></pre>
+
+
+### Lane change
+
+<pre class="verbatim"><code>Two eastbound lanes. Actor 0 is a stopped car in the right lane. Actor 1 approaches from behind in the left lane, with a clear lane ahead.</code></pre>
+
+
+### Overtaking
+
+<pre class="verbatim"><code>A two-way road. Actor 0 is a slow eastbound car in the right lane. Actor 1 is westbound in the opposing lane. Both have clear routes ahead.</code></pre>
+

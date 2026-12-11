@@ -1,0 +1,62 @@
+{
+  "scope": "8 training + 19 calibration episodes; cached semantic responses; model already loaded",
+  "elapsed_s": 1.1764344309922308,
+  "new_model_requests": 0,
+  "would_require_fresh_semantic_requests": 162,
+  "forecast_calls": 2997,
+  "q": 16.40269570048235,
+  "timings": {
+    "episode_prediction_errors": {
+      "calls": 27,
+      "inclusive_ms": {
+        "mean": 43.260944295778046,
+        "median": 43.10753199388273,
+        "p95": 45.06343471002765,
+        "max": 48.11979498481378,
+        "total": 1168.0454959860072
+      },
+      "exclusive_ms": {
+        "mean": 43.260944295778046,
+        "median": 43.10753199388273,
+        "p95": 45.06343471002765,
+        "max": 48.11979498481378,
+        "total": 1168.0454959860072
+      }
+    },
+    "episode_max_score": {
+      "calls": 19,
+      "inclusive_ms": {
+        "mean": 0.2604593158282928,
+        "median": 0.25642398395575583,
+        "p95": 0.2805108990287408,
+        "max": 0.28054602444171906,
+        "total": 4.948727000737563
+      },
+      "exclusive_ms": {
+        "mean": 0.2604593158282928,
+        "median": 0.25642398395575583,
+        "p95": 0.2805108990287408,
+        "max": 0.28054602444171906,
+        "total": 4.948727000737563
+      }
+    },
+    "finite_sample_quantile": {
+      "calls": 1,
+      "inclusive_ms": {
+        "mean": 0.3535209980327636,
+        "median": 0.3535209980327636,
+        "p95": 0.3535209980327636,
+        "max": 0.3535209980327636,
+        "total": 0.3535209980327636
+      },
+      "exclusive_ms": {
+        "mean": 0.3535209980327636,
+        "median": 0.3535209980327636,
+        "p95": 0.3535209980327636,
+        "max": 0.3535209980327636,
+        "total": 0.3535209980327636
+      }
+    }
+  },
+  "warning": "Cached replay time is not fresh-model calibration wall time."
+}

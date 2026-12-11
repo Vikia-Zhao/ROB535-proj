@@ -1,0 +1,27 @@
+{
+ "seed": 10016,
+ "controller": "nominal",
+ "predictor": null,
+ "collision": false,
+ "collision_sensor": false,
+ "collision_box_overlap": false,
+ "sensor_events": [],
+ "goal_reached": true,
+ "certificate_lost": false,
+ "min_clearance_m": 1.4989429266391525,
+ "time_to_goal": 11.850000000000001,
+ "final_x_m": 95.09456825302055,
+ "statuses": {
+  "NOMINAL": 60
+ },
+ "labels": [
+  "proceed",
+  "proceed",
+  "sidewalk",
+  "along",
+  "along",
+  "along"
+ ],
+ "wall_time_s": 12.923174142837524,
+ "ego_mode": "physics"
+}

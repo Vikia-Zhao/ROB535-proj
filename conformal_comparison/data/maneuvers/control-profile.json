@@ -1,0 +1,147 @@
+{
+  "mode": "CPU control replay with recorded VLM outputs; no GPU generation; rendering disabled",
+  "seed": 23000,
+  "families": [
+    "intersection",
+    "lane_change",
+    "overtaking"
+  ],
+  "model_reads": 6,
+  "timings": {
+    "traffic_rollouts": {
+      "calls": 223,
+      "mean_ms": 0.8173147177286112,
+      "total_s": 0.1822611820534803
+    },
+    "conformal_regions": {
+      "calls": 223,
+      "mean_ms": 0.051228901631858684,
+      "total_s": 0.011424045063904487
+    },
+    "ego_candidate": {
+      "calls": 1278,
+      "mean_ms": 3.0895178576097684,
+      "total_s": 3.948403822025284
+    },
+    "candidate_verification": {
+      "calls": 1278,
+      "mean_ms": 0.17630463140713873,
+      "total_s": 0.2253173189383233
+    },
+    "retained_plan_check": {
+      "calls": 31,
+      "mean_ms": 0.02796119482692091,
+      "total_s": 0.0008667970396345481
+    }
+  },
+  "runs": [
+    {
+      "kind": "intersection",
+      "seed": 23000,
+      "controller": "code-as-world",
+      "goal": true,
+      "collision": false,
+      "certificate_lost": false,
+      "simulated_seconds": 13.859999999999793,
+      "wall_seconds": 0.7754011249926407,
+      "minimum_aabb_clearance_m": 2.4212353467566303,
+      "final_x": 78.05651139502952,
+      "final_y": -2.25,
+      "maximum_y": -2.25,
+      "time_stopped": 0.86,
+      "statuses": {
+        "COMMIT": 58,
+        "RETAIN": 12
+      },
+      "module_times": {
+        "decision": {
+          "calls": 70,
+          "mean_ms": 9.733481214581323,
+          "total_s": 0.6813436850206926
+        },
+        "physics": {
+          "calls": 693,
+          "mean_ms": 0.023610891717516992,
+          "total_s": 0.016362347960239276
+        },
+        "render": {
+          "calls": 0,
+          "mean_ms": null,
+          "total_s": 0
+        }
+      }
+    },
+    {
+      "kind": "lane_change",
+      "seed": 23000,
+      "controller": "code-as-world",
+      "goal": true,
+      "collision": false,
+      "certificate_lost": false,
+      "simulated_seconds": 14.759999999999774,
+      "wall_seconds": 1.6513306629931321,
+      "minimum_aabb_clearance_m": 0.49963921322762406,
+      "final_x": 78.10171139502953,
+      "final_y": 2.2495447861585807,
+      "maximum_y": 2.2495447861585807,
+      "time_stopped": 2.32,
+      "statuses": {
+        "COMMIT": 66,
+        "RETAIN": 8
+      },
+      "module_times": {
+        "decision": {
+          "calls": 74,
+          "mean_ms": 20.94677162185198,
+          "total_s": 1.5500611000170466
+        },
+        "physics": {
+          "calls": 738,
+          "mean_ms": 0.024050193756590357,
+          "total_s": 0.017749042992363684
+        },
+        "render": {
+          "calls": 0,
+          "mean_ms": null,
+          "total_s": 0
+        }
+      }
+    },
+    {
+      "kind": "overtaking",
+      "seed": 23000,
+      "controller": "code-as-world",
+      "goal": true,
+      "collision": false,
+      "certificate_lost": false,
+      "simulated_seconds": 15.739999999999753,
+      "wall_seconds": 2.264886547010974,
+      "minimum_aabb_clearance_m": 0.5386135303176929,
+      "final_x": 89.85111139502912,
+      "final_y": -2.0536912876221733,
+      "maximum_y": 2.249476877911462,
+      "time_stopped": 0.44,
+      "statuses": {
+        "COMMIT": 68,
+        "RETAIN": 11
+      },
+      "module_times": {
+        "decision": {
+          "calls": 79,
+          "mean_ms": 27.282125025706165,
+          "total_s": 2.155287877030787
+        },
+        "physics": {
+          "calls": 787,
+          "mean_ms": 0.024609326603443726,
+          "total_s": 0.019367540036910214
+        },
+        "render": {
+          "calls": 0,
+          "mean_ms": null,
+          "total_s": 0
+        }
+      }
+    }
+  ]
+}

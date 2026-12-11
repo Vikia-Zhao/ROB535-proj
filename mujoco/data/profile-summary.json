@@ -1,0 +1,468 @@
+{
+  "method": "perf_counter nested inclusive/exclusive wall times; CUDA synchronized after generation",
+  "scope": "one rendered seed-7 crossing episode; fresh response cache; small sample, not a throughput benchmark",
+  "setup_seconds": 14.527491948014358,
+  "model_constructor_seconds": 11.626344136020634,
+  "calibration_load_ms": 13.285796012496576,
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "cpu": "x86_64",
+  "logical_cpus": 20,
+  "torch_cpu_threads": 4,
+  "parameter_devices": [
+    "cuda:0"
+  ],
+  "peak_cuda_allocated_gb": 5.245377536,
+  "metrics": {
+    "seed": 7,
+    "mode": "cross",
+    "controller": "gatekeeper",
+    "predictor": "code-as-world",
+    "collision": false,
+    "goal_reached": true,
+    "certificate_lost": false,
+    "min_clearance_m": 1.8800000000000003,
+    "final_x_m": 82.00838700509523,
+    "simulation_time_s": 20.05999999999966,
+    "statuses": {
+      "COMMIT": 68,
+      "RETAIN_BACKUP": 33
+    },
+    "decision_latency_mean_ms": 249.9252695052557,
+    "decision_latency_max_ms": 4547.249819996068,
+    "wall_time_s": 30.22436021899921,
+    "episode": {
+      "seed": 7,
+      "mode": "cross",
+      "approach_speed": 0.9743034502423938,
+      "walking_speed": 1.5378428451225967,
+      "curb_wait": 0.23512431399435513,
+      "reaction_delay": 0.27006651396449016,
+      "lead_brake": 4.660908789935888,
+      "lead_speed": 6.50421224365246,
+      "lead_x": 18.642456836765533,
+      "ego_speed": 8.237655543001637,
+      "pause_duration": 0.0
+    },
+    "config": {
+      "dt": 0.02,
+      "decision_dt": 0.2,
+      "forecast_dt": 0.1,
+      "horizon": 5.0,
+      "duration": 22.0,
+      "lane_y": -1.8,
+      "crosswalk_x": 43.0,
+      "crosswalk_half_width": 1.7,
+      "goal_x": 82.0,
+      "desired_speed": 8.5,
+      "max_accel": 2.0,
+      "brake": 5.5,
+      "clearance": 0.35,
+      "tracking_margin": 0.12,
+      "ego_half_length": 2.15,
+      "ego_half_width": 0.86,
+      "observation_noise": 0.025
+    },
+    "pipeline_digest": "d4f287db8985c2980e9772943b049f0450f4e2461f285f1328ad8204c6a4b7ed",
+    "calibration_q": 16.40269570048235
+  },
+  "timings": {
+    "mujoco_world_setup": {
+      "calls": 1,
+      "inclusive_ms": {
+        "mean": 13.397226022789255,
+        "median": 13.397226022789255,
+        "p95": 13.397226022789255,
+        "max": 13.397226022789255,
+        "total": 13.397226022789255
+      },
+      "exclusive_ms": {
+        "mean": 13.397226022789255,
+        "median": 13.397226022789255,
+        "p95": 13.397226022789255,
+        "max": 13.397226022789255,
+        "total": 13.397226022789255
+      }
+    },
+    "video_setup": {
+      "calls": 1,
+      "inclusive_ms": {
+        "mean": 74.73271799972281,
+        "median": 74.73271799972281,
+        "p95": 74.73271799972281,
+        "max": 74.73271799972281,
+        "total": 74.73271799972281
+      },
+      "exclusive_ms": {
+        "mean": 74.73271799972281,
+        "median": 74.73271799972281,
+        "p95": 74.73271799972281,
+        "max": 74.73271799972281,
+        "total": 74.73271799972281
+      }
+    },
+    "observe_tracks": {
+      "calls": 101,
+      "inclusive_ms": {
+        "mean": 0.21712124718832645,
+        "median": 0.19966400577686727,
+        "p95": 0.3538450109772384,
+        "max": 0.4411659901961684,
+        "total": 21.92924596602097
+      },
+      "exclusive_ms": {
+        "mean": 0.21712124718832645,
+        "median": 0.19966400577686727,
+        "p95": 0.3538450109772384,
+        "max": 0.4411659901961684,
+        "total": 21.92924596602097
+      }
+    },
+    "opengl_render_readback": {
+      "calls": 407,
+      "inclusive_ms": {
+        "mean": 1.41794129733296,
+        "median": 1.3323660241439939,
+        "p95": 2.0685642142780125,
+        "max": 2.9956959770061076,
+        "total": 577.1021080145147
+      },
+      "exclusive_ms": {
+        "mean": 1.41794129733296,
+        "median": 1.3323660241439939,
+        "p95": 2.0685642142780125,
+        "max": 2.9956959770061076,
+        "total": 577.1021080145147
+      }
+    },
+    "observation_image": {
+      "calls": 6,
+      "inclusive_ms": {
+        "mean": 1.5927035031684984,
+        "median": 1.0833809938048944,
+        "p95": 3.3059515117201954,
+        "max": 3.918185015209019,
+        "total": 9.55622101901099
+      },
+      "exclusive_ms": {
+        "mean": 0.49757633920914185,
+        "median": 0.2673954877536744,
+        "p95": 1.26317026297329,
+        "max": 1.5323120169341564,
+        "total": 2.985458035254851
+      }
+    },
+    "image_text_preprocessing": {
+      "calls": 6,
+      "inclusive_ms": {
+        "mean": 18.61937283926333,
+        "median": 7.631307496922091,
+        "p95": 58.20469577156473,
+        "max": 74.85411502420902,
+        "total": 111.71623703557998
+      },
+      "exclusive_ms": {
+        "mean": 18.61937283926333,
+        "median": 7.631307496922091,
+        "p95": 58.20469577156473,
+        "max": 74.85411502420902,
+        "total": 111.71623703557998
+      }
+    },
+    "cuda_generate": {
+      "calls": 6,
+      "inclusive_ms": {
+        "mean": 4076.9909136676383,
+        "median": 4025.0920000107726,
+        "p95": 4351.011704988196,
+        "max": 4427.994309982751,
+        "total": 24461.94548200583
+      },
+      "exclusive_ms": {
+        "mean": 4076.9909136676383,
+        "median": 4025.0920000107726,
+        "p95": 4351.011704988196,
+        "max": 4427.994309982751,
+        "total": 24461.94548200583
+      }
+    },
+    "decode_tokens": {
+      "calls": 6,
+      "inclusive_ms": {
+        "mean": 0.187561502874208,
+        "median": 0.11143799929413944,
+        "p95": 0.46979475882835686,
+        "max": 0.5853690090589225,
+        "total": 1.125369017245248
+      },
+      "exclusive_ms": {
+        "mean": 0.187561502874208,
+        "median": 0.11143799929413944,
+        "p95": 0.46979475882835686,
+        "max": 0.5853690090589225,
+        "total": 1.125369017245248
+      }
+    },
+    "parse_validate_json": {
+      "calls": 6,
+      "inclusive_ms": {
+        "mean": 0.0649171609741946,
+        "median": 0.0636804907117039,
+        "p95": 0.0800159978098236,
+        "max": 0.08379700011573732,
+        "total": 0.38950296584516764
+      },
+      "exclusive_ms": {
+        "mean": 0.0649171609741946,
+        "median": 0.0636804907117039,
+        "p95": 0.0800159978098236,
+        "max": 0.08379700011573732,
+        "total": 0.38950296584516764
+      }
+    },
+    "semantic_update": {
+      "calls": 6,
+      "inclusive_ms": {
+        "mean": 4125.23767350649,
+        "median": 4061.884602502687,
+        "p95": 4442.271039755724,
+        "max": 4536.746661004145,
+        "total": 24751.42604103894
+      },
+      "exclusive_ms": {
+        "mean": 27.78220483257125,
+        "median": 27.891994002857246,
+        "p95": 29.208888474386185,
+        "max": 29.310884972801432,
+        "total": 166.6932289954275
+      }
+    },
+    "hypotheses_mean_spread": {
+      "calls": 101,
+      "inclusive_ms": {
+        "mean": 0.20798648699500258,
+        "median": 0.18654100131243467,
+        "p95": 0.35031602601520717,
+        "max": 0.43420601286925375,
+        "total": 21.00663518649526
+      },
+      "exclusive_ms": {
+        "mean": 0.20798648699500258,
+        "median": 0.18654100131243467,
+        "p95": 0.35031602601520717,
+        "max": 0.43420601286925375,
+        "total": 21.00663518649526
+      }
+    },
+    "conformal_occupancy": {
+      "calls": 101,
+      "inclusive_ms": {
+        "mean": 0.07113477210560352,
+        "median": 0.06652998854406178,
+        "p95": 0.10728399502113461,
+        "max": 0.12036800035275519,
+        "total": 7.184611982665956
+      },
+      "exclusive_ms": {
+        "mean": 0.07113477210560352,
+        "median": 0.06652998854406178,
+        "p95": 0.10728399502113461,
+        "max": 0.12036800035275519,
+        "total": 7.184611982665956
+      }
+    },
+    "ego_candidate_rollout": {
+      "calls": 798,
+      "inclusive_ms": {
+        "mean": 0.42705266896336525,
+        "median": 0.3727999865077436,
+        "p95": 0.9195893610012716,
+        "max": 1.3453479914460331,
+        "total": 340.78802983276546
+      },
+      "exclusive_ms": {
+        "mean": 0.42705266896336525,
+        "median": 0.3727999865077436,
+        "p95": 0.9195893610012716,
+        "max": 1.3453479914460331,
+        "total": 340.78802983276546
+      }
+    },
+    "swept_and_terminal_verification": {
+      "calls": 831,
+      "inclusive_ms": {
+        "mean": 0.136864442658744,
+        "median": 0.09965102071873844,
+        "p95": 0.2230635000159964,
+        "max": 6.594223988940939,
+        "total": 113.73435184941627
+      },
+      "exclusive_ms": {
+        "mean": 0.136864442658744,
+        "median": 0.09965102071873844,
+        "p95": 0.2230635000159964,
+        "max": 6.594223988940939,
+        "total": 113.73435184941627
+      }
+    },
+    "complete_gatekeeper_decision": {
+      "calls": 101,
+      "inclusive_ms": {
+        "mean": 249.9178085827135,
+        "median": 4.856507002841681,
+        "p95": 3925.049424986355,
+        "max": 4547.2360540006775,
+        "total": 25241.698666854063
+      },
+      "exclusive_ms": {
+        "mean": 0.04935353541387116,
+        "median": 0.04799599992111325,
+        "p95": 0.07329997606575489,
+        "max": 0.0992560526356101,
+        "total": 4.984707076800987
+      }
+    },
+    "native_mj_step": {
+      "calls": 1003,
+      "inclusive_ms": {
+        "mean": 0.019143114616474135,
+        "median": 0.016725010937079787,
+        "p95": 0.03828060580417514,
+        "max": 0.059838988818228245,
+        "total": 19.200543960323557
+      },
+      "exclusive_ms": {
+        "mean": 0.019143114616474135,
+        "median": 0.016725010937079787,
+        "p95": 0.03828060580417514,
+        "max": 0.059838988818228245,
+        "total": 19.200543960323557
+      }
+    },
+    "physics_and_actor_step": {
+      "calls": 1003,
+      "inclusive_ms": {
+        "mean": 0.11931014775808303,
+        "median": 0.10225901496596634,
+        "p95": 0.19498769252095371,
+        "max": 0.4584070120472461,
+        "total": 119.66807820135728
+      },
+      "exclusive_ms": {
+        "mean": 0.1001670331416089,
+        "median": 0.08416501805186272,
+        "p95": 0.16265792073681948,
+        "max": 0.4329229996073991,
+        "total": 100.46753424103372
+      }
+    },
+    "footprint_clearance": {
+      "calls": 1003,
+      "inclusive_ms": {
+        "mean": 0.088036904634503,
+        "median": 0.06887299241498113,
+        "p95": 0.13927599939052016,
+        "max": 0.37922599585726857,
+        "total": 88.30101534840651
+      },
+      "exclusive_ms": {
+        "mean": 0.088036904634503,
+        "median": 0.06887299241498113,
+        "p95": 0.13927599939052016,
+        "max": 0.37922599585726857,
+        "total": 88.30101534840651
+      }
+    },
+    "mujoco_contact_check": {
+      "calls": 1003,
+      "inclusive_ms": {
+        "mean": 0.10727041023518753,
+        "median": 0.1078429922927171,
+        "p95": 0.16115381149575114,
+        "max": 0.24866501917131245,
+        "total": 107.59222146589309
+      },
+      "exclusive_ms": {
+        "mean": 0.10727041023518753,
+        "median": 0.1078429922927171,
+        "p95": 0.16115381149575114,
+        "max": 0.24866501917131245,
+        "total": 107.59222146589309
+      }
+    },
+    "video_frame_and_hud": {
+      "calls": 401,
+      "inclusive_ms": {
+        "mean": 11.297972858337653,
+        "median": 10.181786987232044,
+        "p95": 13.112219021422789,
+        "max": 144.3028190115001,
+        "total": 4530.487116193399
+      },
+      "exclusive_ms": {
+        "mean": 9.875201424345736,
+        "median": 8.828222984448075,
+        "p95": 11.082596000051126,
+        "max": 141.307123034494,
+        "total": 3959.9557711626403
+      }
+    },
+    "reuse_semantic_event": {
+      "calls": 95,
+      "inclusive_ms": {
+        "mean": 0.011147999229203714,
+        "median": 0.01042999792844057,
+        "p95": 0.01622209674678743,
+        "max": 0.021467014448717237,
+        "total": 1.0590599267743528
+      },
+      "exclusive_ms": {
+        "mean": 0.011147999229203714,
+        "median": 0.01042999792844057,
+        "p95": 0.01622209674678743,
+        "max": 0.021467014448717237,
+        "total": 1.0590599267743528
+      }
+    },
+    "retain_commitment": {
+      "calls": 33,
+      "inclusive_ms": {
+        "mean": 0.23239039177441914,
+        "median": 0.22541999351233244,
+        "p95": 0.29217958799563337,
+        "max": 0.37201898521743715,
+        "total": 7.668882928555831
+      },
+      "exclusive_ms": {
+        "mean": 0.04591605940015253,
+        "median": 0.04539501969702542,
+        "p95": 0.052237993804737926,
+        "max": 0.07152400212362409,
+        "total": 1.5152299602050334
+      }
+    },
+    "video_finalize": {
+      "calls": 1,
+      "inclusive_ms": {
+        "mean": 80.7563169801142,
+        "median": 80.7563169801142,
+        "p95": 80.7563169801142,
+        "max": 80.7563169801142,
+        "total": 80.7563169801142
+      },
+      "exclusive_ms": {
+        "mean": 80.7563169801142,
+        "median": 80.7563169801142,
+        "p95": 80.7563169801142,
+        "max": 80.7563169801142,
+        "total": 80.7563169801142
+      }
+    }
+  },
+  "notes": [
+    "Inclusive rows overlap; do not add parent and child timings.",
+    "Exclusive time excludes measured child stages only, and includes uninstrumented work.",
+    "CUDA generation includes prompt prefill, image encoding and token decoding; those kernels are not independently timed.",
+    "Simulation time pauses during model inference; video plays on simulation time.",
+    "OpenGL render includes both observation images and recording frames."
+  ]
+}

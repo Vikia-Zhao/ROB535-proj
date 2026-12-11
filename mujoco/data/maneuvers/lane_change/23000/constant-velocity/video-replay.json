@@ -1,0 +1,10 @@
+{
+  "kind": "lane_change",
+  "controller": "constant-velocity",
+  "seed": 23000,
+  "frames": 237,
+  "source": "data/maneuvers/lane_change/23000/constant-velocity",
+  "max_state_error": 6.168647366853006e-22,
+  "final_replayed_time": 11.819999999999837,
+  "mode": "Archived control replay in MuJoCo; no new VLM inference or outcome evaluation"
+}

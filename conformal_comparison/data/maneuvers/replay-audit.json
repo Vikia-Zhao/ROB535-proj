@@ -1,0 +1,56 @@
+{
+  "mode": "Recorded responses; no GPU generation during replay. Fresh timings remain in original metrics.",
+  "calibration_checks": [
+    {
+      "kind": "intersection",
+      "predictor": "constant-velocity",
+      "scales_identical": true,
+      "q_identical": true,
+      "original_digest": "a7b0e93d0e258c6137a21d994d501bc01c48c13f17394b87a2a264281f6a0461",
+      "verified_digest": "854f06359ab062abc996da84ed363221d946dbb97f8af2c3c175677236e7a8b7"
+    },
+    {
+      "kind": "intersection",
+      "predictor": "code-as-world",
+      "scales_identical": true,
+      "q_identical": true,
+      "original_digest": "2144ec22c6c80042fee30e7b32ef756222d75f2661f56f44e913d674c9ae395e",
+      "verified_digest": "24f39b5adf03ba8e476ea4c23fbf530090904613b6a19bae1d3c118832d58585"
+    },
+    {
+      "kind": "lane_change",
+      "predictor": "constant-velocity",
+      "scales_identical": true,
+      "q_identical": true,
+      "original_digest": "69e3409b525dfaff1431194a17f91d6f4189ba19b362d8bdd745a7219832d1ba",
+      "verified_digest": "ce3a5a8e29eaad754614a57b323e60dcf04b04951c6440c46c9a82dd80fb5259"
+    },
+    {
+      "kind": "lane_change",
+      "predictor": "code-as-world",
+      "scales_identical": true,
+      "q_identical": true,
+      "original_digest": "b6028d9652787ca1cb45e002b488ac1538bfda8b3f9f2f3edad3f3a67a945fbf",
+      "verified_digest": "88ca8e6f5e22db2d6de76fbef69fcf12f46efdd8a1ed703c4579024a71d0628b"
+    },
+    {
+      "kind": "overtaking",
+      "predictor": "constant-velocity",
+      "scales_identical": true,
+      "q_identical": true,
+      "original_digest": "3fff8a11cbab574b6c644a7118b72e13d1b8e0c1da278f9fddb91894c9701c9f",
+      "verified_digest": "52bbd8831e00cf79e85884c62258c40c47d892bb721d0695cf2ca9fbb0b7329c"
+    },
+    {
+      "kind": "overtaking",
+      "predictor": "code-as-world",
+      "scales_identical": true,
+      "q_identical": true,
+      "original_digest": "dc6cd6ba414d7d5b4f062ab4e29c5e806162b7ec46d6aec3392dfdef22c66115",
+      "verified_digest": "11f796be1520fc159e5ddbb3b5995aa5f562ca996bd973eecde37a4faf26a396"
+    }
+  ],
+  "identical_control_trajectories": 18,
+  "strict_maneuver_goal_checks": true,
+  "gpu_cache_misses": 0
+}

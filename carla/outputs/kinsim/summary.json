@@ -1,0 +1,51 @@
+[
+  {
+    "duration": 40.0,
+    "alpha": 0.1,
+    "controllers": {
+      "nominal": {
+        "n": 30,
+        "collisions": 27,
+        "goal_rate": 0.1,
+        "mean_time_to_goal": 11.916666666666666,
+        "certificate_losses": 0,
+        "mean_final_x": 61.755117054348894,
+        "min_clearance_m": -0.3272000009010396
+      },
+      "GK+CV": {
+        "n": 30,
+        "collisions": 0,
+        "goal_rate": 1.0,
+        "mean_time_to_goal": 28.458333333333336,
+        "certificate_losses": 0,
+        "mean_final_x": 95.19083231456577,
+        "min_clearance_m": 1.032164661725282,
+        "q": 1.9080224032373638,
+        "test_coverage": 0.8333333333333334,
+        "statuses": {
+          "COMMIT": 2345,
+          "HOLD_TERMINAL": 521,
+          "RETAIN_BACKUP": 1414
+        },
+        "seconds": 10.657717227935791
+      },
+      "GK+semantic": {
+        "n": 30,
+        "collisions": 0,
+        "goal_rate": 1.0,
+        "mean_time_to_goal": 26.933333333333334,
+        "certificate_losses": 0,
+        "mean_final_x": 95.18692025710553,
+        "min_clearance_m": 1.032164661725282,
+        "q": 1.7166869781771052,
+        "test_coverage": 0.9,
+        "statuses": {
+          "COMMIT": 2275,
+          "HOLD_TERMINAL": 566,
+          "RETAIN_BACKUP": 1209
+        },
+        "seconds": 15.43812894821167
+      }
+    }
+  }
+]

@@ -1,0 +1,182 @@
+<mujoco model="intersection_kinematic_bicycle">
+  <compiler angle="radian"/>
+
+  <option timestep="0.02" gravity="0 0 0"/>
+
+  <visual>
+    <global offwidth="1280" offheight="720"/>
+    <quality shadowsize="2048"/>
+    <headlight ambient="0.5 0.5 0.5"/>
+  </visual>
+
+  <worldbody>
+    <geom size="200 150 0.1" type="plane" contype="0" conaffinity="0" rgba="0.27 0.39 0.3 1"/>
+    <geom size="90 4.5 0.04" pos="40 0 -0.04" type="box" contype="0" conaffinity="0" rgba="0.14 0.18 0.22 1"/>
+    <geom size="4.5 80 0.035" pos="35 0 -0.035" type="box" contype="0" conaffinity="0" rgba="0.14 0.18 0.22 1"/>
+    <geom size="0.04 1.5 0.01" pos="35 -70 0.01" type="box" contype="0" conaffinity="0" rgba="1 0.78 0.25 1"/>
+    <geom size="0.04 1.5 0.01" pos="35 -64 0.01" type="box" contype="0" conaffinity="0" rgba="1 0.78 0.25 1"/>
+    <geom size="0.04 1.5 0.01" pos="35 -58 0.01" type="box" contype="0" conaffinity="0" rgba="1 0.78 0.25 1"/>
+    <geom size="0.04 1.5 0.01" pos="35 -52 0.01" type="box" contype="0" conaffinity="0" rgba="1 0.78 0.25 1"/>
+    <geom size="0.04 1.5 0.01" pos="35 -46 0.01" type="box" contype="0" conaffinity="0" rgba="1 0.78 0.25 1"/>
+    <geom size="0.04 1.5 0.01" pos="35 -40 0.01" type="box" contype="0" conaffinity="0" rgba="1 0.78 0.25 1"/>
+    <geom size="0.04 1.5 0.01" pos="35 -34 0.01" type="box" contype="0" conaffinity="0" rgba="1 0.78 0.25 1"/>
+    <geom size="0.04 1.5 0.01" pos="35 -28 0.01" type="box" contype="0" conaffinity="0" rgba="1 0.78 0.25 1"/>
+    <geom size="0.04 1.5 0.01" pos="35 -22 0.01" type="box" contype="0" conaffinity="0" rgba="1 0.78 0.25 1"/>
+    <geom size="0.04 1.5 0.01" pos="35 -16 0.01" type="box" contype="0" conaffinity="0" rgba="1 0.78 0.25 1"/>
+    <geom size="0.04 1.5 0.01" pos="35 -10 0.01" type="box" contype="0" conaffinity="0" rgba="1 0.78 0.25 1"/>
+    <geom size="0.04 1.5 0.01" pos="35 8 0.01" type="box" contype="0" conaffinity="0" rgba="1 0.78 0.25 1"/>
+    <geom size="0.04 1.5 0.01" pos="35 14 0.01" type="box" contype="0" conaffinity="0" rgba="1 0.78 0.25 1"/>
+    <geom size="0.04 1.5 0.01" pos="35 20 0.01" type="box" contype="0" conaffinity="0" rgba="1 0.78 0.25 1"/>
+    <geom size="0.04 1.5 0.01" pos="35 26 0.01" type="box" contype="0" conaffinity="0" rgba="1 0.78 0.25 1"/>
+    <geom size="0.04 1.5 0.01" pos="35 32 0.01" type="box" contype="0" conaffinity="0" rgba="1 0.78 0.25 1"/>
+    <geom size="0.04 1.5 0.01" pos="35 38 0.01" type="box" contype="0" conaffinity="0" rgba="1 0.78 0.25 1"/>
+    <geom size="0.04 1.5 0.01" pos="35 44 0.01" type="box" contype="0" conaffinity="0" rgba="1 0.78 0.25 1"/>
+    <geom size="0.04 1.5 0.01" pos="35 50 0.01" type="box" contype="0" conaffinity="0" rgba="1 0.78 0.25 1"/>
+    <geom size="0.04 1.5 0.01" pos="35 56 0.01" type="box" contype="0" conaffinity="0" rgba="1 0.78 0.25 1"/>
+    <geom size="0.04 1.5 0.01" pos="35 62 0.01" type="box" contype="0" conaffinity="0" rgba="1 0.78 0.25 1"/>
+    <geom size="0.04 1.5 0.01" pos="35 68 0.01" type="box" contype="0" conaffinity="0" rgba="1 0.78 0.25 1"/>
+    <geom size="0.04 1.5 0.01" pos="35 74 0.01" type="box" contype="0" conaffinity="0" rgba="1 0.78 0.25 1"/>
+    <geom size="0.12 1.9 0.01" pos="30 -2.25 0.02" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="0.12 1.9 0.01" pos="40 2.25 0.02" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="1.5 0.045 0.01" pos="-45 0 0.01" type="box" contype="0" conaffinity="0" rgba="1 0.78 0.25 1"/>
+    <geom size="1.5 0.045 0.01" pos="-39 0 0.01" type="box" contype="0" conaffinity="0" rgba="1 0.78 0.25 1"/>
+    <geom size="1.5 0.045 0.01" pos="-33 0 0.01" type="box" contype="0" conaffinity="0" rgba="1 0.78 0.25 1"/>
+    <geom size="1.5 0.045 0.01" pos="-27 0 0.01" type="box" contype="0" conaffinity="0" rgba="1 0.78 0.25 1"/>
+    <geom size="1.5 0.045 0.01" pos="-21 0 0.01" type="box" contype="0" conaffinity="0" rgba="1 0.78 0.25 1"/>
+    <geom size="1.5 0.045 0.01" pos="-15 0 0.01" type="box" contype="0" conaffinity="0" rgba="1 0.78 0.25 1"/>
+    <geom size="1.5 0.045 0.01" pos="-9 0 0.01" type="box" contype="0" conaffinity="0" rgba="1 0.78 0.25 1"/>
+    <geom size="1.5 0.045 0.01" pos="-3 0 0.01" type="box" contype="0" conaffinity="0" rgba="1 0.78 0.25 1"/>
+    <geom size="1.5 0.045 0.01" pos="3 0 0.01" type="box" contype="0" conaffinity="0" rgba="1 0.78 0.25 1"/>
+    <geom size="1.5 0.045 0.01" pos="9 0 0.01" type="box" contype="0" conaffinity="0" rgba="1 0.78 0.25 1"/>
+    <geom size="1.5 0.045 0.01" pos="15 0 0.01" type="box" contype="0" conaffinity="0" rgba="1 0.78 0.25 1"/>
+    <geom size="1.5 0.045 0.01" pos="21 0 0.01" type="box" contype="0" conaffinity="0" rgba="1 0.78 0.25 1"/>
+    <geom size="1.5 0.045 0.01" pos="27 0 0.01" type="box" contype="0" conaffinity="0" rgba="1 0.78 0.25 1"/>
+    <geom size="1.5 0.045 0.01" pos="45 0 0.01" type="box" contype="0" conaffinity="0" rgba="1 0.78 0.25 1"/>
+    <geom size="1.5 0.045 0.01" pos="51 0 0.01" type="box" contype="0" conaffinity="0" rgba="1 0.78 0.25 1"/>
+    <geom size="1.5 0.045 0.01" pos="57 0 0.01" type="box" contype="0" conaffinity="0" rgba="1 0.78 0.25 1"/>
+    <geom size="1.5 0.045 0.01" pos="63 0 0.01" type="box" contype="0" conaffinity="0" rgba="1 0.78 0.25 1"/>
+    <geom size="1.5 0.045 0.01" pos="69 0 0.01" type="box" contype="0" conaffinity="0" rgba="1 0.78 0.25 1"/>
+    <geom size="1.5 0.045 0.01" pos="75 0 0.01" type="box" contype="0" conaffinity="0" rgba="1 0.78 0.25 1"/>
+    <geom size="1.5 0.045 0.01" pos="81 0 0.01" type="box" contype="0" conaffinity="0" rgba="1 0.78 0.25 1"/>
+    <geom size="1.5 0.045 0.01" pos="87 0 0.01" type="box" contype="0" conaffinity="0" rgba="1 0.78 0.25 1"/>
+    <geom size="1.5 0.045 0.01" pos="93 0 0.01" type="box" contype="0" conaffinity="0" rgba="1 0.78 0.25 1"/>
+    <geom size="1.5 0.045 0.01" pos="99 0 0.01" type="box" contype="0" conaffinity="0" rgba="1 0.78 0.25 1"/>
+    <geom size="1.5 0.045 0.01" pos="105 0 0.01" type="box" contype="0" conaffinity="0" rgba="1 0.78 0.25 1"/>
+    <geom size="1.5 0.045 0.01" pos="111 0 0.01" type="box" contype="0" conaffinity="0" rgba="1 0.78 0.25 1"/>
+    <geom size="1.5 0.045 0.01" pos="117 0 0.01" type="box" contype="0" conaffinity="0" rgba="1 0.78 0.25 1"/>
+    <geom size="1.5 0.045 0.01" pos="123 0 0.01" type="box" contype="0" conaffinity="0" rgba="1 0.78 0.25 1"/>
+    <geom size="1.5 0.045 0.01" pos="129 0 0.01" type="box" contype="0" conaffinity="0" rgba="1 0.78 0.25 1"/>
+    <geom size="2.5 0.045 0.01" pos="-45 -4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="-40 -4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="-35 -4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="-30 -4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="-25 -4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="-20 -4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="-15 -4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="-10 -4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="-5 -4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="0 -4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="5 -4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="10 -4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="15 -4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="20 -4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="25 -4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="45 -4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="50 -4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="55 -4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="60 -4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="65 -4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="70 -4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="75 -4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="80 -4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="85 -4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="90 -4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="95 -4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="100 -4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="105 -4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="110 -4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="115 -4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="120 -4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="125 -4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="-45 4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="-40 4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="-35 4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="-30 4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="-25 4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="-20 4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="-15 4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="-10 4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="-5 4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="0 4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="5 4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="10 4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="15 4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="20 4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="25 4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="45 4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="50 4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="55 4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="60 4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="65 4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="70 4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="75 4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="80 4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="85 4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="90 4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="95 4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="100 4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="105 4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="110 4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="115 4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="120 4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="2.5 0.045 0.01" pos="125 4.4 0.01" type="box" contype="0" conaffinity="0" rgba="0.94 0.94 0.9 1"/>
+    <geom size="4 2 2" pos="-8 -12 2" type="box" contype="0" conaffinity="0" rgba="0.48 0.56 0.61 1"/>
+    <geom size="4 2 2" pos="-8 12 2" type="box" contype="0" conaffinity="0" rgba="0.48 0.56 0.61 1"/>
+    <geom size="4 2 2" pos="8 -12 2" type="box" contype="0" conaffinity="0" rgba="0.48 0.56 0.61 1"/>
+    <geom size="4 2 2" pos="8 12 2" type="box" contype="0" conaffinity="0" rgba="0.48 0.56 0.61 1"/>
+    <geom size="4 2 2" pos="57 -12 2" type="box" contype="0" conaffinity="0" rgba="0.48 0.56 0.61 1"/>
+    <geom size="4 2 2" pos="57 12 2" type="box" contype="0" conaffinity="0" rgba="0.48 0.56 0.61 1"/>
+    <geom size="4 2 2" pos="78 -12 2" type="box" contype="0" conaffinity="0" rgba="0.48 0.56 0.61 1"/>
+    <geom size="4 2 2" pos="78 12 2" type="box" contype="0" conaffinity="0" rgba="0.48 0.56 0.61 1"/>
+    <geom size="4 2 2" pos="100 -12 2" type="box" contype="0" conaffinity="0" rgba="0.48 0.56 0.61 1"/>
+    <geom size="4 2 2" pos="100 12 2" type="box" contype="0" conaffinity="0" rgba="0.48 0.56 0.61 1"/>
+    <light pos="30 -20 50" dir="0 0 -1" diffuse="0.8 0.8 0.8"/>
+    <body name="ego">
+      <inertial pos="0 0 0" mass="1200" diaginertia="600 2300 2500"/>
+      <joint name="ego_x" pos="0 0 0" axis="1 0 0" type="slide"/>
+      <joint name="ego_y" pos="0 0 0" axis="0 1 0" type="slide"/>
+      <joint name="ego_yaw" pos="0 0 0" axis="0 0 1"/>
+      <geom name="ego_hull" size="2.15 0.86 0.42" pos="0 0 0.75" type="box" group="2" rgba="0.1 0.7 0.9 1"/>
+      <geom size="1.08 0.73 0.27" pos="-0.25 0 1.27" type="box" contype="0" conaffinity="0" rgba="0.1 0.19 0.25 1"/>
+      <geom size="0.78 0.74 0.025" pos="-0.28 0 1.56" type="box" contype="0" conaffinity="0" rgba="0.1 0.7 0.9 1"/>
+      <geom size="0.36 0.13" pos="-1.35 -0.85 0.37" quat="0.707107 0.707107 0 0" type="cylinder" contype="0" conaffinity="0" rgba="0.045 0.055 0.07 1"/>
+      <geom size="0.36 0.13" pos="-1.35 0.85 0.37" quat="0.707107 0.707107 0 0" type="cylinder" contype="0" conaffinity="0" rgba="0.045 0.055 0.07 1"/>
+      <geom size="0.36 0.13" pos="1.35 -0.85 0.37" quat="0.707107 0.707107 0 0" type="cylinder" contype="0" conaffinity="0" rgba="0.045 0.055 0.07 1"/>
+      <geom size="0.36 0.13" pos="1.35 0.85 0.37" quat="0.707107 0.707107 0 0" type="cylinder" contype="0" conaffinity="0" rgba="0.045 0.055 0.07 1"/>
+      <geom size="0.015 0.21 0.09" pos="2.16 -0.55 0.68" type="box" contype="0" conaffinity="0" rgba="1 0.94 0.65 1"/>
+      <geom size="0.015 0.21 0.09" pos="2.16 0.55 0.68" type="box" contype="0" conaffinity="0" rgba="1 0.94 0.65 1"/>
+    </body>
+    <body name="actor0" mocap="true">
+      <geom name="actor0_hull" size="2.15 0.86 0.42" pos="0 0 0.75" type="box" rgba="0.96 0.59 0.16 1"/>
+      <geom size="1.08 0.73 0.27" pos="-0.25 0 1.27" type="box" contype="0" conaffinity="0" rgba="0.1 0.19 0.25 1"/>
+      <geom size="0.78 0.74 0.025" pos="-0.28 0 1.56" type="box" contype="0" conaffinity="0" rgba="0.96 0.59 0.16 1"/>
+      <geom size="0.36 0.13" pos="-1.35 -0.85 0.37" quat="0.707107 0.707107 0 0" type="cylinder" contype="0" conaffinity="0" rgba="0.045 0.055 0.07 1"/>
+      <geom size="0.36 0.13" pos="-1.35 0.85 0.37" quat="0.707107 0.707107 0 0" type="cylinder" contype="0" conaffinity="0" rgba="0.045 0.055 0.07 1"/>
+      <geom size="0.36 0.13" pos="1.35 -0.85 0.37" quat="0.707107 0.707107 0 0" type="cylinder" contype="0" conaffinity="0" rgba="0.045 0.055 0.07 1"/>
+      <geom size="0.36 0.13" pos="1.35 0.85 0.37" quat="0.707107 0.707107 0 0" type="cylinder" contype="0" conaffinity="0" rgba="0.045 0.055 0.07 1"/>
+      <geom size="0.015 0.21 0.09" pos="2.16 -0.55 0.68" type="box" contype="0" conaffinity="0" rgba="1 0.94 0.65 1"/>
+      <geom size="0.015 0.21 0.09" pos="2.16 0.55 0.68" type="box" contype="0" conaffinity="0" rgba="1 0.94 0.65 1"/>
+    </body>
+    <body name="actor1" mocap="true">
+      <geom name="actor1_hull" size="2.15 0.86 0.42" pos="0 0 0.75" type="box" rgba="0.7 0.4 0.78 1"/>
+      <geom size="1.08 0.73 0.27" pos="-0.25 0 1.27" type="box" contype="0" conaffinity="0" rgba="0.1 0.19 0.25 1"/>
+      <geom size="0.78 0.74 0.025" pos="-0.28 0 1.56" type="box" contype="0" conaffinity="0" rgba="0.7 0.4 0.78 1"/>
+      <geom size="0.36 0.13" pos="-1.35 -0.85 0.37" quat="0.707107 0.707107 0 0" type="cylinder" contype="0" conaffinity="0" rgba="0.045 0.055 0.07 1"/>
+      <geom size="0.36 0.13" pos="-1.35 0.85 0.37" quat="0.707107 0.707107 0 0" type="cylinder" contype="0" conaffinity="0" rgba="0.045 0.055 0.07 1"/>
+      <geom size="0.36 0.13" pos="1.35 -0.85 0.37" quat="0.707107 0.707107 0 0" type="cylinder" contype="0" conaffinity="0" rgba="0.045 0.055 0.07 1"/>
+      <geom size="0.36 0.13" pos="1.35 0.85 0.37" quat="0.707107 0.707107 0 0" type="cylinder" contype="0" conaffinity="0" rgba="0.045 0.055 0.07 1"/>
+      <geom size="0.015 0.21 0.09" pos="2.16 -0.55 0.68" type="box" contype="0" conaffinity="0" rgba="1 0.94 0.65 1"/>
+      <geom size="0.015 0.21 0.09" pos="2.16 0.55 0.68" type="box" contype="0" conaffinity="0" rgba="1 0.94 0.65 1"/>
+    </body>
+  </worldbody>
+</mujoco>

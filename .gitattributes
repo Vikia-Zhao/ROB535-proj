@@ -1,0 +1,5 @@
+# Archived calibration fingerprints include the source files' exact bytes.
+/mujoco/src/**/*.py text eol=lf
+/conformal_comparison/src/**/*.py text eol=lf
+/carla/src/**/*.py text eol=lf
+*.sh text eol=lf

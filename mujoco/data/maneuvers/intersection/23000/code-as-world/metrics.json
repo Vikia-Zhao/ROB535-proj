@@ -1,0 +1,40 @@
+{
+  "ego_model": "CoM kinematic bicycle; ideal steering; MuJoCo force constraint",
+  "kind": "intersection",
+  "seed": 23000,
+  "controller": "code-as-world",
+  "goal": true,
+  "collision": false,
+  "certificate_lost": false,
+  "simulated_seconds": 13.859999999999793,
+  "wall_seconds": 14.919059380001272,
+  "minimum_aabb_clearance_m": 2.4212353467566303,
+  "final_x": 78.05651139502952,
+  "final_y": -2.25,
+  "maximum_y": -2.25,
+  "time_stopped": 0.86,
+  "statuses": {
+    "COMMIT": 58,
+    "RETAIN": 12
+  },
+  "module_times": {
+    "decision": {
+      "calls": 70,
+      "mean_ms": 140.55582609850848,
+      "total_s": 9.838907826895593
+    },
+    "physics": {
+      "calls": 693,
+      "mean_ms": 0.13325602618065593,
+      "total_s": 0.09234642614319455
+    },
+    "render": {
+      "calls": 277,
+      "mean_ms": 17.102221112384374,
+      "total_s": 4.7373152481304714
+    }
+  },
+  "episode_score": 1.3052045478433294,
+  "q": 6.127775441745708,
+  "covered": true
+}

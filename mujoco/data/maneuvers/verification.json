@@ -1,0 +1,22 @@
+{
+  "tests": {
+    "command": "uv run --no-sync pytest -q",
+    "passed": 51
+  },
+  "lint": {
+    "command": "uv run --no-sync ruff check src tests scripts/run_maneuvers.py scripts/build_maneuver_assets.py scripts/profile_maneuvers.py",
+    "passed": true
+  },
+  "all_model_parameter_devices": [
+    "cuda:0"
+  ],
+  "model_calls_fresh": 312,
+  "source_sha256": {
+    "src/pred_safety_autdrive/maneuvers/__init__.py": "4e79f45d2c9a7503d2801a709c5a2e72796753fed46a2bd47f2b42fb7ea7204d",
+    "src/pred_safety_autdrive/maneuvers/calibration.py": "02397eeb84a2cd43965f05d3e288a9ca00af132e6d0605913982afd976d2f670",
+    "src/pred_safety_autdrive/maneuvers/control.py": "10f4057232c77878bc51971b7fb4e489cfd1bb992e59976fe73c69bfb229473a",
+    "src/pred_safety_autdrive/maneuvers/experiment.py": "daebfcf4875e186d23adf7acad6287c3603a4037c6f917b25fcbe72894847558",
+    "src/pred_safety_autdrive/maneuvers/prediction.py": "426f7a6c397edbb67711c41fc3421f1cffb6cdfd3435448456fb1c89273a1383",
+    "src/pred_safety_autdrive/maneuvers/world.py": "09de2ae5d4421cda5e4f8d7764db8d4108898cf799683a8eaf6222811cb1e911"
+  }
+}

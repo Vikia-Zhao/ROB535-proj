@@ -1,0 +1,39 @@
+{
+  "kind": "intersection",
+  "seed": 23000,
+  "controller": "constant-velocity",
+  "goal": true,
+  "collision": false,
+  "certificate_lost": false,
+  "simulated_seconds": 10.999999999999854,
+  "wall_seconds": 3.300601212991751,
+  "minimum_aabb_clearance_m": 2.5051574657009485,
+  "final_x": 78.09071139502943,
+  "final_y": -2.25,
+  "maximum_y": -2.25,
+  "time_stopped": 0.0,
+  "statuses": {
+    "COMMIT": 50,
+    "RETAIN": 5
+  },
+  "module_times": {
+    "decision": {
+      "calls": 55,
+      "mean_ms": 11.552408527032556,
+      "total_s": 0.6353824689867906
+    },
+    "physics": {
+      "calls": 550,
+      "mean_ms": 0.10104477114509791,
+      "total_s": 0.05557462412980385
+    },
+    "render": {
+      "calls": 220,
+      "mean_ms": 10.663887577538844,
+      "total_s": 2.3460552670585457
+    }
+  },
+  "episode_score": 0.7795335950780822,
+  "q": 1.2624661106891792,
+  "covered": true
+}

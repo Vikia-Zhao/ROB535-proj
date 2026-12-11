@@ -1,0 +1,56 @@
+## Earlier crosswalk: define the behavior choices {#legacy-options data-section="Appendix"}
+
+The pedestrian screenshot came from the **earlier crosswalk experiment**. It predicts a pedestrian and the lead car’s response. Current intersection, lane-change, and overtaking results use the vehicle interface explained in Method.
+
+| Choice we put in the prompt | Definition given to the VLM |
+|---|---|
+| `cross` | Pedestrian approaches the crossing or is already crossing |
+| `sidewalk` | Pedestrian walks along the sidewalk away from the crossing |
+| `clear` | Pedestrian is already beyond y = 3.7 m |
+
+**`cross` is a predefined output label.** The VLM selects it using the supplied image, measurements, and the instruction above.
+
+The next slides define every field, then show the full input and the recorded output behind that screenshot.
+
+## Earlier crosswalk: define every output field {#legacy-fields data-section="Appendix"}
+
+| Field | Intended meaning | Parser accepts |
+|---|---|---|
+| `behavior` | Pedestrian behavior from the defined choices | `cross`, `sidewalk`, `clear` |
+| `entry_delay` | Seconds until road entry, zero when already in the road | 0–8 s |
+| `walking_speed` | Predicted pedestrian speed | 0.5–2.5 m/s |
+| `lead_reaction` | Additional delay in the lead car’s yielding response | 0–2 s |
+| `lead_deceleration` | Positive magnitude of lead-car braking | 1–8 m/s² |
+| `pause_seconds` | Pause used by the delayed crossing variant | 0–4 s |
+
+The prompt specifies the choices and numeric ranges **except the 8 s upper bound on `entry_delay`**, which appears only in the parser. Numeric validation does not check whether the answer agrees with the scene.
+
+{{< include _legacy_request.qmd >}}
+
+## Earlier crosswalk: what the fixed code does {#legacy-motion data-section="Appendix"}
+
+| Predicted behavior | Pedestrian motion | Lead-car motion |
+|---|---|---|
+| `cross` | Approach, walk across, optionally pause | Brake after the calculated reaction time, then resume after clearance |
+| `sidewalk` | Continue measured velocity | Accelerate toward 7 m/s when initially below 6.5 m/s |
+| `clear` | Continue measured velocity, cap y at 5.4 m | Same lead-car rule as `sidewalk` |
+
+For `cross`, three fixed variants use extra delays **0, 0.35, 0.70 s** and walking-speed multipliers **1.10, 1.00, 0.90**. Only the third uses `pause_seconds`.
+
+Each variant produces **51 future positions for each of 3 traffic actors** over five seconds. The oncoming car continues its measured velocity.
+
+The model generates the six parameters. Our code defines these branches and motion rules.
+
+## Earlier crosswalk: a mismatch the example exposes {#legacy-limit data-section="Appendix"}
+
+The prompt defines `entry_delay` as **time until road entry**. The recorded answer says **0 s**, although the pedestrian remains outside the road.
+
+The parser accepts the number because it falls inside the allowed range. It does not check this physical inconsistency.
+
+The old rollout uses that delay before its crossing motion segment from the current measured position. This is not an exact implementation of “time until road entry.”
+
+::: {.takeaway}
+The recorded answer illustrates the interface and its limitation. It does not demonstrate a correct prediction of entry timing.
+:::
+
+The newer vehicle experiment uses target speed and speed-change delay instead. Its results and calibration remain separate from these archived crosswalk runs.

@@ -1,0 +1,136 @@
+## Three different driving maneuvers {#driving-scenarios data-section="Results"}
+
+![Intersection, lane change around a stopped car, and overtaking on a two-way road.](assets/maneuvers/overview.svg){.diagram}
+
+The road geometry, relative traffic direction, and required backup change between scenarios.
+
+::: {.notes}
+These are separate scenario generators with separate calibration. Results use three matched test seeds per family. Videos show the first test seed, 23000, chosen before evaluation. Previous crosswalk variants remain archived and are not the three scenarios shown here.
+:::
+
+## Read the cars and the uncertainty separately {#reading-simulation data-section="Results"}
+
+This is the lane-change forecast **2 seconds ahead**. Each traffic car is shown inside its occupied region.
+
+![Our planned car, the stopped car, and the passing car with its surrounding occupied region.](assets/maneuvers/occupancy-labeled.png){height=390px}
+
+**Solid car:** forecast position and physical size. **Shaded rectangle:** the area it could occupy, including prediction error and motion between forecast samples.
+
+The videos show **the actual MuJoCo scene now**, followed by separate **+1 s, +2 s, and +3 s** views. Open a video full screen to inspect its labels.
+
+::: {.notes}
+The car labels identify the same vehicles across all four panels. Every panel shares a metric scale; the intersection view is rotated consistently to fit its traffic direction, with compass labels. No center trajectory is drawn across different future times. Future shapes come from the saved forecasts and occupancy_at, never from future ground truth. These are MuJoCo replays of the original controls; every replayed state and reconstructed control agrees with the archive within 1e-9. Render-device records identify the NVIDIA GPU. Outcome counts and original inference timings have not been reevaluated or replaced.
+:::
+
+## Intersection {#recorded-run .scenario-slide data-section="Results"}
+
+Yield to northbound traffic, then cross the junction.
+
+<video controls preload="metadata" poster="assets/maneuvers/intersection-code-as-world-labeled.jpg" src="assets/maneuvers/intersection-code-as-world.mp4" aria-label="Recorded VLM Gatekeeper intersection maneuver in MuJoCo"></video>
+
+**Reached the goal in 13.86 s.** No collision or lost continuation.
+
+::: {.notes}
+Source: data/maneuvers/intersection/23000/code-as-world. These are measured outcomes for the first test seed. Wall time including recording and excluding initialization: 14.92 s. Coverage of the complete sampled episode: True. The remaining two tests are included in the following results table. The corresponding constant-velocity video is archived beside this video in slides/assets/maneuvers.
+:::
+
+## Lane change {#scenario-lane-change .scenario-slide data-section="Results"}
+
+Let the faster car pass, then merge around the stopped car.
+
+<video controls preload="metadata" poster="assets/maneuvers/lane_change-code-as-world-labeled.jpg" src="assets/maneuvers/lane_change-code-as-world.mp4" aria-label="Recorded VLM Gatekeeper lane change maneuver in MuJoCo"></video>
+
+**Reached the goal in 11.82 s.** No collision or lost continuation.
+
+::: {.notes}
+Source: data/maneuvers/lane_change/23000/code-as-world. These are measured outcomes for the first test seed. Wall time including recording and excluding initialization: 15.06 s. Coverage of the complete sampled episode: True. The remaining two tests are included in the following results table. The corresponding constant-velocity video is archived beside this video in slides/assets/maneuvers.
+:::
+
+## Overtaking {#scenario-overtaking .scenario-slide data-section="Results"}
+
+Wait for oncoming traffic, pass the slow car, and return to our lane.
+
+<video controls preload="metadata" poster="assets/maneuvers/overtaking-code-as-world-labeled.jpg" src="assets/maneuvers/overtaking-code-as-world.mp4" aria-label="Recorded VLM Gatekeeper overtaking maneuver in MuJoCo"></video>
+
+**Timed out at 24 s.** No collision or lost continuation.
+
+::: {.notes}
+Source: data/maneuvers/overtaking/23000/code-as-world. These are measured outcomes for the first test seed. Wall time including recording and excluding initialization: 33.30 s. Coverage of the complete sampled episode: True. The remaining two tests are included in the following results table. The corresponding constant-velocity video is archived beside this video in slides/assets/maneuvers.
+:::
+
+## Overtaking with the constant-velocity baseline {#overtaking-baseline .scenario-slide data-section="Results"}
+
+Same traffic, bicycle model, and Gatekeeper. This controller uses constant-velocity traffic forecasts.
+
+<video controls preload="metadata" poster="assets/maneuvers/overtaking-constant-velocity-labeled.jpg" src="assets/maneuvers/overtaking-constant-velocity.mp4" aria-label="Constant velocity Gatekeeper overtaking comparison in MuJoCo"></video>
+
+**Completed the pass and returned in 19.12 s.**
+
+::: {.notes}
+This is the same preselected first test seed, 23000, as the preceding VLM video. Both controllers use separately calibrated occupancy and the same bicycle dynamics, nominal controller, candidate prefixes, and backup contracts. The VLM run times out at 24 s before returning to its lane. Source: data/maneuvers/overtaking/23000/constant-velocity and code-as-world.
+:::
+
+## Results across all nine test episodes {#results data-section="Results"}
+
+| Controller | Goals reached | Collisions | Lost continuations | Covered episodes |
+|---|---:|---:|---:|---:|
+| VLM + Gatekeeper | **7 / 9** | 0 | 0 | 9 / 9 |
+| Constant velocity + Gatekeeper | **9 / 9** | 0 | 0 | 9 / 9 |
+| Nominal driving | **0 / 9** | 9 | — | — |
+
+Three tests per maneuver. Each calibrated predictor uses its own frozen error bounds.
+
+::: {.takeaway}
+The bicycle constraint exposes two VLM-controller timeouts. Constant velocity completes all nine tests in this constant-speed traffic setting.
+:::
+
+::: {.notes}
+Counts are computed from data/maneuvers/summary.json. A covered episode has every indexed two-dimensional actor-position error inside the calibrated region. Coverage and collision avoidance are separate measurements. Nominal driving has no certificate or conformal region. Nine tests per controller are too few to estimate a safety rate reliably. The comparison uses equal training/calibration/test counts for the two predictors.
+:::
+
+## Two runs keep a backup but miss the goal {#bicycle-failures data-section="Results"}
+
+### Lane change, test 23002
+
+The car stops close to the blockage. The available forward-only candidates cannot finish a safe merge from that stopped position.
+
+### Overtaking, test 23000
+
+The car enters the opposing lane and advances past the slow car, but has not returned when the **24 s** episode ends.
+
+**Neither run collides or loses its checked continuation. A valid backup does not guarantee progress toward the goal.**
+
+::: {.notes}
+Measured final states: lane change x=28.52 m, y=-2.19 m, stopped behind the blockage, with TERMINAL decisions at the end. Overtaking x=86.54 m, y=2.35 m, with a retained/committed return-and-cruise backup. These failures refer to the available finite candidate search and episode deadline. They do not prove that no feasible trajectory exists. The same matched traffic is completed by the constant-velocity baseline. Test cases were not used to retune the final bicycle controller. Source: data/maneuvers/summary.json and corresponding trajectories/decisions.
+:::
+
+## Recorded paths differ across the maneuvers {#scenario-comparison data-section="Results"}
+
+![Actual first-test ego trajectories in each road family.](assets/maneuvers/paths.svg){.diagram}
+
+**Teal:** VLM + Gatekeeper. **Gray:** constant velocity + Gatekeeper. **Red:** nominal driving; × marks collision.
+
+::: {.source}
+Measured x–y paths for seed 23000. Lateral spacing is enlarged to make lane changes visible; this is not an equal-scale map.
+:::
+
+::: {.notes}
+Source: the three controllers’ trajectory.csv files under data/maneuvers/*/23000. Intersection motion remains in the original lane. The lane-change route ends in the adjacent lane. The constant-velocity overtaking run returns to the original lane; the VLM run remains in the opposing lane when its time limit expires. Each trace ends on arrival, collision, or timeout. Overlapping traces may obscure one another; the outcome table includes every run.
+:::
+
+## VLM inference still blocks real-time control {#compute-time data-section="Results"}
+
+**Fresh VLM generation:** 4.13 s per call on average, across 36 GPU calls in test episodes.
+
+The control loop requests a decision every **0.2 simulated seconds**. Model events refresh every **8 simulated seconds**.
+
+Simulation pauses while the VLM runs. The videos show simulation time.
+
+::: {.takeaway}
+A deployment would need asynchronous prediction and safety checks that account for the age of each forecast.
+:::
+
+::: {.notes}
+Source: data/maneuvers/model-cache/*.json. Generation timing includes prompt processing, GPU generation and synchronized completion; camera rendering occurs before this timer. Mean is 4.126414 s, maximum 4.947626 s. These are unique fresh generations during control and complete-grid coverage scoring for the nine bicycle test episodes. Historical training/calibration generation times and repeated cache reads are excluded. The traffic-only calibration is unchanged because the actor observations do not depend on the ego dynamics. Peak allocated memory: 5.245 GB. Device: NVIDIA GeForce RTX 4060 Laptop GPU. Native MuJoCo physics runs on CPU. Initialization is excluded from runtime metrics. No worst-case latency claim is made.
+:::
+

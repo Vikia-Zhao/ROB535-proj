@@ -1,0 +1,10 @@
+{
+  "kind": "intersection",
+  "controller": "constant-velocity",
+  "seed": 23000,
+  "frames": 220,
+  "source": "data/maneuvers/intersection/23000/constant-velocity",
+  "max_state_error": 0.0,
+  "final_replayed_time": 10.999999999999854,
+  "mode": "Archived control replay in MuJoCo; no new VLM inference or outcome evaluation"
+}

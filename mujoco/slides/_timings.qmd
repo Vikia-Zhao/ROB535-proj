@@ -1,0 +1,141 @@
+## We timed one complete run, including real GPU inference
+
+- We measured the seed-7 crossing run while recording its video.
+- **Fresh cache** means no saved model answers were available. Every scheduled model update ran on the GPU.
+- Timers measured real elapsed time and waited for GPU generation to finish before stopping.
+- Hardware: **NVIDIA GeForce RTX 4060 Laptop GPU**, with four PyTorch CPU threads.
+- Work measured: **6 model updates**, **101 driving decisions**, and **1003 physics steps**.
+
+These are measurements from one run. Six model calls are too few to establish a reliable worst-case latency.
+
+::: {.notes}
+Source: scripts/profile_pipeline.py and outputs/profile/timings.json. Timers wrap the existing methods without changing the frozen predictor source. Exclusive timing subtracts only measured child methods; it still includes uninstrumented operations. GPU image encoding, prompt prefill and autoregressive decoding are included together in generation. A fresh disk-cache directory prevents response replay from being counted as model inference.
+:::
+
+## How to read the timing tables
+
+- **Times run:** how many times that operation executed during this episode.
+- **Mean:** average duration of one call. **Max:** the slowest observed call.
+- **p95:** a summary of slower calls. For 100 calls, roughly 95 take no longer than this value. It is not a guaranteed time limit.
+- **ms:** milliseconds. **1,000 ms = 1 second.**
+- A row marked **includes substeps** already contains the time of work performed inside it. Adding it to those substeps would count time twice.
+
+For example, the complete model update includes image preparation, generation, and response parsing.
+
+::: {.notes}
+The code records nested inclusive and exclusive timers. Displayed tables use inclusive time: elapsed time from entering to leaving each function, including measured child calls. The raw JSON also gives exclusive time, calculated by subtracting measured child calls, and includes median and total durations. Uninstrumented work remains in exclusive time. p95 uses numpy.quantile(samples, 0.95), with interpolation. Source: scripts/profile_pipeline.py.
+:::
+
+## Time to turn an observation into the model's JSON answer {.timing-detail}
+
+| Measured work | Times run | Mean ms | p95 ms | Max ms |
+|---|---|---|---|---|
+| Render the input image | 6 | 1.593 | 3.306 | 3.918 |
+| Prepare image and prompt for the model | 6 | 18.619 | 58.205 | 74.854 |
+| Generate the answer on the GPU | 6 | 4076.991 | 4351.012 | 4427.994 |
+| Convert generated tokens to text | 6 | 0.188 | 0.470 | 0.585 |
+| Read JSON and check allowed values | 6 | 0.065 | 0.080 | 0.084 |
+| Complete model update (includes substeps) | 6 | 4125.238 | 4442.271 | 4536.747 |
+
+GPU generation includes image encoding, processing the prompt, and generating answer tokens. Those internal stages were not timed separately.
+
+::: {.notes}
+All values are per call in milliseconds. The semantic-update parent also includes prompt/cache handling, tensor transfers and saving the request. Source: outputs/profile/timings.json.
+:::
+
+## Time to predict traffic and check an ego plan {.timing-detail}
+
+| Measured work | Times run | Mean ms | p95 ms | Max ms |
+|---|---|---|---|---|
+| Measure current actor positions/history | 101 | 0.217 | 0.354 | 0.441 |
+| Reuse JSON and reduce its entry delay | 95 | 0.011 | 0.016 | 0.021 |
+| Compute 3 traffic futures, mean and spread | 101 | 0.208 | 0.350 | 0.434 |
+| Add calibrated error and physical size | 101 | 0.071 | 0.107 | 0.120 |
+| Compute one possible ego trajectory | 798 | 0.427 | 0.920 | 1.345 |
+| Check separation and the final stopped state | 831 | 0.137 | 0.223 | 6.594 |
+| Recheck previous plan (includes substeps) | 33 | 0.232 | 0.292 | 0.372 |
+
+One driving decision may try several ego trajectories, so some operations run more than 101 times.
+
+::: {.notes}
+Candidates and verification run multiple times in one decision; their call counts therefore exceed the number of decisions. Retention includes its verification child. Calibration threshold fitting is an offline procedure, not repeated at each online decision. Source: outputs/profile/timings.json.
+:::
+
+## Time to advance MuJoCo and record the video {.timing-detail}
+
+| Measured work | Times run | Mean ms | p95 ms | Max ms |
+|---|---|---|---|---|
+| Advance ego physics in MuJoCo | 1003 | 0.019 | 0.038 | 0.060 |
+| Move actors and ego (includes physics) | 1003 | 0.119 | 0.195 | 0.458 |
+| Measure ego-to-actor separation | 1003 | 0.088 | 0.139 | 0.379 |
+| Check MuJoCo contacts for collision | 1003 | 0.107 | 0.161 | 0.249 |
+| Render an image and copy it from the GPU | 407 | 1.418 | 2.069 | 2.996 |
+| Save an annotated frame (includes render) | 401 | 11.298 | 13.112 | 144.303 |
+
+Physics advances every 0.02 simulated seconds. Video frames are saved every 0.05 simulated seconds.
+
+::: {.notes}
+OpenGL rows combine observation-camera images and recording frames. Video-frame time also includes overlay geometry, PIL drawing, frame encoding pipe writes and snapshot saving. Video finalization is a one-time close operation, listed in raw timings. Physics runs at 50 Hz; frames are recorded at 20 Hz. Source: outputs/profile/timings.json.
+:::
+
+## A 20-second drive took about 30 seconds to compute
+
+- **Simulation time: 20.06 s.** Time experienced by the cars and pedestrian in MuJoCo.
+- **Wall time: 30.22 s.** Real elapsed time to compute and record the episode, excluding setup.
+- Each model update takes **4.13 s on average**. The simulator pauses while waiting for it.
+- Driving decisions average **249.9 ms**, including occasional model calls. The slowest takes **4.55 s**.
+- Decision work excluding model inference and answer reuse averages **4.84 ms**.
+
+The requested decision interval is 0.2 simulated seconds. Blocking for model inference prevents real-time operation.
+
+::: {.notes}
+The fast-control average is computed from total decision time minus semantic-update and semantic-reuse totals, divided by decision count. It is not a measured p95. Wall time also includes rendering and simulator bookkeeping. Using the response cache changes subsequent wall times and must not be reported as fresh model performance.
+:::
+
+## The model and renderer use the GPU
+
+| Measurement | Observed value |
+|---|---:|
+| Initialize predictor, including imports and model | 14.53 s |
+| Model construction within that initialization | 11.63 s |
+| Load the saved calibration | 13.29 ms |
+| Create the MuJoCo world | 13.40 ms |
+| Initialize video rendering and encoding | 74.73 ms |
+| Peak GPU memory allocated to PyTorch tensors | 5.245 GB |
+
+All model parameters reside on **cuda:0**, the NVIDIA GPU. OpenGL also reports the **RTX 4060 Laptop GPU** for rendering. MuJoCo physics runs on the CPU.
+
+::: {.notes}
+Setup is one warm-filesystem measurement, not a cold-disk or download benchmark. Peak memory is torch.cuda.max_memory_allocated, not total device usage or reserved memory. Model proof: outputs/model-probe/gpu-model-verification.json; rendering proof: outputs/render-verification.json. MuJoCo 3.8.1; NVIDIA driver 560.28.03; Torch 2.9.0; Transformers 5.11.0; bitsandbytes 0.50.2. Full raw timings include exclusive mean/median/p95/max/total and video finalization.
+:::
+
+## Reusing saved model answers makes calibration much faster
+
+This measurement loads previously generated JSON answers from disk. It still recomputes trajectories, errors, scales, and q.
+
+| Work measured with saved model answers | Cost |
+|---|---:|
+| Full fit using 8 training and 19 calibration episodes | 1.176 s |
+| Compute prediction errors for one complete episode | 43.261 ms mean |
+| Find the largest scaled error in one calibration episode | 0.260 ms mean |
+| Select the ranked score that becomes q | 0.354 ms |
+
+**0 new model calls** occurred during this measurement. These are timings for replay with saved answers.
+
+
+::: {.notes}
+Source: scripts/profile_calibration.py and outputs/profile/calibration-timings.json. Model is already loaded. All 27 episodes contain 111 numerical forecasts, for 2,997 total. Cached replay still runs observations, numerical hypotheses, training normalization, scores and quantile. Its q and scale arrays are checked against the saved calibration. The complete-fit time also includes array construction, normalization and metadata/source hashing.
+:::
+
+## Calibration with new model answers would take longer
+
+- Each of the **27 episodes** requests six model updates.
+- Starting without saved answers therefore requires **162 GPU model updates**.
+- At the measured mean of **4.13 s per update**, those calls would take approximately **11.1 minutes**.
+- Loading the model and computing the remaining calibration steps add to that time.
+
+**This is an estimate.** We measured the saved-answer replay on the previous slide and the six fresh model updates in the recorded run.
+
+::: {.notes}
+Source: scripts/profile_calibration.py and outputs/profile/calibration-timings.json. The fresh estimate scales a six-call online mean, so output lengths and hardware load can change actual cost.
+:::

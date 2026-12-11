@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1450 420"><defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7Z" fill="#007c91"/></marker></defs><g font-family="Arial, Helvetica, sans-serif">
+<text x="230" y="36" fill="#00274c" font-size="30" text-anchor="middle" font-weight="700">Intersection</text>
+<text x="230" y="78" fill="#00274c" font-size="22" text-anchor="middle" font-weight="400">Yield to crossing traffic</text>
+<rect x="20" y="145" width="425" height="150" fill="#e3e9ed"/>
+<path d="M20,220 h425" stroke="white" stroke-width="3" stroke-dasharray="15 10"/>
+<rect x="245" y="105" width="85" height="235" fill="#e3e9ed"/>
+<rect x="294" y="295" width="20" height="42" rx="3" fill="#df9b32"/>
+<path d="M304,290 v-115" stroke="#df9b32" stroke-width="4"/>
+<text x="230" y="385" fill="#00274c" font-size="22" text-anchor="middle" font-weight="400">Stop outside the junction</text>
+<rect x="55" y="248" width="44" height="24" rx="3" fill="#007c91"/>
+<path d="M80,260 H230" fill="none" stroke="#007c91" stroke-width="4" marker-end="url(#arr)"/>
+<text x="715" y="36" fill="#00274c" font-size="30" text-anchor="middle" font-weight="700">Lane change</text>
+<text x="715" y="78" fill="#00274c" font-size="22" text-anchor="middle" font-weight="400">Merge after a faster car passes</text>
+<rect x="505" y="145" width="425" height="150" fill="#e3e9ed"/>
+<path d="M505,220 h425" stroke="white" stroke-width="3" stroke-dasharray="15 10"/>
+<rect x="735" y="245" width="47" height="25" rx="3" fill="#df9b32"/>
+<rect x="525" y="170" width="47" height="25" rx="3" fill="#a072b1"/>
+<text x="715" y="385" fill="#00274c" font-size="22" text-anchor="middle" font-weight="400">A rear vehicle makes merging unsafe</text>
+<rect x="540" y="248" width="44" height="24" rx="3" fill="#007c91"/>
+<path d="M575,260 H630 C690,260 645,182 710,182 H885" fill="none" stroke="#007c91" stroke-width="4" marker-end="url(#arr)"/>
+<text x="1200" y="36" fill="#00274c" font-size="30" text-anchor="middle" font-weight="700">Overtaking</text>
+<text x="1200" y="78" fill="#00274c" font-size="22" text-anchor="middle" font-weight="400">Pass, then return to our lane</text>
+<rect x="990" y="145" width="425" height="150" fill="#e3e9ed"/>
+<path d="M990,220 h425" stroke="white" stroke-width="3" stroke-dasharray="15 10"/>
+<rect x="1205" y="245" width="47" height="25" rx="3" fill="#df9b32"/>
+<rect x="1355" y="170" width="47" height="25" rx="3" fill="#a072b1"/>
+<path d="M1345,182 h-45" stroke="#a072b1" stroke-width="4"/>
+<text x="1200" y="385" fill="#00274c" font-size="22" text-anchor="middle" font-weight="400">Oncoming traffic limits passing time</text>
+<rect x="1025" y="248" width="44" height="24" rx="3" fill="#007c91"/>
+<path d="M1040,260 C1125,260 1080,182 1160,182 H1255 C1335,182 1290,260 1375,260" fill="none" stroke="#007c91" stroke-width="4" marker-end="url(#arr)"/>
+</g></svg>

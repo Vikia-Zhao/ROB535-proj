@@ -1,0 +1,233 @@
+## Define the VLM’s choices first {#vlm-input-output data-section="Method"}
+
+The current experiment predicts **two other cars**. We define the allowed labels in the prompt and parser.
+
+| Output choice | Meaning given to the VLM | How the motion code uses it |
+|---|---|---|
+| `continue` | Estimate continued speed from the measurements | Move toward the returned target speed after the returned delay |
+| `brake` | Predict a slower speed | Use the same rollout, but cap its target at the currently measured speed |
+
+**These labels describe traffic forecasts. Gatekeeper separately chooses our car’s control.**
+
+The code permits `continue` with a lower target speed, so that label can also produce deceleration. There is no separate braking classifier or rule that decides the label.
+
+::: {.source}
+The earlier pedestrian choices `cross`, `sidewalk`, and `clear` belong to a different interface. [Their definitions and complete request](#legacy-options).
+:::
+
+## Every returned field has a defined meaning {#vlm-fields data-section="Method"}
+
+| Field, for each car | Meaning | Accepted values |
+|---|---|---|
+| `action` | Predicted continuation or slowing | `continue` or `brake` |
+| `target_speed` | Speed the motion forecast moves toward | 0 to that car’s known bound, in m/s |
+| `delay` | Time before the forecast begins changing speed | 0–4 s from the current observation |
+
+### Known speed bounds supplied in the request
+
+- **Intersection:** 9 m/s for each northbound car.
+- **Lane change:** 0 m/s for the stopped car, 12 m/s for the approaching car.
+- **Overtaking:** 3.5 m/s for the slow car, 10 m/s for the oncoming car.
+
+The output contains **two records in the supplied actor order**. The parser checks exact fields, finite numbers, and these bounds.
+
+## One model request contains an image and text {#vlm-request data-section="Method"}
+
+:::: {.columns}
+::: {.column width="49%"}
+![The actual image supplied with the intersection request at eight seconds](assets/maneuvers/model-input.png){width=100%}
+
+Recorded request: **intersection, episode 23000, time 8 s**. The camera omits our controlled car.
+:::
+::: {.column width="47%"}
+### One user message, in this order
+
+1. This **640 × 384 image**, rendered from current measured traffic positions.
+2. The **instruction text**, including allowed choices and an example answer.
+3. The **scenario description and numerical measurements**, including all recent positions.
+
+The next two slides show the complete application-supplied text. The checkpoint’s processor converts this message into image and text tokens.
+:::
+::::
+
+::: {.takeaway}
+Simulator measurements supply positions and velocities, including actors outside the image. No future positions or hidden intent labels enter this request.
+:::
+
+{{< include _vlm_request.qmd >}}
+
+## The model used in these runs {#model-checkpoint data-section="Method"}
+
+**Checkpoint:** [MirroS-Lab/Code-as-World-VL-4B](https://huggingface.co/MirroS-Lab/Code-as-World-VL-4B), based on **Qwen3.5-4B**.
+
+We load its pretrained weights locally with 4-bit NF4 quantization. The **36 fresh test requests** record this checkpoint and the **NVIDIA RTX 4060 Laptop GPU**.
+
+### What we use it for
+
+Read the current scene image and measured history. Return each traffic car’s **action, target speed, and delay**.
+
+### What our own code does
+
+Generate the motion forecasts, construct calibrated occupancy, and run Gatekeeper. **We do not generate or execute model-written Python.**
+
+::: {.takeaway}
+This experiment uses the Code-as-World model as a traffic predictor. It does not reproduce the paper’s full program-generation method.
+:::
+
+::: {.source}
+Pinned checkpoint revision: `e40376ec0273abfee74132b7593ed6e39e650f3a`. Sources: model card, checkpoint provenance, and recorded inference responses.
+:::
+
+## How does the VLM choose an answer? {#vlm-choice data-section="Method"}
+
+The frozen **Code-as-World-VL-4B** model generates text conditioned on the image and the complete prompt. We do not train it on these driving episodes.
+
+1. The prompt tells it what each label means and provides the traffic situation.
+2. Measured speeds and recent positions supply evidence for the next speed change.
+3. Greedy text generation produces an answer. Our parser checks it afterward.
+
+### What we can establish from the recorded runs
+
+All **72 actor records in 36 fresh test requests** returned `continue`. The prompt’s example also uses `continue` for both cars.
+
+These constant-speed traffic tests do **not establish an ability to anticipate braking**. We have not measured how much the image or the example answer affects the prediction.
+
+::: {.source}
+No constrained JSON decoding or task-specific action threshold. Source: recorded test responses and maneuvers/prediction.py.
+:::
+
+## Convert each answer into three motion forecasts {#traffic-prediction data-section="Method"}
+
+Start from each car’s current measured position and its velocity along the known route.
+
+| Fixed variant | Target-speed multiplier | Extra delay | In this recorded answer |
+|---|---:|---:|---|
+| 1 | 0.95 | 0 s | 7.41 m/s after 0 s |
+| 2 | 1.00 | 0.2 s | 7.80 m/s after 0.2 s |
+| 3 | 1.05 | 0.4 s | 8.19 m/s after 0.4 s |
+
+Each forecast stays on the route direction. After its delay, speed approaches the target with acceleration between **−3 and +2 m/s²**, without overshoot or reverse motion.
+
+**Output:** three position sequences per car, each with 41 points from now to eight seconds ahead, at 0.2 s intervals.
+
+::: {.takeaway}
+We wrote these variants and motion rules. The VLM supplies the target speeds and delays. The variants have no learned probabilities.
+:::
+
+## Reuse the answer, update the positions {#forecast-refresh data-section="Method"}
+
+### Every 8 simulated seconds
+
+Ask the VLM for new traffic predictions. Simulation time pauses during inference.
+
+### Every 0.2 simulated seconds
+
+Start all numerical forecasts from **newly measured positions and velocities**. Subtract elapsed time from the model’s delay, with a minimum of zero, then add each variant’s extra delay.
+
+For example, a model delay of **1 s** becomes **0.8 s** at the next update. Target speed and action stay unchanged until the next VLM call.
+
+### Repeated demonstrations
+
+An identical request can reuse a saved model response. Reported generation timings use fresh requests.
+
+## Occupancy: space a car could occupy at a future time {#prediction-regions data-section="Method"}
+
+An **occupancy region** includes uncertainty in the car’s center and the physical size of its body.
+
+![Four stages of the recorded following-car occupancy calculation, on one common position scale](assets/maneuvers/occupancy-build.svg){.diagram}
+
+This recorded example forecasts at **8 s** and checks the following car **2 s ahead**. The next slides explain each enlargement and the route restriction.
+
+::: {.source}
+The bars show the northward coordinate. The full calculation uses two-dimensional rectangles. These are possible occupied sets, without occupancy probabilities.
+:::
+
+## First, calculate the center and forecast spread {#occupancy-centers data-section="Method"}
+
+At absolute time **10 s**, the three forecasts put the following car’s center at:
+
+| Variant | Eastward position x (m) | Northward position y (m) |
+|---|---:|---:|
+| 1 | 37.2650 | 19.5385 |
+| 2 | 37.2650 | 20.2785 |
+| 3 | 37.2650 | 20.8625 |
+
+**Mean center** $\mu$: average the three positions, giving **(37.2650, 20.2265) m**.
+
+**Spread** $s$: the largest absolute difference from that mean, separately for x and y, giving **(0, 0.6880) m**.
+
+The variants can all be wrong together. Conformal calibration adds an error allowance based on separate episodes.
+
+## Fit the error allowance before the test run {#occupancy-calibration data-section="Method"}
+
+### Training: set the coordinate scales
+
+For each future offset and actor, take the largest absolute forecast error across **4 training episodes and all issue times**, separately for x and y. Apply a 0.1 m minimum. These scales $\sigma_x,\sigma_y$ are measured in meters.
+
+### Calibration: set one multiplier for the whole episode
+
+At every issue time, future offset, and actor, calculate
+
+$$e=\sqrt{((p_x-\mu_x)/\sigma_x)^2+((p_y-\mu_y)/\sigma_y)^2}.$$
+
+$p$ is the later observed true position. The **largest $e$ in an episode** is its score. At 95% target coverage with 19 calibration episodes, $q$ is the largest of their 19 scores.
+
+For this intersection predictor: **$q=6.1278$**, dimensionless. At the example’s offset and actor: **$\sigma=(0.1000,\ 0.1972)$ m**. Freeze both before testing.
+
+## Bound the center, then apply known motion limits {#occupancy-route data-section="Method"}
+
+### Add the spread and calibrated error
+
+For each coordinate, use **mean ± (spread + $q\sigma$)**. In the example:
+
+$$x\in[36.6522,\ 37.8777],\qquad y\in[18.3299,\ 22.1231]\ \text{m}.$$
+
+The rectangle encloses the calibrated error ellipse and adds the variants’ spread.
+
+### Intersect with the known route and speed bound
+
+This car travels north on **x = 37.25 m**, never reverses, and cannot exceed **9 m/s**. Keep only center positions consistent with these assumptions and the initial center interval.
+
+Here, x reduces to **37.25 m** and the y interval stays **[18.3299, 22.1231] m**. An empty intersection rejects the new forecast.
+
+::: {.takeaway}
+This restriction relies on the fixed-route traffic model. It would need revision for traffic that can turn or change lanes.
+:::
+
+## Add the physical car and motion between times {#occupancy-body data-section="Method"}
+
+### Add the body at each prediction time
+
+The northbound car extends **0.86 m in x** and **2.15 m in y** from its center. Its occupied rectangle at 10 s becomes:
+
+$$x\in[36.39,\ 38.11],\qquad y\in[16.1799,\ 24.2731]\ \text{m}.$$
+
+### Cover the interval from 10.0 to 10.2 s
+
+Take the bounding rectangle of the occupied regions at **both endpoints**, then pad along the route by half a prediction step at the speed bound:
+
+$$\tfrac12(0.2\ \mathrm{s})(9\ \mathrm{m/s})=0.9\ \mathrm{m}.$$
+
+The next endpoint’s y interval is **[17.5803, 25.9927] m**. Gatekeeper therefore uses:
+
+$$\boxed{x\in[36.39,\ 38.11],\qquad y\in[15.2799,\ 26.8927]\ \text{m}.}$$
+
+## Compare both cars at the same future time {#occupancy-check data-section="Method"}
+
+For **every interval along a candidate’s nominal and backup motion**:
+
+1. Build our car’s rectangle from its predicted position and heading. Add the tracking margin and cover its movement between physics steps.
+2. Retrieve each traffic car’s occupied rectangle for the **same absolute time interval**.
+3. Require the rectangles to be separated in at least one coordinate. Also check road containment.
+
+Repeat through the whole horizon, then check that the terminal state belongs to the backup set.
+
+::: {.takeaway}
+An overlap rejects this candidate. It means the check cannot certify separation, even if the cars’ mean predicted paths do not collide.
+:::
+
+During reuse of a saved plan, its forecast keeps the **original issue time**. The code rejects occupancy requests beyond that forecast’s horizon.
+
+::: {.source}
+Numerical example reconstructed exactly from the saved commitment. Displayed values round to 4 decimals. Source: maneuvers/calibration.py, control.py, and data/maneuvers/vlm-example/occupancy.json.
+:::

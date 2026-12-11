@@ -1,0 +1,102 @@
+{
+  "raw": "<think>\n\n</think>\n\n```json\n[\n  {\n    \"action\": \"continue\",\n    \"target_speed\": 0.0,\n    \"delay\": 0.0\n  },\n  {\n    \"action\": \"continue\",\n    \"target_speed\": 10.2193,\n    \"delay\": 0.0\n  }\n]\n```",
+  "observation": {
+    "time": 8.0,
+    "actors": [
+      "stopped_car",
+      "approaching_car"
+    ],
+    "route_directions": [
+      [
+        1.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0
+      ]
+    ],
+    "speed_bounds": [
+      0.0,
+      12.0
+    ],
+    "positions_xy": [
+      [
+        33.4088,
+        -2.2462
+      ],
+      [
+        62.2676,
+        2.261
+      ]
+    ],
+    "velocities_xy": [
+      [
+        0.0535,
+        -0.0325
+      ],
+      [
+        10.2193,
+        -0.009
+      ]
+    ],
+    "history_times": [
+      7.6,
+      7.8,
+      8.0
+    ],
+    "history_positions_xy": [
+      [
+        [
+          33.3874,
+          -2.2332
+        ],
+        [
+          58.1799,
+          2.2646
+        ]
+      ],
+      [
+        [
+          33.3852,
+          -2.2395
+        ],
+        [
+          60.218,
+          2.2626
+        ]
+      ],
+      [
+        [
+          33.4088,
+          -2.2462
+        ],
+        [
+          62.2676,
+          2.261
+        ]
+      ]
+    ]
+  },
+  "descriptor": {
+    "backend": "code-as-world",
+    "model_id": "MirroS-Lab/Code-as-World-VL-4B",
+    "revision": "e40376ec0273abfee74132b7593ed6e39e650f3a",
+    "quantization": "bitsandbytes-nf4-double-bfloat16",
+    "update_seconds": 8.0,
+    "max_new_tokens": 180,
+    "prompt_sha256": "1496fdc01a6f85477a2cf71533081af26e72d2bfb9c7d6ae1ecf79ee46e041f9",
+    "input": "current traffic-camera image and past noisy tracks; ego removed",
+    "versions": {
+      "torch": "2.9.0",
+      "transformers": "5.11.0",
+      "bitsandbytes": "0.50.2",
+      "mujoco": "3.8.1"
+    },
+    "implementation_sha256": "e55c707ba8d3d0480422a1bba526625b97331049a2c0e57bb47d6ed33c88e49d",
+    "kind": "lane_change"
+  },
+  "latency_s": 4.0674763879942475,
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "peak_allocated_gb": 5.245377536
+}

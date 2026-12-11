@@ -1,0 +1,27 @@
+{
+ "seed": 10003,
+ "controller": "gatekeeper",
+ "predictor": "semantic",
+ "collision": false,
+ "collision_sensor": false,
+ "collision_box_overlap": false,
+ "sensor_events": [],
+ "goal_reached": true,
+ "certificate_lost": false,
+ "min_clearance_m": 1.4985167880747525,
+ "time_to_goal": 23.55,
+ "final_x_m": 95.32709935176888,
+ "statuses": {
+  "COMMIT": 79,
+  "RETAIN_BACKUP": 38,
+  "CERTIFIED_BRAKE": 1
+ },
+ "labels": [
+  "proceed",
+  "yield",
+  "pause",
+  "along"
+ ],
+ "wall_time_s": 23.372478008270264,
+ "ego_mode": "physics"
+}

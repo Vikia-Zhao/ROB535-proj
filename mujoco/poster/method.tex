@@ -1,0 +1,95 @@
+\documentclass{article}
+\usepackage[paperwidth=2276bp,paperheight=900bp,margin=0bp]{geometry}
+\def\standardlatexfonts{}
+\input{panel_style.tex}
+% Larger headings in the method only; body text uses the shared 38.4 bp style.
+\renewcommand{\titlefont}{\fontsize{48bp}{56bp}\selectfont\bfseries}
+% Top-view car: front faces right. Method graphics are schematic.
+\newcommand{\car}[3]{\begin{scope}[shift={(#1,#2)}]
+ \filldraw[fill=#3,draw=navy,line width=1.5bp] (0,0) rectangle (82,36);
+ \filldraw[fill=white,draw=navy,line width=1bp] (56,5) rectangle (66,31);
+ \foreach \x in {12,61}{\fill[ink] (\x,-4) rectangle +(12,5);\fill[ink] (\x,35) rectangle +(12,5);}
+\end{scope}}
+\begin{document}
+\null
+\begin{tikzpicture}[remember picture,overlay]
+\begin{scope}[shift={(current page.north west)},x=1bp,y=-1bp]
+% One five-stage row, with 69 bp gutters and no redundant output-box row.
+% Stage descriptions carry the inputs and outputs; the loop names the command.
+\foreach \x in {400,869,1338,1807}{
+ \draw[->,navy,line width=2bp] (\x+18,180) -- (\x+51,180);
+}
+
+\node[title] at (12,8) {1. Observe};
+\node[anchor=north west] at (68,90) {\includegraphics[width=264bp]{assets/vlm-input-lane-change.png}};
+\node[prose] at (12,294) {Image + positions,\\velocities + history;\\routes + speed bounds.};
+
+\begin{scope}[shift={(469,0)}]
+\node[title] at (12,8) {2. Predict};
+\node[anchor=north] at (200,90) {Code-as-World VLM [4]};
+\filldraw[fill=blue!4,draw=blue!30,line width=1.2bp] (12,144) rectangle (388,258);
+\node[anchor=north] at (200,160) {continue / brake};
+\node[anchor=north] at (200,210) {target\_speed + delay};
+\node[prose] at (12,294) {VLM predicts each\\traffic car's next\\speed change.};
+\end{scope}
+
+\begin{scope}[shift={(938,0)}]
+\node[title] at (12,8) {3. Forecast};
+\node[anchor=north] at (200,90) {At one future time};
+\node[anchor=north] at (62,147) {Now};
+\node[anchor=north] at (280,147) {Possible centers};
+\car{20}{212}{blue!25}
+\draw[->,blue,line width=2bp] (118,230) -- (205,230);
+\foreach \x in {240,280,320}{\fill[blue] (\x,230) circle (5bp);}
+\node[prose] at (12,294) {Vary speed and delay;\\forecast car centers\\and their spread.};
+\end{scope}
+
+\begin{scope}[shift={(1407,0)}]
+\node[title] at (12,8) {4. Occupancy};
+\filldraw[fill=purple!23,draw=purple,line width=2bp] (38,90) rectangle (362,192);
+\draw[purple,dashed,line width=2bp] (79,106) rectangle (321,176);
+\car{159}{123}{purple!50}
+\node[anchor=north] at (200,219) {Dashed: center region};
+\node[prose] at (12,294) {Apply conformal margin\\and route/speed bounds;\\add the car footprint.};
+\end{scope}
+
+\begin{scope}[shift={(1876,0)}]
+\node[title] at (12,8) {5. Gatekeeper};
+\filldraw[fill=blue!4,draw=blue!30,line width=1.2bp] (12,90) rectangle (388,151);
+\node[anchor=north] at (200,104) {Nominal $\to$ backup};
+\draw[->,navy,line width=2bp] (200,159) -- (200,193);
+\filldraw[fill=green!8,draw=green!50,line width=1.2bp] (12,201) rectangle (388,258);
+\node[anchor=north] at (200,213) {Check and commit};
+\node[prose] at (12,294) {Test bicycle candidates:\\limits, occupancy, and\\entry into backup $\mathcal B$.};
+\end{scope}
+
+\draw[->,navy,line width=2bp] (2076,448) -- (2076,474) -- (200,474) -- (200,448);
+\node[anchor=north,fill=white,inner sep=10bp] at (1138,446) {Execute the first acceleration and steering commands; observe again.};
+
+% The example is separated from the loop by a clear vertical gap. Its 90 bp
+% gutters place arrows beside the content, away from all four headings.
+\node[title] at (0,550) {Possible choices};
+\node[prose] at (0,625) {Prompt choices match\\the motion model:};
+\node[prose] at (0,735) {continue: observed motion;\\brake: slow down or stop.};
+
+% Deliberately illustrative, not a recorded VLM query or measured result.
+\begin{scope}[shift={(570,0)}]
+\node[title] at (0,550) {Example prompt};
+\node[prose] at (0,625) {Car at 8 m/s nears stopped\\traffic. Predict continue/brake,\\target speed (m/s) and delay\\before the speed change (s).};
+\end{scope}
+\begin{scope}[shift={(1140,0)}]
+\node[title] at (0,550) {JSON response};
+\filldraw[fill=blue!4,draw=blue!30,line width=1bp] (0,608) rectangle (480,791);
+\node[prose] at (18,625) {\texttt{\{"action": "brake",}\\\texttt{\phantom{\{}\detokenize{"target_speed": 2,}}\\\texttt{\phantom{\{}"delay": 1\}}};
+\end{scope}
+\begin{scope}[shift={(1710,0)}]
+\node[title] at (0,550) {Motion model};
+\node[prose] at (0,625) {Hold 8 m/s for 1 s; then brake\\toward 2 m/s at a bounded rate.};
+\node[prose] at (0,742) {Route travel: $\Delta s=\bar v\,\Delta t.$};
+\node[prose] at (0,800) {$\bar v$: mean speed; $\Delta t$: time step.};
+\end{scope}
+\foreach \x in {480,1050,1620}{\draw[->,navy,line width=2bp] (\x+18,702) -- (\x+72,702);}
+\node[prose] at (0,858) {Assumptions: known routes and speed bounds; no new cars. Backup safety requires these bounds to remain valid.};
+\end{scope}
+\end{tikzpicture}
+\end{document}

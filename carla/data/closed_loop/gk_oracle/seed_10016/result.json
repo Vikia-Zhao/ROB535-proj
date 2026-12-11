@@ -1,0 +1,29 @@
+{
+ "seed": 10016,
+ "controller": "gatekeeper",
+ "predictor": "oracle",
+ "collision": false,
+ "collision_sensor": false,
+ "collision_box_overlap": false,
+ "sensor_events": [],
+ "goal_reached": true,
+ "certificate_lost": false,
+ "min_clearance_m": 1.498586155457918,
+ "time_to_goal": 28.150000000000002,
+ "final_x_m": 95.36219313053691,
+ "statuses": {
+  "COMMIT": 80,
+  "RETAIN_BACKUP": 44,
+  "HOLD_TERMINAL": 17
+ },
+ "labels": [
+  "proceed",
+  "proceed",
+  "sidewalk",
+  "along",
+  "along",
+  "along"
+ ],
+ "wall_time_s": 27.433788299560547,
+ "ego_mode": "physics"
+}

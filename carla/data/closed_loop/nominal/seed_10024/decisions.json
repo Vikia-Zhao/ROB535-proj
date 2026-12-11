@@ -1,0 +1,233 @@
+[
+ {
+  "time": 0.0,
+  "status": "NOMINAL",
+  "prefix": 5.0,
+  "reason": "unfiltered baseline",
+  "certified": false,
+  "x": -0.00015987752269985833,
+  "y": -1.7499959627929476,
+  "speed": 8.157257938418002,
+  "yaw": 0.0
+ },
+ {
+  "time": 0.2,
+  "status": "NOMINAL",
+  "prefix": 5.0,
+  "reason": "unfiltered baseline",
+  "certified": false,
+  "x": 1.6302450274620683,
+  "y": -1.7492181910408067,
+  "speed": 8.156054068699406,
+  "yaw": -2.0040287202846267e-05
+ },
+ {
+  "time": 0.4,
+  "status": "NOMINAL",
+  "prefix": 5.0,
+  "reason": "unfiltered baseline",
+  "certified": false,
+  "x": 3.2637436633501027,
+  "y": -1.7494289643857204,
+  "speed": 8.163619559032949,
+  "yaw": -4.58063707493629e-05
+ },
+ {
+  "time": 0.6000000000000001,
+  "status": "NOMINAL",
+  "prefix": 5.0,
+  "reason": "unfiltered baseline",
+  "certified": false,
+  "x": 4.896182917186737,
+  "y": -1.7497625683596254,
+  "speed": 8.154984904379361,
+  "yaw": -5.7391121491207583e-05
+ },
+ {
+  "time": 0.8,
+  "status": "NOMINAL",
+  "prefix": 5.0,
+  "reason": "unfiltered baseline",
+  "certified": false,
+  "x": 6.526316855085569,
+  "y": -1.7499592886221027,
+  "speed": 8.146917619191534,
+  "yaw": -5.639243608242787e-05
+ },
+ {
+  "time": 1.0,
+  "status": "NOMINAL",
+  "prefix": 5.0,
+  "reason": "unfiltered baseline",
+  "certified": false,
+  "x": 8.155434610468962,
+  "y": -1.7501415233550977,
+  "speed": 8.140998100066334,
+  "yaw": -5.0267165575245624e-05
+ },
+ {
+  "time": 1.2000000000000002,
+  "status": "NOMINAL",
+  "prefix": 5.0,
+  "reason": "unfiltered baseline",
+  "certified": false,
+  "x": 9.783282892225628,
+  "y": -1.7503652338752307,
+  "speed": 8.135793512657697,
+  "yaw": -3.555320055255783e-05
+ },
+ {
+  "time": 1.4000000000000001,
+  "status": "NOMINAL",
+  "prefix": 5.0,
+  "reason": "unfiltered baseline",
+  "certified": false,
+  "x": 11.409833633509813,
+  "y": -1.7505741141161177,
+  "speed": 8.131768085743968,
+  "yaw": -1.531317626795562e-05
+ },
+ {
+  "time": 1.6,
+  "status": "NOMINAL",
+  "prefix": 5.0,
+  "reason": "unfiltered baseline",
+  "certified": false,
+  "x": 13.035684342721444,
+  "y": -1.7507391053215118,
+  "speed": 8.1297273283113,
+  "yaw": 1.0652644360316952e-05
+ },
+ {
+  "time": 1.8,
+  "status": "NOMINAL",
+  "prefix": 5.0,
+  "reason": "unfiltered baseline",
+  "certified": false,
+  "x": 14.661255375386059,
+  "y": -1.7508822381966018,
+  "speed": 8.129143644292355,
+  "yaw": 3.60192537433217e-05
+ },
+ {
+  "time": 2.0,
+  "status": "NOMINAL",
+  "prefix": 5.0,
+  "reason": "unfiltered baseline",
+  "certified": false,
+  "x": 16.286919188012924,
+  "y": -1.750946042389626,
+  "speed": 8.130301495901897,
+  "yaw": 6.25842856168621e-05
+ },
+ {
+  "time": 2.2,
+  "status": "NOMINAL",
+  "prefix": 5.0,
+  "reason": "unfiltered baseline",
+  "certified": false,
+  "x": 17.912753427874087,
+  "y": -1.7510448114433785,
+  "speed": 8.13232703540254,
+  "yaw": 8.18256244926846e-05
+ },
+ {
+  "time": 2.4000000000000004,
+  "status": "NOMINAL",
+  "prefix": 5.0,
+  "reason": "unfiltered baseline",
+  "certified": false,
+  "x": 19.539051222796747,
+  "y": -1.7510282950438434,
+  "speed": 8.136519465870467,
+  "yaw": 9.780459103316002e-05
+ },
+ {
+  "time": 2.6,
+  "status": "NOMINAL",
+  "prefix": 5.0,
+  "reason": "unfiltered baseline",
+  "certified": false,
+  "x": 21.166327044928956,
+  "y": -1.7510990395906454,
+  "speed": 8.140581334171044,
+  "yaw": 0.00011285145119210772
+ },
+ {
+  "time": 2.8000000000000003,
+  "status": "NOMINAL",
+  "prefix": 5.0,
+  "reason": "unfiltered baseline",
+  "certified": false,
+  "x": 22.794758219519984,
+  "y": -1.751065276643832,
+  "speed": 8.146809186675862,
+  "yaw": 0.00012523515026097618
+ },
+ {
+  "time": 3.0,
+  "status": "NOMINAL",
+  "prefix": 5.0,
+  "reason": "unfiltered baseline",
+  "certified": false,
+  "x": 24.42389615182366,
+  "y": -1.75098934841035,
+  "speed": 8.153388560094102,
+  "yaw": 0.000136353847812057
+ },
+ {
+  "time": 3.2,
+  "status": "NOMINAL",
+  "prefix": 5.0,
+  "reason": "unfiltered baseline",
+  "certified": false,
+  "x": 26.05470895296427,
+  "y": -1.7509469183412545,
+  "speed": 8.160731738200614,
+  "yaw": 0.00016584835688468455
+ },
+ {
+  "time": 3.4000000000000004,
+  "status": "NOMINAL",
+  "prefix": 5.0,
+  "reason": "unfiltered baseline",
+  "certified": false,
+  "x": 27.68740705926691,
+  "y": -1.7507379833213594,
+  "speed": 8.168507995528852,
+  "yaw": 0.00020839235529870038
+ },
+ {
+  "time": 3.6,
+  "status": "NOMINAL",
+  "prefix": 5.0,
+  "reason": "unfiltered baseline",
+  "certified": false,
+  "x": 29.321151268715646,
+  "y": -1.7504376473382717,
+  "speed": 8.177170013542867,
+  "yaw": 0.00020080234619197456
+ },
+ {
+  "time": 3.8000000000000003,
+  "status": "NOMINAL",
+  "prefix": 5.0,
+  "reason": "unfiltered baseline",
+  "certified": false,
+  "x": 30.95666631740874,
+  "y": -1.7501891326549472,
+  "speed": 8.185371494660027,
+  "yaw": 0.00017656758027225348
+ },
+ {
+  "time": 4.0,
+  "status": "NOMINAL",
+  "prefix": 5.0,
+  "reason": "unfiltered baseline",
+  "certified": false,
+  "x": 32.594587869052,
+  "y": -1.749890605098285,
+  "speed": 8.193585709018087,
+  "yaw": 0.00015373097392482401
+ }
+]
