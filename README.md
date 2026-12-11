@@ -18,8 +18,6 @@ flowchart LR
     F -. New observations .-> A
 ```
 
-The [interactive demo](https://kalebbennaveed.github.io/rob-535-predictive-autonomous-driving/) includes three MuJoCo maneuver videos and two CARLA replay comparisons. The [website source and video assets](webpage/) are included in this repository.
-
 | Experiment | Implementation and run instructions | Recorded evidence |
 | --- | --- | --- |
 | MuJoCo intersection, lane change, and overtaking | [Maneuver guide](mujoco/docs/maneuvers.md) | [Per-run archive](mujoco/data/maneuvers/), [summary](mujoco/data/maneuvers/summary.json) |
