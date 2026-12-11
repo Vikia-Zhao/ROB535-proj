@@ -6,6 +6,10 @@ University of Michigan · ROB 535 · Fall 2026
 
 We study how vision-language forecasts and conformal occupancy regions affect a Gatekeeper safety filter for autonomous driving. Two simulator implementations evaluate the approach in different traffic scenarios.
 
+![MuJoCo overtaking scenario with the ego plan and predicted traffic occupancy over the next three seconds](mujoco/slides/assets/maneuvers/overtaking-code-as-world-labeled.jpg)
+
+*MuJoCo overtaking example. Shaded regions show where other cars could be over the next three seconds.*
+
 | Experiment | Implementation and run instructions | Recorded evidence |
 | --- | --- | --- |
 | MuJoCo intersection, lane change, and overtaking | [Maneuver guide](mujoco/docs/maneuvers.md) | [Per-run archive](mujoco/data/maneuvers/), [summary](mujoco/data/maneuvers/summary.json) |
