@@ -2,7 +2,7 @@
 
 University of Michigan · ROB 535 · Fall 2026
 
-[Final poster (PDF)](finalized/vlm-guided-predictive-safety-poster.pdf) · [Editable poster (SVG)](finalized/vlm-guided-predictive-safety-poster.svg) · [Poster source](finalized/source/) · [Reproduction guide](docs/reproduction.md)
+[Final poster (PDF)](final-poster/vlm-guided-predictive-safety-poster.pdf) · [Editable poster (SVG)](final-poster/vlm-guided-predictive-safety-poster.svg) · [Poster source](final-poster/source/) · [Reproduction guide](docs/reproduction.md)
 
 We study how vision-language forecasts and conformal occupancy regions affect a Gatekeeper safety filter for autonomous driving. Two simulator implementations evaluate the approach in different traffic scenarios.
 

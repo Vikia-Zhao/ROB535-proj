@@ -22,7 +22,7 @@ python -m pip install -r requirements.txt
 python build_final.py
 ```
 
-The first step of the build draws the recorded results and compiles the LaTeX panels. The second step applies the final layout. Review the PDF and SVG under `build/final/` before copying them to `finalized/`. After editing only the final layout, use `python build_final.py --base-dir build` to reuse the first step's PDF and SVG.
+The first step of the build draws the recorded results and compiles the LaTeX panels. The second step applies the final layout. Review the PDF and SVG under `build/final/` before copying them to `final-poster/`. After editing only the final layout, use `python build_final.py --base-dir build` to reuse the first step's PDF and SVG.
 
 ## Data and provenance
 

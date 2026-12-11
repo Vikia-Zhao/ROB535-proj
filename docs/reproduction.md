@@ -38,4 +38,4 @@ MUJOCO_GL=disable uv run python -m pred_safety_autdrive.compare_conformal \
 
 ## Poster
 
-The [poster source](../finalized/source/) has separate build instructions. Rebuilding the PDF renders the saved trajectories and the table values stored in its SVG layout. Use the experiment instructions above to recalculate results.
+The [poster source](../final-poster/source/) has separate build instructions. Rebuilding the PDF renders the saved trajectories and the table values stored in its SVG layout. Use the experiment instructions above to recalculate results.
